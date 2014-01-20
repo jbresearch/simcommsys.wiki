@@ -1,30 +1,5 @@
-/*!
-\file
-
-Copyright (c) 2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
-
-
-\page developmentenvironment How to set up your development environment
-\authors   Stephan Wesemeyer, Johann Briffa
-
-
-
-\section intro Introduction
+# How to set up your development environment
+**Authors:** Stephan Wesemeyer, Johann Briffa
 
 The SimCommSys project can be built on either Linux or Windows.
 However, Windows is usually a second-class citizen and the main development
@@ -38,7 +13,7 @@ This document describes the pre-requisites for developing on Linux and Windows
 and how to set up the development environments.
 
 
-\section software Software Required
+# Software Required
 
 The code base is meant to be edited using an IDE; requirements depend on
 the operating system:
@@ -61,10 +36,10 @@ later versions of this software.
 Further details on how to install each platform follows.
 
 
-\section linux Linux Development Environment
+# Linux Development Environment
 
 
-\subsection install Installing the Necessary Software
+## Installing the Necessary Software
 
 This document assumes that you are working with an Ubuntu 12.04 LTS
 (64-bit) server as that's the current University of Surrey supported desktop
@@ -109,7 +84,7 @@ The \c jbdesktop package is only needed for a desktop system, and provides the
 necessary software and environment.
 
 
-\subsection boost Installing Boost Manually
+## Installing Boost Manually
 
 If the version in your OS repos is too old (or if you do not have the
 authority to do the installation), it is possible to install this locally
@@ -133,7 +108,7 @@ export CPLUS_INCLUDE_PATH=$HOME/include:$CPLUS_INCLUDE_PATH
 \endverbatim
 
 
-\subsection other Other Distributions
+## Other Distributions
 
 The code base is meant to be as platform-independent as possible.
 However, the varying support of standard C++ and other odd differences
@@ -148,7 +123,7 @@ platform documented earlier):
 or updating in the future.
 
 
-\subsection eclipse Eclipse Integrated Development Environment
+## Eclipse Integrated Development Environment
 
 The currently supported IDE on Linux is Eclipse.
 This can be installed by adding the packages \c eclipse, \c eclipse-cdt,
@@ -201,7 +176,7 @@ Important Eclipse shortcuts:
    - Ctrl-Shift-r: open resource
 
 
-\section windows Windows Development Environment
+# Windows Development Environment
 
 The current supported IDE for Windows is Microsoft Visual Studio 2010.
 It is recommended to use the Premium or Ultimate edition, as these contains
@@ -213,7 +188,7 @@ Installing this is simply a matter of:
 
 All DVDs above may be obtained through MSDNAA.
 
-\subsection boost Installing Boost
+## Installing Boost
 
 Windows development also requires the development Boost libraries to be
 installed.
@@ -250,13 +225,13 @@ bjam --toolset=msvc-10.0 --build-type=complete stage
 Then move the contents of <tt>stage\\lib</tt> to <tt>lib\\win32</tt>.
 Between builds remove the directories \c bin.v2 and \c stage.
 
-\subsection setup Setting up
+## Setting up
 
 Style setup is done by importing "JAB C++ Code Style.vssettings" through
 Tools->Import and Export Settings. This also sets up the necessary folder
 settings for Boost usage.
 
-\subsection tagging Executables Tagging
+## Executables Tagging
 
 For Exectutables to be tagged properly with the branch label, you need to
 load the macro file SimCommSys.vsmacros.
@@ -272,7 +247,7 @@ a a build error is encountered.  The normal behaviour of Visual Studio is
 to proceed the build process.  With a Solution with lots of projects this
 could be a problem.
 
-\subsection install Installing SimCommsys Executables
+## Installing SimCommsys Executables
 
 To install the 32-bit binaries right click on the "Install Win32" project
 file under the folder Installer and choose "Install".
@@ -291,7 +266,7 @@ It is recommended that the binaries are installed under
 which is the default option in this case.
 
 
-\section checkout Checking out the source code
+# Checking out the source code
 
 \note In this section we assume you're working with a Linux system.
 
@@ -347,7 +322,7 @@ other developers with whom you wish to share the work).
 When the work is mature, the maintainer will merge this into the master branch.
 
 
-\section conventions Coding Conventions and Formatting
+# Coding Conventions and Formatting
 
 Conventions for code formatting that are used within this project include:
 - Use of spaces rather than tabs in text files; tabs, when present, should
@@ -368,4 +343,21 @@ Setting your editor preference helps avoid needless automatic editing, which
 complicates merges.
 Edits which are primarily sylistic should be committed separately.
 
-*/
+# Copyright and license
+
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.

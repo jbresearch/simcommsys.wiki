@@ -1,26 +1,5 @@
-/*!
-\file
-
-Copyright (c) 2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
-
-
-\page simulation How to set up and run a simulation
-\author   Stephan Wesemeyer
+# How to set up and run a simulation
+**Author:** Stephan Wesemeyer
 
 \todo Update instructions according to current scripts.
 
@@ -28,7 +7,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 folder and update the documentation accordingly.
 
 
-\section assumptions Assumptions
+# Assumptions
 
 -# You have a working svn directory:/path_to_svn_dir/ with the following
    projects checked out
@@ -37,7 +16,7 @@ folder and update the documentation accordingly.
    - Scripts
 
 
-\section prereq Prerequisites
+# Prerequisites
 
 -# Ensure that the ECW, Programming and Scripts folders are up to date by using
    svn up in each of them
@@ -66,7 +45,7 @@ PATH="$HOME/bin.i686:$PATH"
    to the .profile file in your home directory
 
 
-\section setup Set Up The Simulation
+# Set Up The Simulation
 
 -# cd to /path_to/ECW/Results
 -# Set up a new directory for your simulation by copying the provided template,
@@ -82,7 +61,7 @@ svn cp TemplateSimulation YourSimulation
 -# commit your files to svn
 
 
-\section run Running the simulation locally
+# Running the simulation locally
 
 This section shows you how to run a simulation in client-server mode but
 not on the cluster.
@@ -92,7 +71,7 @@ There are 2 simulation modes: abstract and conventional
 -  "conventional" uses a standard interval by which the values are
    increased/decreased.
 
-\subsection abstract For "abstract" simulations
+## For "abstract" simulations
 
 -# cd to YourSimulation/
 -# run the following command to generate data points for a logarithmic scale
@@ -150,7 +129,7 @@ screen -r <id>
 \endverbatim
 (where <id> is the screen session) to check it is running.
 
-\subsection conventional For "conventional" simulations
+## For "conventional" simulations
 
 -# cd to YourSimulation/
 -# run the following command to generate data points for a logarithmic scale
@@ -198,7 +177,7 @@ simcommsys.<tag>.release -e localhost:<port>
    - <tag> is the name of your branch, e.g. jab
    - <port> is the port number you specified in step 2
 
-\section cluster Running the simulation on the cluster
+# Running the simulation on the cluster
 
 \todo Update this to include information on the various cluster middleware
 currently supported (Condor, Sun Grid Engine, Torque, etc)
@@ -259,4 +238,21 @@ There are several commands that are useful to query/control the cluster:
 -# condor_rm <user> removes all jobs owned by <user>
 -# condor_rm <condor.proc> removes the given job
 
-*/
+# Copyright and license
+
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.

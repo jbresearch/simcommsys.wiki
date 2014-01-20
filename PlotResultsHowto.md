@@ -1,26 +1,5 @@
-/*!
-\file
-
-Copyright (c) 2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
-
-
-\page plotresults How to plot the results of a simulation
-\author   Stephan Wesemeyer
+# How to plot the results of a simulation
+**Author:** Stephan Wesemeyer
 
 \todo Update instructions according to current scripts.
 
@@ -28,7 +7,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 folder and update the documentation accordingly.
 
 
-\section assumptions Assumptions
+# Assumptions
 
 -# You have a working svn directory:/path_to_svn_dir/ with the following
    projects checked out
@@ -38,7 +17,7 @@ folder and update the documentation accordingly.
 -# You have followed \ref simulation and ran a couple of simulations.
 
 
-\section prereq Prerequisites
+# Prerequisites
 
 -# You need the following python packages installed:
    - python
@@ -65,7 +44,7 @@ intended for publication need to be copied to the appropriate folder containing
 the details of the paper.
 
 
-\section plotting Plotting the Graphs
+# Plotting the Graphs
 
 -# Ensure you have the plot_graphs.py file in your
    /path_to/ECW/Results/YourSimulation/ folder.
@@ -80,7 +59,7 @@ the details of the paper.
    ./nameOfYourPlotGraphs.py
 
 
-\section troubleshooting Troubleshooting
+# Troubleshooting
 
 -# If you get an error that indicates no module simcommsys can be found then
    your PYTHONPATH is not set properly. Do an
@@ -100,4 +79,21 @@ export PYTHONPATH
    - Coding errors are best investigated by looking at other plot files in
       other simulations and looking for differences.
 
-*/
+# Copyright and license
+
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.

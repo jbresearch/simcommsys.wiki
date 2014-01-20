@@ -1,32 +1,11 @@
-/*!
-\file
-
-Copyright (c) 2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
-
-
-\page innercodes Defining inner codes
-\author   Stephan Wesemeyer
+# Defining inner codes
+**Author:** Stephan Wesemeyer
 
 \todo Review for consistency with current class structure and serialization
 version.
 
 
-\section hierarchy Class Hierarchy
+# Class Hierarchy
 
 Inner Codes for insertion/deletion correction are implemented as a
 'stream_modulator' object, which itself is derived as follows:
@@ -40,7 +19,7 @@ interface that can make use of prior information, while 'stream_modulator'
 adds support for stream transmission and reception.
 
 
-\section classes Inner Code Classes
+# Inner Code Classes
 
 Inner codes can be specified using one of two classes:
 -# dminner - sparse code + distributed marker, BSID channel, bit-level
@@ -63,7 +42,7 @@ General recommendations for all classes:
      serves me right).
 
 
-\subsection dminner DMinner (version 3)
+## DMinner (version 3)
 
 -# User threshold: if the flag is set, this is followed by two floating-point
    numbers, representing the threshold multipliers for the inner (forward and
@@ -96,7 +75,7 @@ General recommendations for all classes:
       starts using these from the beginning.
 
 
-\subsection tvb TVB (version 6)
+## TVB (version 6)
 
 This class was implemented as a generalization of DMinner2 (which is now
 obsolete). In generalizing, a decision was taken to harmonize the available
@@ -169,4 +148,21 @@ historical systems were already updated and canonicalized.
    -# Modification vectors are now called a 'user' marker. As for the codebook,
       this can be applied sequentially or randomly.
 
-*/
+# Copyright and license
+
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
