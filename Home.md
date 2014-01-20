@@ -31,6 +31,7 @@ and users.
 
 ### User Documentation
 
+- [[[Building and Installing SimCommSys]]
 - [[Setting up and Running a Simulation]], provides details on how to:
    - set up a new simulation
    - run a simulation locally and on the cluster
@@ -46,9 +47,9 @@ correcting inner codes.
    - details on the required development packages
    - instructions on how to set up Eclipse/Visual Studio
    - details on how to check out the code
-- My First Codec (not written yet), provides a quick introduction to:
+- [[Extending SimCommSys]]: my first codec, provides a quick introduction to:
    - the classes required to write a codec
-   - the serialisation Macros
+   - the serialisation macros
 - [[Profiling Your Code]], for guidance on using the profiler to help with
 code optimization.
 
