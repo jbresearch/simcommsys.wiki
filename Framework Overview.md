@@ -17,6 +17,8 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
+![Data Flow in CommSys](Figures/CommSysFlowchart.png)
+
 The most important classes in this project are:
 - libcomm::montecarlo, which implements a distributed Monte Carlo simulator.
    The simulator automatically detects convergence and terminates according
@@ -31,7 +33,4 @@ The most important classes in this project are:
    - libcomm::blockmodem, the modulation scheme
    - libcomm::channel, a model for the communications channel
 
-\image html CommSysFlowchart.png "Data Flow in CommSys"
-\image latex CommSysFlowchart.pdf "Data Flow in CommSys" width=\textwidth
-
-A ToDo list for the project is kept at \ref todo.
+A ToDo list for the project is kept at [[ToDo]].
