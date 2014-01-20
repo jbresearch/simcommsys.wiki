@@ -27,7 +27,9 @@ rediscover the mistakes.
 Available documents are listed below, grouped separately for developers
 and users.
 
-## User Documentation
+## Overview of Documentation
+
+### User Documentation
 
 - [[Setting up and Running a Simulation]], provides details on how to:
    - set up a new simulation
@@ -37,7 +39,7 @@ simulation results into graphs.
 - [[Defining Inner Codes]], explains how to define insertion/deletion
 correcting inner codes.
 
-## Development Documentation
+### Development Documentation
 
 - [[Framework Overview]]
 - [[Setting up your Development Environment]], provides:
@@ -50,7 +52,7 @@ correcting inner codes.
 - [[Profiling Your Code]], for guidance on using the profiler to help with
 code optimization.
 
-## Other Documentation
+### Other Documentation
 
 - [[Moving parts of an SVN repository into another repository]], useful for
 moving material to a new SVN repository, keeping version history. This is
