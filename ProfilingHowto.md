@@ -6,35 +6,35 @@
 
 In order to profile your code, you need to follow these steps:
 
--# In your code branch execute
-\verbatim
+1. In your code branch execute
+```
 make profile
-\endverbatim
+```
    This will generate a Profile directory for each project (similar to the
    Release and Debug folders).
--# Create a folder somewhere else where you want to store the profiling
+1. Create a folder somewhere else where you want to store the profiling
    information you are about to gather, e.g.
-\verbatim
+```
 cd ~
 mkdir Profiling
 cd Profiling
-\endverbatim
--# execute the command you want to profile as you normally would but use the
+```
+1. execute the command you want to profile as you normally would but use the
    binary in the Profile directory, e.g.
-\verbatim
+```
 /path_to_my_branch/path_to_code_to_be_profiled/Profile/<Arch>/NameOfExecutable <any required parameters>
-\endverbatim
+```
    where:
    - <Arch> is the architecture of your processor (i686, x86_64, etc)
    - <any required parameters> are the parameters you would usually pass to
       this code
--# This will produce a file called gmon.out containing the desired profiling
+1. This will produce a file called gmon.out containing the desired profiling
    information. To turn this binary file into human readable form, execute
-\verbatim
+```
 gprof
 path_to_my_branch/path_to_code_to_be_profiled/Profile/<Arch>/NameOfExecutable gmon.out > NameOfExecutable_profile.txt
-\endverbatim
--# You can now open the NameOfExecutable_profile.txt in any editor and find out
+```
+1. You can now open the NameOfExecutable_profile.txt in any editor and find out
    where your code spend most of its time
 
 # Copyright and license

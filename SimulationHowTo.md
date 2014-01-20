@@ -9,7 +9,7 @@ folder and update the documentation accordingly.
 
 # Assumptions
 
--# You have a working svn directory:/path_to_svn_dir/ with the following
+1. You have a working svn directory:/path_to_svn_dir/ with the following
    projects checked out
    - Projects/ECW
    - Programming
@@ -18,47 +18,47 @@ folder and update the documentation accordingly.
 
 # Prerequisites
 
--# Ensure that the ECW, Programming and Scripts folders are up to date by using
+1. Ensure that the ECW, Programming and Scripts folders are up to date by using
    svn up in each of them
--# Ensure that you have /path_to_svn_dir/Scripts/Python, SimCommsys and Condor
+1. Ensure that you have /path_to_svn_dir/Scripts/Python, SimCommsys and Condor
    in your search path, e.g. add
-\verbatim
+```
 #add the Python folder to my Path
 PATH="/path_to_svn_dir/Scripts/Python:/path_to_svn_dir/Scripts/SimCommsys:
 /path_to_svn_dir/Scripts/Condor:$PATH"
-\endverbatim
+```
    to the .bashrc file in your home directory.
--# In Programming/branches/yourBranch run
-\verbatim
+1. In Programming/branches/yourBranch run
+```
 make install
-\endverbatim
+```
    This will create a bin.Arch/ directory in your home directory
    containing the binaries for your CPU architecture (eg bin.x86_64
    for 64-bit CPU/OS) within it the binaries adhere to the following
    naming convention: name.yourBranch.debug and name.yourBranch.release,
    e.g. simcommsys.jab.release.
--# Ensure you have bin.Arch in your search path, e.g. add
-\verbatim
+1. Ensure you have bin.Arch in your search path, e.g. add
+```
 #add bin.i686 directory to my Path
 PATH="$HOME/bin.i686:$PATH"
-\endverbatim
+```
    to the .profile file in your home directory
 
 
 # Set Up The Simulation
 
--# cd to /path_to/ECW/Results
--# Set up a new directory for your simulation by copying the provided template,
+1. cd to /path_to/ECW/Results
+1. Set up a new directory for your simulation by copying the provided template,
    e.g.
-\verbatim
+```
 svn cp TemplateSimulation YourSimulation
-\endverbatim
--# Copy the systems that you want to simulate into the Systems folder (either
+```
+1. Copy the systems that you want to simulate into the Systems folder (either
    using svn cp if they are under version control or just cp and svn add if
    they are not)
--# Run the Makefile to ensure all the appropriate simulator files are created
+1. Run the Makefile to ensure all the appropriate simulator files are created
    from the system files.
--# commit your files to svn
+1. commit your files to svn
 
 
 # Running the simulation locally
@@ -73,11 +73,11 @@ There are 2 simulation modes: abstract and conventional
 
 ## For "abstract" simulations
 
--# cd to YourSimulation/
--# run the following command to generate data points for a logarithmic scale
-\verbatim
+1. cd to YourSimulation/
+1. run the following command to generate data points for a logarithmic scale
+```
 simulate-batch.sh abstract <tag> <port> "[<start> [<mult> [<end> [<floor> [<tol> [<conf>]]]]]]" systemName.txt
-\endverbatim
+```
    where:
    - abstract indicates a logarithmic scale
    - <tag> is the name of your branch, e.g. jab
@@ -111,31 +111,31 @@ simulate-batch.sh abstract <tag> <port> "[<start> [<mult> [<end> [<floor> [<tol>
    indicative the default values are acceptable.
    - systemName.txt is the name of the system to simulate which must be
       under the directory Simulators
--# You can now start as many client process as you have CPUs by executing:
-\verbatim
+1. You can now start as many client process as you have CPUs by executing:
+```
 simcommsys.<tag>.release -e localhost:<port>
-\endverbatim
+```
    where:
    - <tag> is the name of your branch, e.g. jab
    - <port> is the port number you specified in step 2
 
 Note that the simulator runs in a screen session, type
-\verbatim
+```
 screen -ls
-\endverbatim
+```
 to check that a session is running and
-\verbatim
+```
 screen -r <id>
-\endverbatim
+```
 (where <id> is the screen session) to check it is running.
 
 ## For "conventional" simulations
 
--# cd to YourSimulation/
--# run the following command to generate data points for a logarithmic scale
-\verbatim
+1. cd to YourSimulation/
+1. run the following command to generate data points for a logarithmic scale
+```
 simulate-batch.sh conventional <tag> <port> "[<start> [<step> [<end> [<floor> [<tol> [<conf>]]]]]]" systemName.txt
-\endverbatim
+```
    where:
    - conventional indicates a linear scale
    - <tag> is the name of your branch, e.g. jab
@@ -169,10 +169,10 @@ simulate-batch.sh conventional <tag> <port> "[<start> [<step> [<end> [<floor> [<
    indicative the default values are acceptable
    - systemName.txt is the name of the system to simulate which must be under
       the directory Simulators
--# You can now start as many client process as you have CPUs by executing:
-\verbatim
+1. You can now start as many client process as you have CPUs by executing:
+```
 simcommsys.<tag>.release -e localhost:<port>
-\endverbatim
+```
    where:
    - <tag> is the name of your branch, e.g. jab
    - <port> is the port number you specified in step 2
@@ -206,16 +206,16 @@ refuse to checkout files as the svn metadata was generated by a newer version of
 the svn client. If this is the case, you can either use separate working folders
 or just ensure that you only ever check code out on your desktop machine.
 
--# The server process on hawker is started exactly as before. Please ensure that
+1. The server process on hawker is started exactly as before. Please ensure that
    you use the right port ranges allocated to you.
--# To start the clients on the cluster you need to ssh onto tempest101 which is
+1. To start the clients on the cluster you need to ssh onto tempest101 which is
    the designated headnode of the cluster.
--# Ensure that you have the lastest binaries for tempest by executing make
+1. Ensure that you have the lastest binaries for tempest by executing make
    install on tempest.
--# You can now simply execute:
-\verbatim
+1. You can now simply execute:
+```
 submit-simcommsys.sh <tag> <count> <host> <first port> [<last port>]
-\endverbatim
+```
    where:
    - <tag> should be something like stable-99 and refers to the appropriate
       release but might just be your branch name, e.g. jab
@@ -232,11 +232,11 @@ submit-simcommsys.sh <tag> <count> <host> <first port> [<last port>]
    process and hence will call submit-simcommsys.sh multiple times.
 
 There are several commands that are useful to query/control the cluster:
--# condor_status gives an overview of how many CPUs the cluster has and whether
+1. condor_status gives an overview of how many CPUs the cluster has and whether
    they have been allocated to run any jobs
--# condor_q shows the current queues of jobs running on the cluster
--# condor_rm <user> removes all jobs owned by <user>
--# condor_rm <condor.proc> removes the given job
+1. condor_q shows the current queues of jobs running on the cluster
+1. condor_rm <user> removes all jobs owned by <user>
+1. condor_rm <condor.proc> removes the given job
 
 # Copyright and license
 

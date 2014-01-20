@@ -9,17 +9,17 @@ folder and update the documentation accordingly.
 
 # Assumptions
 
--# You have a working svn directory:/path_to_svn_dir/ with the following
+1. You have a working svn directory:/path_to_svn_dir/ with the following
    projects checked out
    - Projects/ECW
    - Programming
    - Scripts
--# You have followed \ref simulation and ran a couple of simulations.
+1. You have followed \ref simulation and ran a couple of simulations.
 
 
 # Prerequisites
 
--# You need the following python packages installed:
+1. You need the following python packages installed:
    - python
    - ipython
    - python-matplotlib
@@ -27,14 +27,14 @@ folder and update the documentation accordingly.
    - python-tk
    .
    (plus the various dependencies these pull in)
--# You also need set and export PYTHONPATH as follows:
-\verbatim
+1. You also need set and export PYTHONPATH as follows:
+```
 PYTHONPATH=/path_to_svn_dir/Scripts/Python/
 export PYTHONPATH
-\endverbatim
+```
    If you use bash then simply add the above 2 lines to your .bashrc. For
    any other shell, please refer to the shell's documentation.
--# Ensure your directory contains the folder structure as described in the
+1. Ensure your directory contains the folder structure as described in the
    \ref simulation, in particular you need to have a folder called Figures.
 
 \note The current process creates figures in the Figures folder but those
@@ -46,33 +46,33 @@ the details of the paper.
 
 # Plotting the Graphs
 
--# Ensure you have the plot_graphs.py file in your
+1. Ensure you have the plot_graphs.py file in your
    /path_to/ECW/Results/YourSimulation/ folder.
--# Rename it to give a more meaningful name that indicates what it plots (look
+1. Rename it to give a more meaningful name that indicates what it plots (look
    at other simulation folders for inspiration)
--# Change the file to suit your needs. It should be fairly well-documented and
+1. Change the file to suit your needs. It should be fairly well-documented and
    be self-explanatory but you might need to check the online Python
    documentation every now and then.
--# Once you have made your changes, save it.
--# Ensure that it is executable by your user - if not do a chmod 755 on the file
--# In the same directory as the file, execute it by calling
+1. Once you have made your changes, save it.
+1. Ensure that it is executable by your user - if not do a chmod 755 on the file
+1. In the same directory as the file, execute it by calling
    ./nameOfYourPlotGraphs.py
 
 
 # Troubleshooting
 
--# If you get an error that indicates no module simcommsys can be found then
+1. If you get an error that indicates no module simcommsys can be found then
    your PYTHONPATH is not set properly. Do an
-\verbatim
+```
 echo $PYTHONPATH
-\endverbatim
+```
    to check what it is set to and if it is set, ensure that it points to
    the correct directory. If it does then type
-\verbatim
+```
 export PYTHONPATH
-\endverbatim
+```
    and try again.
--# Any other error is likely to be either in your code or your results file.
+1. Any other error is likely to be either in your code or your results file.
    - Make sure that your results file does not contain any spurious new
       lines: the descriptions of any of the components in your system must
       not return a description that includes \n

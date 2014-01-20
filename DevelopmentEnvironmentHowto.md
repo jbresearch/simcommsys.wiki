@@ -48,7 +48,7 @@ If you are starting from scratch, download the necessary ISO from Canonical
 (http://www.ubuntu.com/download/server).
 Next, add the following third-party repositories.
 
-\verbatim
+```
 # Johann Briffa's repo (for the development meta-packages):
 echo "deb http://guinevere.res.um.edu.mt/packages/ precise main" | sudo tee /etc/apt/sources.list.d/jb.list
 wget -q -O - http://guinevere.res.um.edu.mt/keys/jabriffa.pub | sudo apt-key add -
@@ -63,7 +63,7 @@ sudo aptitude update && sudo aptitude install -y medibuntu-keyring
 # VirtualBox:
 echo "deb http://download.virtualbox.org/virtualbox/debian precise contrib non-free" | sudo tee /etc/apt/sources.list.d/virtualbox.list
 wget -q http://download.virtualbox.org/virtualbox/debian/oracle_vbox.asc -O- | sudo apt-key add -
-\endverbatim
+```
 
 \note The VirtualBox repository is only needed if you want to install a virtual
 machine, for example for Windows development.
@@ -72,12 +72,12 @@ Once this has been done, update the package lists and install the meta-packages.
 This will automatically install the necessary dependencies for SimCommSys
 development.
 
-\verbatim
+```
 # once we're done, update the package lists
 sudo aptitude update
 # install the meta-packages
 sudo aptitude install jbdevelopment jbdesktop
-\endverbatim
+```
 
 \note The \c jbdevelopment package is required for building the project.
 The \c jbdesktop package is only needed for a desktop system, and provides the
@@ -91,21 +91,21 @@ authority to do the installation), it is possible to install this locally
 (in your home directory) with the following commands, replacing the version
 as needed:
 
-\verbatim
+```
 svn co http://svn.boost.org/svn/boost/tags/release/Boost_1_47_0
 cd Boost_1_47_0
 ./bootstrap.sh --prefix=$HOME
 ./b2 install
-\endverbatim
+```
 
 Of course you will need to add the local folders into your compiler and
 linker search paths, using (for bash):
 
-\verbatim
+```
 export LIBRARY_PATH=$HOME/lib:$LD_LIBRARY_PATH
 export C_INCLUDE_PATH=$HOME/include:$C_INCLUDE_PATH
 export CPLUS_INCLUDE_PATH=$HOME/include:$CPLUS_INCLUDE_PATH
-\endverbatim
+```
 
 
 ## Other Distributions
@@ -132,18 +132,18 @@ dependencies of the \c jbdevelopment meta-package.
 An equivalent alternative is to use NVIDIA Nsight Eclipse Edition.
 Eclipse will need to be configured as follows:
 
--# Start eclipse and choose your local repository as the location for your
+1. Start eclipse and choose your local repository as the location for your
 workspace.
--# Close the welcome screen.
--# Import the JAB code style file:
+1. Close the welcome screen.
+1. Import the JAB code style file:
    - Select Window->Preferences->C/C++->Code Style->Import
    - Browse to Code Style/JAB C++ Code Style.xml
    and click OK followed by Apply & then OK again.
--# Import the various projects in your branch by selecting
+1. Import the various projects in your branch by selecting
 File->Import->General->Existing Projects into Workspace & clicking Next,
 (you should now be in the root direcory of the project) & clicking finish.
 Initially, the most important projects to import are the following:
-\verbatim
+```
 Libraries/
    Libbase/
    Libcomm/
@@ -155,12 +155,12 @@ SimCommsys/
    CSfullcycle/
    SimCommsys/
    QuickSimulation/
-\endverbatim
+```
 It is safe to import all projects but initially this should be more
 than sufficient.
--# Use Ctrl-B to compile the whole project. There should be no compilation
+1. Use Ctrl-B to compile the whole project. There should be no compilation
 problems.
--# If the version control information is not accessible through Eclipse, you
+1. If the version control information is not accessible through Eclipse, you
 will need to associate the Eclipse projects with their version control metadata.
 To do this, right-click on each project and select Team.
 If you get presented with 2 options (Apply Patch/Share Project), select
@@ -199,29 +199,29 @@ environmental variable \c BOOST_ROOT.
 The 32-bit libraries are assumed to be under \c BOOST_ROOT/lib/w32, whereas the
 64-bit libraries are assumed to be under \c BOOST_ROOT/lib/x64.
 
--# Download the distribution from
-\verbatim
+1. Download the distribution from
+```
 http://www.boost.org/users/download/
-\endverbatim
+```
 It is recommended to use the same version as in Linux builds.
--# Extract this to a suitable folder
+1. Extract this to a suitable folder
 (e.g. <tt>C:\\Program Files\\boost</tt>)
 This will create a subfolder according to the version installed
 (e.g. <tt>C:\\Program Files\\boost\\boost_1_54_0</tt>)
--# Set the \c BOOST_ROOT environment variable to this folder; in Windows 7 and
+1. Set the \c BOOST_ROOT environment variable to this folder; in Windows 7 and
 above this can be done through the 'Edit environment variables for your account'
 link available through the start menu.
--# Open a terminal and go into this folder. To prepare the installation process
+1. Open a terminal and go into this folder. To prepare the installation process
 run \c bootstrap.bat.
--# In order to build the binaries for the 64-bit version of Boost, issue
-\verbatim
+1. In order to build the binaries for the 64-bit version of Boost, issue
+```
 bjam --toolset=msvc-10.0 address-model=64 --build-type=complete stage
-\endverbatim
+```
 Then move the contents of <tt>stage\\lib</tt> to <tt>lib\\x64</tt>.
--# For the 32-bit version, you need the command
-\verbatim
+1. For the 32-bit version, you need the command
+```
 bjam --toolset=msvc-10.0 --build-type=complete stage
-\endverbatim
+```
 Then move the contents of <tt>stage\\lib</tt> to <tt>lib\\win32</tt>.
 Between builds remove the directories \c bin.v2 and \c stage.
 
@@ -273,51 +273,51 @@ which is the default option in this case.
 In order to access the git repository you need to generate yourself a SSH
 key pair, and provide Johann Briffa with the public key.
 
--# Create a key pair by calling
-\verbatim
+1. Create a key pair by calling
+```
 ssh-keygen
-\endverbatim
--# Provide Johann Briffa with the public key component (this will be in
+```
+1. Provide Johann Briffa with the public key component (this will be in
 \c ~/.ssh/id_rsa.pub unless you have specified a different location) so that
 he can set you up on the repository.
 You will be provided with a user id that determines your personal branch
 namespace - the current convention is to use initials, e.g. jab.
--# Once you are set up, change into your git development directory (for
+1. Once you are set up, change into your git development directory (for
 example, a folder called 'git' under your home directory)
-\verbatim
+```
 cd ~/git
-\endverbatim
--# clone the repository:
-\verbatim
+```
+1. clone the repository:
+```
 git clone ssh://git@guinevere.res.um.edu.mt:2222/simcommsys.git
-\endverbatim
--# SimCommSys follows a centralized workflow with a single shared repository,
+```
+1. SimCommSys follows a centralized workflow with a single shared repository,
 where the master branch is writable only by the project maintainer.
 Any development should happen in separate branches; to share work with
 other developers, you can push your own branches within your personal branch
 namespace.
--# For example, you create and start using a (local) branch \c development
+1. For example, you create and start using a (local) branch \c development
 with:
-\verbatim
+```
 git branch development
 git checkout development
-\endverbatim
+```
 You can replace \c development with any appropriate branch name.
--# This is followed by development work within this branch, committing changes
+1. This is followed by development work within this branch, committing changes
 as you go.
 Up to this point, any commits are only to your local repository clone.
--# To share your work with other developers (including the project maintainer),
+1. To share your work with other developers (including the project maintainer),
 push your branch to the shared repository within your personal namespace.
 For example:
-\verbatim
+```
 git push origin development:personal/uid/development
-\endverbatim
+```
 where 'uid' should be changed to your user id, and it is assumed that 'origin'
 is the name of the remote repository (this is the default).
 This will push your local \c development branch to the shared repository
 as branch name \c personal/uid/development.
 You may create as many branches as needed under the \c personal/uid/ namespace.
--# Typically this is followed by a pull request to the maintainer (or any
+1. Typically this is followed by a pull request to the maintainer (or any
 other developers with whom you wish to share the work).
 When the work is mature, the maintainer will merge this into the master branch.
 
