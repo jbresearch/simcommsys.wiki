@@ -31,7 +31,7 @@ and users.
 
 ### User Documentation
 
-- [[[Building and Installing SimCommSys]]
+- [[Building and Installing SimCommSys]]
 - [[Setting up and Running a Simulation]], provides details on how to:
    - set up a new simulation
    - run a simulation locally and on the cluster
