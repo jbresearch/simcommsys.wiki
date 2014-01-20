@@ -17,56 +17,45 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-The SimCommSys project consists of a set of C++ libraries for simulating
-communication systems using a distributed Monte Carlo simulator.
-Of principal interest is the error-control coding component, where various
-kinds of binary and non-binary codes are implemented, including turbo, LDPC,
-repeat-accumulate, and Reed-Solomon.
-This project also contains a number of executables implementing various
-stages of the communication system (such as the encoder, decoder, and a
-complete simulator) and a system benchmark.
-Finally, a number of shell and python scripts are provided to encapsulate
-routine use cases.
-
-
-# HowTos
-
 SimCommSys is a very powerful and as a consequence complex system which
 requires a fairly steep learning curve.
-This section contains a set of howtos aimed at helping someone getting to
+This wiki contains a set of documents aimed at helping someone getting to
 grips with the system and hopefully provide enough detail to get going,
-If you find that any of the howtos is unclear or contains wrong/out-of-date
+If you find that any of the documents is unclear or contains wrong/out-of-date
 information then please update them so that the next person doesn't have to
 rediscover the mistakes.
-Available HowTos are listed below, grouped separately for developers and users.
+Available documents are listed below, grouped separately for developers
+and users.
 
 ## Development HowTos
 
-- \ref developmentenvironment, provides:
+- [[Framework Overview]]
+- [[Setting up your Development Environment]], provides:
    - details on the required development packages
    - instructions on how to set up Eclipse/Visual Studio
    - details on how to check out the code
 - My First Codec (not written yet), provides a quick introduction to:
    - the classes required to write a codec
    - the serialisation Macros
-- \ref profiling, for guidance on using the profiler to help with code
-   optimization.
+- [[Profiling Your Code]], for guidance on using the profiler to help with
+code optimization.
 
 ## User HowTos
 
-- \ref simulation, provides details on how to:
+- [[Setting up and Running a Simulation]], provides details on how to:
    - set up a new simulation
    - run a simulation locally and on the cluster
-- \ref plotresults, provides details on how to turn the simulation results
-   into graphs.
-- \ref innercodes, explains how to define insertion/deletion correcting
-   inner codes.
+- [[Plotting Results of a Simulation]], provides details on how to turn the
+simulation results into graphs.
+- [[Defining Inner Codes]], explains how to define insertion/deletion
+correcting inner codes.
 
 ## Other HowTos
 
-- \ref svnmove, useful for moving material to a new SVN repository, keeping
-   version history. This is currently of little use to this project, since
-   the move from svn to git, but has been kept for completeness.
+- [[Moving parts of an SVN repository into another repository]], useful for
+moving material to a new SVN repository, keeping version history. This is
+currently of little use to this project, since the move from svn to git,
+but has been kept for completeness.
 
 
 # Contributing Authors
