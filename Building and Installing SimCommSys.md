@@ -24,12 +24,12 @@ SimCommSys on Linux systems.
 
 **TODO:** Add instructions for Windows systems.
 
-### Assumptions
+## Assumptions
 
 1. You have cloned and checked out the SimCommSys repository locally to
    `/path_to_simcommsys/`.
 
-### Method
+## Method
 
 1. Ensure that your working SimCommSys directory is up to date by using
    `git pull`

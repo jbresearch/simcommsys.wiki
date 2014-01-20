@@ -25,31 +25,35 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 folder and update the documentation accordingly.
 
 
-### Assumptions
+## Assumptions
 
 1. You have cloned and checked out the SimCommSys repository locally to
    `/path_to_simcommsys/`.
 1. You have built and installed SimCommSys as explained in
-   [[[Building and Installing SimCommSys]]
+   [[Building and Installing SimCommSys]]
+1. You keep systems to be simulated and the corresponding simulation results
+   in a local folder `/path_to_experiments/`, presumably as a git repository.
 
 
-# Set Up The Simulation
+## Set Up The Simulation
 
-1. Change directory to /path_to/ECW/Results
-1. Set up a new directory for your simulation by copying the provided template,
-   e.g.
+1. Change directory to `/path_to_experiments/`
+1. Set up a new directory for your new set of simulations (`NewSimulations`)
+   by copying the provided template in
+   `/path_to_simcommsys/Examples/TemplateFolder`, for example:
 ```
-svn cp TemplateSimulation YourSimulation
+cp -r /path_to_simcommsys/Examples/TemplateFolder NewSimulations
 ```
-1. Copy the systems that you want to simulate into the Systems folder (either
-   using svn cp if they are under version control or just cp and svn add if
-   they are not)
-1. Run the Makefile to ensure all the appropriate simulator files are created
-   from the system files.
-1. commit your files to svn
+1. Change directory to `NewSimulations`.
+1. Copy the systems that you want to simulate into the `Systems` folder (either
+   using `git cp` if they are under version control or just `cp` and `git add`
+   if they are not).
+1. Run `make` to ensure all the appropriate simulator files are created from
+   the system files.
+1. Commit your files to git.
 
 
-# Running the simulation locally
+## Running the simulation locally
 
 This section shows you how to run a simulation in client-server mode but
 not on the cluster.
@@ -59,7 +63,7 @@ There are 2 simulation modes: abstract and conventional
 -  "conventional" uses a standard interval by which the values are
    increased/decreased.
 
-## For "abstract" simulations
+### For "abstract" simulations
 
 1. cd to YourSimulation/
 1. run the following command to generate data points for a logarithmic scale
@@ -117,7 +121,7 @@ screen -r <id>
 ```
 (where <id> is the screen session) to check it is running.
 
-## For "conventional" simulations
+### For "conventional" simulations
 
 1. cd to YourSimulation/
 1. run the following command to generate data points for a logarithmic scale
@@ -165,7 +169,7 @@ simcommsys.<tag>.release -e localhost:<port>
    - <tag> is the name of your branch, e.g. jab
    - <port> is the port number you specified in step 2
 
-# Running the simulation on the cluster
+## Running the simulation on the cluster
 
 **TODO:** Update this to include information on the various cluster middleware
 currently supported (Condor, Sun Grid Engine, Torque, etc)
