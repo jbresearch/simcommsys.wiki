@@ -18,7 +18,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
 # Project ToDo List
-**Author:** Johann Briffa
+**Author:** Johann A. Briffa
 
 
 # Introduction

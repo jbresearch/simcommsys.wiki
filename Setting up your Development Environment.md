@@ -17,8 +17,7 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-# How to set up your development environment
-**Authors:** Stephan Wesemeyer, Johann Briffa
+**Authors:** Stephan Wesemeyer, Johann A. Briffa
 
 The SimCommSys project can be built on either Linux or Windows.
 However, Windows is usually a second-class citizen and the main development
@@ -68,7 +67,7 @@ If you are starting from scratch, download the necessary ISO from Canonical
 Next, add the following third-party repositories.
 
 ```
-# Johann Briffa's repo (for the development meta-packages):
+# Johann A. Briffa's repo (for the development meta-packages):
 echo "deb http://guinevere.res.um.edu.mt/packages/ precise main" | sudo tee /etc/apt/sources.list.d/jb.list
 wget -q -O - http://guinevere.res.um.edu.mt/keys/jabriffa.pub | sudo apt-key add -
 # Canonical Partner:
@@ -290,13 +289,13 @@ which is the default option in this case.
 \note In this section we assume you're working with a Linux system.
 
 In order to access the git repository you need to generate yourself a SSH
-key pair, and provide Johann Briffa with the public key.
+key pair, and provide Johann A. Briffa with the public key.
 
 1. Create a key pair by calling
 ```
 ssh-keygen
 ```
-1. Provide Johann Briffa with the public key component (this will be in
+1. Provide Johann A. Briffa with the public key component (this will be in
 \c ~/.ssh/id_rsa.pub unless you have specified a different location) so that
 he can set you up on the repository.
 You will be provided with a user id that determines your personal branch

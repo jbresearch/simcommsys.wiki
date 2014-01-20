@@ -17,7 +17,6 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-# How to plot the results of a simulation
 **Author:** Stephan Wesemeyer
 
 **TODO:** Update instructions according to current scripts.
@@ -28,7 +27,7 @@ folder and update the documentation accordingly.
 
 # Assumptions
 
-1. You have a working svn directory:/path_to_svn_dir/ with the following
+1. You have a working svn directory:/path_to_simcommsys/ with the following
    projects checked out
    - Projects/ECW
    - Programming
@@ -48,7 +47,7 @@ folder and update the documentation accordingly.
    (plus the various dependencies these pull in)
 1. You also need set and export PYTHONPATH as follows:
 ```
-PYTHONPATH=/path_to_svn_dir/Scripts/Python/
+PYTHONPATH=/path_to_simcommsys/Scripts/Python/
 export PYTHONPATH
 ```
    If you use bash then simply add the above 2 lines to your .bashrc. For
@@ -66,7 +65,7 @@ the details of the paper.
 # Plotting the Graphs
 
 1. Ensure you have the plot_graphs.py file in your
-   /path_to/ECW/Results/YourSimulation/ folder.
+   /path_to_experiments//YourSimulation/ folder.
 1. Rename it to give a more meaningful name that indicates what it plots (look
    at other simulation folders for inspiration)
 1. Change the file to suit your needs. It should be fairly well-documented and

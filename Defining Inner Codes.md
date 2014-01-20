@@ -17,7 +17,6 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-# Defining inner codes
 **Author:** Stephan Wesemeyer
 
 **TODO:** Review for consistency with current class structure and serialization

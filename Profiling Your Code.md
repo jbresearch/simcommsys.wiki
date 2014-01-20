@@ -17,7 +17,6 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-# Profiling your code
 **Author:** Stephan Wesemeyer
 
 **TODO:** Update according to current Makefile.

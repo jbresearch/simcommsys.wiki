@@ -17,7 +17,6 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-# How to move parts of a repository into another repository
 **Author:** Stephan Wesemeyer
 
 
