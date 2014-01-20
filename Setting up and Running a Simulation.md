@@ -17,7 +17,6 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-# How to set up and run a simulation
 **Author:** Stephan Wesemeyer
 
 **TODO:** Update instructions according to current scripts.
@@ -26,47 +25,17 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 folder and update the documentation accordingly.
 
 
-# Assumptions
+### Assumptions
 
-1. You have a working svn directory:/path_to_svn_dir/ with the following
-   projects checked out
-   - Projects/ECW
-   - Programming
-   - Scripts
-
-
-# Prerequisites
-
-1. Ensure that the ECW, Programming and Scripts folders are up to date by using
-   svn up in each of them
-1. Ensure that you have /path_to_svn_dir/Scripts/Python, SimCommsys and Condor
-   in your search path, e.g. add
-```
-#add the Python folder to my Path
-PATH="/path_to_svn_dir/Scripts/Python:/path_to_svn_dir/Scripts/SimCommsys:
-/path_to_svn_dir/Scripts/Condor:$PATH"
-```
-   to the .bashrc file in your home directory.
-1. In Programming/branches/yourBranch run
-```
-make install
-```
-   This will create a bin.Arch/ directory in your home directory
-   containing the binaries for your CPU architecture (eg bin.x86_64
-   for 64-bit CPU/OS) within it the binaries adhere to the following
-   naming convention: name.yourBranch.debug and name.yourBranch.release,
-   e.g. simcommsys.jab.release.
-1. Ensure you have bin.Arch in your search path, e.g. add
-```
-#add bin.i686 directory to my Path
-PATH="$HOME/bin.i686:$PATH"
-```
-   to the .profile file in your home directory
+1. You have cloned and checked out the SimCommSys repository locally to
+   `/path_to_simcommsys/`.
+1. You have built and installed SimCommSys as explained in
+   [[[Building and Installing SimCommSys]]
 
 
 # Set Up The Simulation
 
-1. cd to /path_to/ECW/Results
+1. Change directory to /path_to/ECW/Results
 1. Set up a new directory for your simulation by copying the provided template,
    e.g.
 ```
