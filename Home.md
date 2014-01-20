@@ -29,28 +29,6 @@ Finally, a number of shell and python scripts are provided to encapsulate
 routine use cases.
 
 
-# Principal Classes
-
-The most important classes in this project are:
-- libcomm::montecarlo, which implements a distributed Monte Carlo simulator.
-   The simulator automatically detects convergence and terminates according
-   to the required confidence and tolerance level.
-- libcomm::commsys_simulator, which implements a libcomm::experiment as
-   required by libcomm::montecarlo for simulating the performance of a
-   complete communication system.
-- libcomm::commsys, which defines a complete block-based communication
-   system, including:
-   - libcomm::codec, the error-control codec
-   - libcomm::mapper, a symbol-mapping between the codec and modulator
-   - libcomm::blockmodem, the modulation scheme
-   - libcomm::channel, a model for the communications channel
-
-\image html CommSysFlowchart.png "Data Flow in CommSys"
-\image latex CommSysFlowchart.pdf "Data Flow in CommSys" width=\textwidth
-
-A ToDo list for the project is kept at \ref todo.
-
-
 # HowTos
 
 SimCommSys is a very powerful and as a consequence complex system which
