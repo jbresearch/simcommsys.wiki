@@ -27,7 +27,17 @@ rediscover the mistakes.
 Available documents are listed below, grouped separately for developers
 and users.
 
-## Development HowTos
+## User Documentation
+
+- [[Setting up and Running a Simulation]], provides details on how to:
+   - set up a new simulation
+   - run a simulation locally and on the cluster
+- [[Plotting Results of a Simulation]], provides details on how to turn the
+simulation results into graphs.
+- [[Defining Inner Codes]], explains how to define insertion/deletion
+correcting inner codes.
+
+## Development Documentation
 
 - [[Framework Overview]]
 - [[Setting up your Development Environment]], provides:
@@ -40,17 +50,7 @@ and users.
 - [[Profiling Your Code]], for guidance on using the profiler to help with
 code optimization.
 
-## User HowTos
-
-- [[Setting up and Running a Simulation]], provides details on how to:
-   - set up a new simulation
-   - run a simulation locally and on the cluster
-- [[Plotting Results of a Simulation]], provides details on how to turn the
-simulation results into graphs.
-- [[Defining Inner Codes]], explains how to define insertion/deletion
-correcting inner codes.
-
-## Other HowTos
+## Other Documentation
 
 - [[Moving parts of an SVN repository into another repository]], useful for
 moving material to a new SVN repository, keeping version history. This is
@@ -58,16 +58,17 @@ currently of little use to this project, since the move from svn to git,
 but has been kept for completeness.
 
 
-# Contributing Authors
+## About the project
+
+### Contributing Authors
 
 This is the list of authors who have contributed directly to the code base,
 together with their last known contact details. Authors are listed in
 order of decreasing contribution.
-- Johann A. Briffa <j.briffa@surrey.ac.uk>
-- Stephan Wesemeyer <s.wesemeyer@surrey.ac.uk>
+- Johann A. Briffa (<j.briffa@surrey.ac.uk>)
+- Stephan Wesemeyer (<s.wesemeyer@surrey.ac.uk>)
 
-
-# Project Funding
+### Project Funding
 
 Various parts of this software have been developed with support from the
 following funding sources. Sources are listed in chronological order.
