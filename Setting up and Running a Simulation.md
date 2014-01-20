@@ -133,15 +133,49 @@ screen -r <id>
 (where `<id>` is the screen session) to check it is running.
 
 
-## Running the simulation on the cluster
+## Running the simulation on a cluster/grid
 
-**TODO:** Update this to include information on the various cluster middleware
-currently supported (Condor, Sun Grid Engine, Torque, etc)
+SimCommSys supports running simulations on a cluster (or multiple clusters) by
+running simulation clients on cluster compute nodes.
+The only constraint is that the machine where the simulation server is running
+needs to be reachable from the cluster compute nodes on the TCP port where
+the server process is listening.
+Otherwise the principles are the same as for the local simulation.
+SimCommSys comes with scripts to facilitate submitting simulation clients
+on a number of cluster and grid middleware systems.
 
-The principles are the same as for the local simulation. The main difference
-is the way the jobs are submitted and where the server and client processes
-are located. The current convention is to run the server process on Hawker05
-and the client processes on the cluster, through the job scheduler.
+### Sun Grid Engine (SGE)
+
+**System:** These scripts were developed for the Albert supercomputing
+cluster at the University of Malta.
+
+**TODO:** This section still to be written.
+
+### Torque
+
+**System:** These scripts were developed for the FEPS CUDA cluster in the
+Faculty of Engineering and Physical Sciences, University of Surrey.
+
+**TODO:** This section still to be written.
+
+### EGEE (Enabling Grids for E-sciencE)
+
+**System:** These scripts were developed for the European EGEE project.
+
+**TODO:** The EGEE project officially ended, and the use of these scripts
+is deprecated; this section to be updated when an alternative grid system
+is identified and the scripts updated.
+
+### Condor
+
+**System:** These scripts were developed for the Tempest cluster in the
+Department of Computing, University of Surrey.
+
+**TODO:** Use of the tempest cluster is deprecated; this section to be updated
+when an alternative Condor system is identified and the scripts updated.
+
+The current convention is to run the server process on Hawker05 and the
+client processes on the cluster, through the job scheduler.
 If there are multiple people running simulations you need to ensure that every
 one is allocated a unique range of ports, e.g.
    - jab: 9999 - 9900
@@ -173,13 +207,13 @@ or just ensure that you only ever check code out on your desktop machine.
 submit-simcommsys.sh <tag> <count> <host> <first port> [<last port>]
 ```
    where:
-   - <tag> should be something like stable-99 and refers to the appropriate
+   - `<tag>` should be something like stable-99 and refers to the appropriate
       release but might just be your branch name, e.g. jab
-   - <count> is the number of processes you wish to start
-   - <host> this is the host where the  server process is located, usually hawker05
-   - <first port> is the first port on which the server process is listening
-   - <last port> is the last port on which the server process is listening (note
-      that <first port> must be less than <last port>)
+   - `<count>` is the number of processes you wish to start
+   - `<host>` this is the host where the  server process is located, usually hawker05
+   - `<first port>` is the first port on which the server process is listening
+   - `<last port>` is the last port on which the server process is listening (note
+      that `<first port>` must be less than `<last port>`)
    .
    So if you started a number of different server processes on hawker05
    which listen on consecutive ports in ascending order you can allocated
@@ -188,8 +222,9 @@ submit-simcommsys.sh <tag> <count> <host> <first port> [<last port>]
    process and hence will call submit-simcommsys.sh multiple times.
 
 There are several commands that are useful to query/control the cluster:
-1. condor_status gives an overview of how many CPUs the cluster has and whether
+
+1. `condor_status` gives an overview of how many CPUs the cluster has and whether
    they have been allocated to run any jobs
-1. condor_q shows the current queues of jobs running on the cluster
-1. condor_rm <user> removes all jobs owned by <user>
-1. condor_rm <condor.proc> removes the given job
+1. `condor_q` shows the current queues of jobs running on the cluster
+1. `condor_rm <user>` removes all jobs owned by `<user>`
+1. `condor_rm <condor.proc>` removes the given job
