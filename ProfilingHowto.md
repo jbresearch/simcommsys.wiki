@@ -1,7 +1,26 @@
+<!--
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
+-->
+
 # Profiling your code
 **Author:** Stephan Wesemeyer
 
-\todo Update according to current Makefile.
+**TODO:** Update according to current Makefile.
 
 
 In order to profile your code, you need to follow these steps:
@@ -36,22 +55,3 @@ path_to_my_branch/path_to_code_to_be_profiled/Profile/<Arch>/NameOfExecutable gm
 ```
 1. You can now open the NameOfExecutable_profile.txt in any editor and find out
    where your code spend most of its time
-
-# Copyright and license
-
-Copyright (c) 2010-2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.

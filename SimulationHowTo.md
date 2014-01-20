@@ -1,9 +1,28 @@
+<!--
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
+-->
+
 # How to set up and run a simulation
 **Author:** Stephan Wesemeyer
 
-\todo Update instructions according to current scripts.
+**TODO:** Update instructions according to current scripts.
 
-\todo Move necessary scripts, libraries, and templates into the simcommsys
+**TODO:** Move necessary scripts, libraries, and templates into the simcommsys
 folder and update the documentation accordingly.
 
 
@@ -179,7 +198,7 @@ simcommsys.<tag>.release -e localhost:<port>
 
 # Running the simulation on the cluster
 
-\todo Update this to include information on the various cluster middleware
+**TODO:** Update this to include information on the various cluster middleware
 currently supported (Condor, Sun Grid Engine, Torque, etc)
 
 The principles are the same as for the local simulation. The main difference
@@ -237,22 +256,3 @@ There are several commands that are useful to query/control the cluster:
 1. condor_q shows the current queues of jobs running on the cluster
 1. condor_rm <user> removes all jobs owned by <user>
 1. condor_rm <condor.proc> removes the given job
-
-# Copyright and license
-
-Copyright (c) 2010-2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.

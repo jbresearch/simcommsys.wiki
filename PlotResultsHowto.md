@@ -1,9 +1,28 @@
+<!--
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
+-->
+
 # How to plot the results of a simulation
 **Author:** Stephan Wesemeyer
 
-\todo Update instructions according to current scripts.
+**TODO:** Update instructions according to current scripts.
 
-\todo Move necessary scripts, libraries, and templates into the simcommsys
+**TODO:** Move necessary scripts, libraries, and templates into the simcommsys
 folder and update the documentation accordingly.
 
 
@@ -78,22 +97,3 @@ export PYTHONPATH
       not return a description that includes \n
    - Coding errors are best investigated by looking at other plot files in
       other simulations and looking for differences.
-
-# Copyright and license
-
-Copyright (c) 2010-2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.

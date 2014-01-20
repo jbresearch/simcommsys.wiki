@@ -1,3 +1,22 @@
+<!--
+Copyright (c) 2010-2013 Johann A. Briffa
+
+This file is part of SimCommSys.
+
+SimCommSys is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SimCommSys is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
+-->
+
 # How to set up your development environment
 **Authors:** Stephan Wesemeyer, Johann Briffa
 
@@ -119,7 +138,7 @@ platform documented earlier):
 - RHEL AS 4 with G++ 3.4.6 and Boost 1.32
 - Scientific Linux CERN 3 with G++ 3.2.3 and Boost 1.32
 
-\todo In the above, document which system each is, to facilitate removal
+**TODO:** In the above, document which system each is, to facilitate removal
 or updating in the future.
 
 
@@ -342,22 +361,3 @@ already present, as far as possible, unless this is already non-conforming.
 Setting your editor preference helps avoid needless automatic editing, which
 complicates merges.
 Edits which are primarily sylistic should be committed separately.
-
-# Copyright and license
-
-Copyright (c) 2010-2013 Johann A. Briffa
-
-This file is part of SimCommSys.
-
-SimCommSys is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-SimCommSys is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
