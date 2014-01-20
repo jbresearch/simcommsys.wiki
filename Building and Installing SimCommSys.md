@@ -45,9 +45,14 @@ PATH="/path_to_simcommsys/Scripts/Server:$PATH"
 make install
 ```
    in your `/path_to_simcommsys/` folder.
-   This will create a `bin.Arch/` directory in your home directory, where
-   `Arch` depends on your CPU architecture (e.g. `bin.x86_64` for 64-bit
-   CPU/OS), and installs the binaries there.
+   This will build the debug and release versions of all (i.e. main and
+   test sets) SimCommSys binaries, with all available optional libraries
+   (i.e. OpenMP, OpenMPI, GnuMP, and CUDA).
+   For other available options, run `make` on its own.
+   Binaries are installed in the `bin.Arch/` directory in your home directory,
+   where `Arch` depends on your CPU architecture (e.g. `bin.x86_64` for
+   64-bit CPU/OS).
+   If the folder does not exist, it will be created.
    Within this folder, the binaries adhere to the following naming convention:
    `name.branch.build` (e.g. `simcommsys.master.release` for the release
    build of the main simulator in the master branch).
