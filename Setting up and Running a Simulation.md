@@ -17,12 +17,7 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-**Author:** Stephan Wesemeyer
-
-**TODO:** Update instructions according to current scripts.
-
-**TODO:** Move necessary scripts, libraries, and templates into the simcommsys
-folder and update the documentation accordingly.
+**Authors:** Stephan Wesemeyer, Johann A. Briffa
 
 
 ## Assumptions
