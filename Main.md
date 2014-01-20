@@ -23,7 +23,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 \author   Johann Briffa
 
 
-\section intro Introduction
+# Introduction
 
 The SimCommSys project consists of a set of C++ libraries for simulating
 communication systems using a distributed Monte Carlo simulator.
@@ -37,7 +37,7 @@ Finally, a number of shell and python scripts are provided to encapsulate
 routine use cases.
 
 
-\section classes Principal Classes
+# Principal Classes
 
 The most important classes in this project are:
 - libcomm::montecarlo, which implements a distributed Monte Carlo simulator.
@@ -59,7 +59,7 @@ The most important classes in this project are:
 A ToDo list for the project is kept at \ref todo.
 
 
-\section howtos HowTos
+# HowTos
 
 SimCommSys is a very powerful and as a consequence complex system which
 requires a fairly steep learning curve.
@@ -70,7 +70,7 @@ information then please update them so that the next person doesn't have to
 rediscover the mistakes.
 Available HowTos are listed below, grouped separately for developers and users.
 
-\subsection devhowto Development HowTos
+## Development HowTos
 
 - \ref developmentenvironment, provides:
    - details on the required development packages
@@ -82,7 +82,7 @@ Available HowTos are listed below, grouped separately for developers and users.
 - \ref profiling, for guidance on using the profiler to help with code
    optimization.
 
-\subsection userhowto User HowTos
+## User HowTos
 
 - \ref simulation, provides details on how to:
    - set up a new simulation
@@ -92,14 +92,14 @@ Available HowTos are listed below, grouped separately for developers and users.
 - \ref innercodes, explains how to define insertion/deletion correcting
    inner codes.
 
-\subsection otherhowto Other HowTos
+## Other HowTos
 
 - \ref svnmove, useful for moving material to a new SVN repository, keeping
    version history. This is currently of little use to this project, since
    the move from svn to git, but has been kept for completeness.
 
 
-\section authors Contributing Authors
+# Contributing Authors
 
 This is the list of authors who have contributed directly to the code base,
 together with their last known contact details. Authors are listed in
@@ -108,7 +108,7 @@ order of decreasing contribution.
 - Stephan Wesemeyer <s.wesemeyer@surrey.ac.uk>
 
 
-\section funding Project Funding
+# Project Funding
 
 Various parts of this software have been developed with support from the
 following funding sources. Sources are listed in chronological order.
