@@ -55,63 +55,74 @@ cp -r /path_to_simcommsys/Examples/TemplateFolder NewSimulations
 
 ## Running the simulation locally
 
-This section shows you how to run a simulation in client-server mode but
-not on the cluster.
-There are 2 simulation modes: abstract and conventional
--  "abstract" uses a logarithmic scale (ie the steps between simulations are
-   obtained using a multiplier)
--  "conventional" uses a standard interval by which the values are
-   increased/decreased.
+This section shows you how to run a simulation in client-server mode on a
+single machine.
 
-### For "abstract" simulations
-
-1. cd to YourSimulation/
+1. Change directory to `/path_to_experiments/NewSimulations`
 1. run the following command to generate data points for a logarithmic scale
 ```
-simulate-batch.sh abstract <tag> <port> "[<start> [<mult> [<end> [<floor> [<tol> [<conf>]]]]]]" systemName.txt
+simcommsys-batch.sh <tag> <port> <other> [<systems>]
+<systems> is a list of systems to simulate in parallel
+Simulations are run in screen processes named <port.system>
 ```
    where:
-   - abstract indicates a logarithmic scale
-   - <tag> is the name of your branch, e.g. jab
-   - <port> is the port number on which the server should listen
-   .
-   The parameters in quotes have some default values and hence can be omitted
-   if the default is correct
-   - <start>(0.5) : is the value from which the simulation should start
-      (eg snr in dB or insertion/deletion probability)
-   - <mult>(0.8) : is the value with which the simulator will multiply to
-      obtain the next value at which to start a new simulation
-   - <end>(1e-5) : is the end value at which the simulation will finish
-      (unless the floor value has been reach previously)
-   - <floor>(1e-5) : is the error level that once surpassed will actually
-      terminate the simulation even if the end value has not been reached.
-   - <tol>(0.20) : is the interval around the measured value in which the
-      true result should lie
-   - <conf>(0.80) : is the confidence level that the result lies within the
-      tolerance interval
-   .
-   The tol and conf parameters determine how long the monte carlo simulation
-   is going to run. The lower the tolerance interval and the higher the
-   required confidence level is set the longer the simulation will need to
-   run to achieve that. In order to obtain results that are publishable,
-   these values should be set to tol=0.05 (ie the true result will be within
-   +/-5% of the measured result) and conf=0.99 (ie we are 99% certain that
-   the true result lies within that tolerance level).
-   For tol=0.05 and conf=0.99, if the measure value is 1 then we are 99%
-   confident that the true result is between 0.95 and 1.05.
+   - `<tag>` is the build tag name (XX in simcommsys.XX.release)
+   - `<port>` is the first port on which the server should listen, or 'local'.
+   If multiple systems are to be simulated, this is the first port used; this
+   value is decremented for each subsequent system.
+   - `<other>` contains any other parameters to pass to simcommsys, defining
+   the simulation parameters.
+   Typically this will include, at least:
+      - `--start arg` is the channel parameter from which the simulation
+      should start (e.g. SNR in dB or insertion/deletion probability)
+      - `--stop arg` is the final channel parameter at which the simulation will finish
+      (unless the result floor value has been reach previously)
+   and
+      - `--step arg` is the value which the simulator will add to obtain
+      the channel parameter for the next simulation point
+   or
+      - `--mul arg` is the value which the simulator will multiply to
+      the channel parameter to obtain the channel parameter for the next
+      simulation point
+   A number of other parameters have some default values or action and hence
+   can be omitted if the default is correct. These include:
+      - `--floor-min arg` specifies a threshold so that the simulation is
+      stopped when at least one result converges below this value
+      - `--floor-max arg` specifies a threshold so that the simulation is
+      stopped when all results converges below this value
+      - `--confidence arg` is the confidence level for computing margin of
+      error (e.g. 0.90 for 90%)
+      - `--relative-error arg` is the target error margin, as a fraction of
+      result mean (e.g. 0.15 for ±15%)
+   To obtain a complete list of supported parameters and their default values,
+   run `simcommsys.master.release --help`.
+   Note that the confidence and relative error parameters determine how long
+   the monte carlo simulation is going to run.
+   The lower the relative error and the higher the required confidence level
+   is set the longer the simulation will need to run to achieve that.
+   In order to obtain results that are publishable, it is recommended
+   that these values should be set to a relative error of 0.05 (i.e. the
+   true result will be within ±5% of the measured result) and a confidence
+   interval of 0.99 (i.e. we are 99% certain that the true result lies within
+   the specified relative error interval).
+   For these values, if the measured result is 1 then we are 99% confident
+   that the true result is between 0.95 and 1.05.
    For quick and dirty results and hence quicker results which are still
    indicative the default values are acceptable.
-   - systemName.txt is the name of the system to simulate which must be
-      under the directory Simulators
+   - `<systems>` is a list of systems to simulate (started concurrently).
+   Each system is specified by providing the absolute of relative path to the
+   simulator file - typically these would be in the directory `Simulators`.
 1. You can now start as many client process as you have CPUs by executing:
 ```
 simcommsys.<tag>.release -e localhost:<port>
 ```
    where:
-   - <tag> is the name of your branch, e.g. jab
-   - <port> is the port number you specified in step 2
+   - `<tag>` is the build tag name (XX in simcommsys.XX.release)
+   - `<port>` is the port number you specified in the previous step.
 
-Note that the simulator runs in a screen session, type
+Note that, when started with `simcommsys-batch.sh` the simulator server runs
+in a screen session.
+Use
 ```
 screen -ls
 ```
@@ -119,55 +130,8 @@ to check that a session is running and
 ```
 screen -r <id>
 ```
-(where <id> is the screen session) to check it is running.
+(where `<id>` is the screen session) to check it is running.
 
-### For "conventional" simulations
-
-1. cd to YourSimulation/
-1. run the following command to generate data points for a logarithmic scale
-```
-simulate-batch.sh conventional <tag> <port> "[<start> [<step> [<end> [<floor> [<tol> [<conf>]]]]]]" systemName.txt
-```
-   where:
-   - conventional indicates a linear scale
-   - <tag> is the name of your branch, e.g. jab
-   - <port> is the port number on which the server should listen
-   .
-   The parameters in quotes have some default values and hence can be omitted
-   if the default is correct
-   - <start>(0.0) : is the value from which the simulation should start (eg SNR
-      in dB or insertion/deletion probability)
-   - <step>(0.25) : is the value which the simulator will add to obtain the next
-      value at which to start a new simulation
-   - <end>(3.0) : is the end value at which the simulation will finish (unless
-      the floor value has been reach previously)
-   - <floor>(1e-5) : is the error level that once surpassed will actually
-      terminate the simulation even if the end value has not been reached.
-   - <tol>(0.20) : is the interval around the measured value in which the true
-      result should lie
-   - <conf>(0.80) : is the confidence level that the result lies within the
-      tolerance interval
-   .
-   The tol and conf parameters determine how long the monte carlo simulation
-   is going to run. The lower the tolerance interval and the higher the
-   required confidence level is set the longer the simulation will need to
-   run to achieve that. In order to obtain results that are publishable,
-   these values should be set to tol=0.05 (ie the true result will be within
-   +/-5% of the measured result) and conf=0.99 (ie we are 99% certain that
-   the true result lies within that tolerance level).
-   For tol=0.05 and conf=0.99, if the measure value is 1 then we are 99%
-   confident that the true result is between 0.95 and 1.05.
-   For quick and dirty results and hence quicker results which are still
-   indicative the default values are acceptable
-   - systemName.txt is the name of the system to simulate which must be under
-      the directory Simulators
-1. You can now start as many client process as you have CPUs by executing:
-```
-simcommsys.<tag>.release -e localhost:<port>
-```
-   where:
-   - <tag> is the name of your branch, e.g. jab
-   - <port> is the port number you specified in step 2
 
 ## Running the simulation on the cluster
 
