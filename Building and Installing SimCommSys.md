@@ -20,7 +20,9 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 **Author:** Johann A. Briffa
 
 This document describes the pre-requisites for building and installing
-SimCommSys on Linux and Windows systems.
+SimCommSys on Linux systems.
+
+**TODO:** Add instructions for Windows systems.
 
 ### Assumptions
 
