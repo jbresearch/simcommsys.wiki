@@ -20,7 +20,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 **Authors:** Stephan Wesemeyer, Johann A. Briffa
 
 This document describes the prerequisites for checking out, building, and
-developing SimCommSys on [Linux](#linux) and [Windows](#windows).
+developing SimCommSys on [Linux](#linux-setup) and [Windows](#windows-setup).
 
 **NOTE:** Windows is usually a second-class citizen and the main development
 branch may not always compile.
@@ -30,7 +30,7 @@ Tagged stable versions, however, should always be tested to compile and run
 on all supported operating systems and development environments.
 
 
-## Linux Setup <a name="linux"></a>
+## Linux Setup
 
 The reference Linux setup is an Ubuntu 12.04 LTS (64-bit) server system with:
 - G++ 4.6.3
@@ -116,7 +116,7 @@ platform documented earlier):
 
 
 
-## Windows Setup <a name="windows"></a>
+## Windows Setup
 
 The current supported IDE for Windows is Microsoft Visual Studio 2010.
 It is recommended to use the Premium or Ultimate edition, as these contains
