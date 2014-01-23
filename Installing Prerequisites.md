@@ -55,10 +55,9 @@ Optional components include development versions of:
 
 The code base is meant to be edited using an IDE; on Linux, development uses:
 - Eclipse 3.7.2 (Indigo) with the C Development Toolkit (CDT)
+- An equivalent alternative is to use NVIDIA Nsight Eclipse Edition
 - EGit plugin for git integration (optional)
 - Eclox plugin for Doxygen integration (optional)
-
-An equivalent alternative is to use NVIDIA Nsight Eclipse Edition.
 
 For interpreting and plotting simulation results, a library and scripts are
 provided in Python. These require:
