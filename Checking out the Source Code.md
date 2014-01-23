@@ -24,13 +24,13 @@ includes instructions for contributing to the project.
 As a small project with few developers, SimCommSys uses a centralized workflow.
 However, two repositories are kept:
 - the public blessed repository:
-   - clone: <git@github.com:jbresearch/simcommsys.git>
+   - clone: `git@github.com:jbresearch/simcommsys.git>`
    - is publicly accessible
    - the project maintainer has write access and is responsible for
       pushing changes from the main shared development repository
 - the main shared development repository:
-   - clone: <ssh://git@guinevere.res.um.edu.mt:2222/simcommsys.git>
-   - clone: <ssh://git@guinevere.res.um.edu.mt:22/simcommsys.git>
+   - clone: `ssh://git@guinevere.res.um.edu.mt:2222/simcommsys.git`
+   - clone: `ssh://git@guinevere.res.um.edu.mt:22/simcommsys.git`
       (only from within the University of Malta firewall)
    - is accessible only to developers
    - each developer has write access to their personal branch namespace
