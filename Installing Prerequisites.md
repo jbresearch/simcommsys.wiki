@@ -156,16 +156,12 @@ link available through the start menu.
 run `bootstrap.bat`.
 1. In order to build the binaries for the 64-bit version of Boost, issue
 
-```
-bjam --toolset=msvc-10.0 address-model=64 --build-type=complete stage
-```
+      bjam --toolset=msvc-10.0 address-model=64 --build-type=complete stage
 
 Then move the contents of `stage\lib` to `lib\x64`.
 1. For the 32-bit version, you need the command
 
-```
-bjam --toolset=msvc-10.0 --build-type=complete stage
-```
+      bjam --toolset=msvc-10.0 --build-type=complete stage
 
 Then move the contents of `stage\lib` to `lib\win32`.
 Between builds remove the directories `bin.v2` and `stage`.
