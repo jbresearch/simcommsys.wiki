@@ -34,30 +34,22 @@ The `informed_modulator` adds a demodulation interface that can make use
 of prior information, while `stream_modulator` adds support for stream
 transmission and reception.
 
-## Inner Code Classes
-
-Inner codes can be specified using one of two classes:
-
-1. `dminner`: sparse code + distributed marker, BSID channel, bit-level
-   (suboptimal) decoder, according to Davey-MacKay model.
-1. `marker`: data bits + marker bits, bit-level MAP decoder, according to
-   Ratzer model.
-1. `tvb`: a generalization of dminner construction, with QIDS channel and some
-   other options, uses a symbol-level (MAP) decoder.
-
-We consider the details for each in turn. In the following we explain those
-elements in the latest canonical representation that are not self-evident.
-In general, a comment phrased as a question indicates a boolean flag.
-General recommendations for all classes:
+General notes and recommendations for all classes:
+- Documentation is only given for the latest canonical representation.
+- A comment phrased as a question indicates a boolean flag.
 - It is suggested that the math used is `double` generally, and `float` for
-   the channel receiver metric computation, with normalization on.
+the channel receiver metric computation, with normalization on.
 - If there is any doubt with respect to math range problems, then use `double`
-   for the channel receiver metric computation and `logrealfast` otherwise
-   (without normalization should also be fine for `logrealfast`). This
-   is significantly slower (about 6x between `logrealfast` and `double`
-   if memory serves me right).
+for the channel receiver metric computation and `logrealfast` otherwise
+(without normalization should also be fine for `logrealfast`). This is
+significantly slower (about 6x between `logrealfast` and `double` if memory
+serves me right).
 
 ### DMinner
+
+This class defines an encoding using a sparse code + distributed marker,
+suitable for the BSID channel, with a bit-level (suboptimal) decoder,
+according to Davey-MacKay model.
 
 1. *Version*: currently 4
 1. *User threshold?*: if the flag is set, this is followed by two floating-point
@@ -103,7 +95,17 @@ General recommendations for all classes:
          sequence. Every block starts using these from the beginning.
 
 
+### Marker
+
+This class defines an encoding using data bits + marker bits, bit-level MAP
+decoder, according to Ratzer model.
+
+**TODO:** Document this class.
+
 ### TVB
+
+This class defines an encoding using a generalization of dminner construction,
+with QIDS channel and some other options, uses a symbol-level (MAP) decoder.
 
 1. *Version*: currently 10
 1. *Inner threshold*: floating-point number, representing the threshold
