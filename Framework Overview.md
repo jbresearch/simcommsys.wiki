@@ -18,19 +18,3 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
 ![Data Flow in CommSys](Figures/CommSysFlowchart.png)
-
-The most important classes in this project are:
-- libcomm::montecarlo, which implements a distributed Monte Carlo simulator.
-   The simulator automatically detects convergence and terminates according
-   to the required confidence and tolerance level.
-- libcomm::commsys_simulator, which implements a libcomm::experiment as
-   required by libcomm::montecarlo for simulating the performance of a
-   complete communication system.
-- libcomm::commsys, which defines a complete block-based communication
-   system, including:
-   - libcomm::codec, the error-control codec
-   - libcomm::mapper, a symbol-mapping between the codec and modulator
-   - libcomm::blockmodem, the modulation scheme
-   - libcomm::channel, a model for the communications channel
-
-A ToDo list for the project is kept at [[ToDo]].

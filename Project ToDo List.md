@@ -17,43 +17,38 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-# Project ToDo List
 **Author:** Johann A. Briffa
-
-
-# Introduction
 
 Tasks identified to be done, in order of decreasing priority. We divide this
 into two sections: the first is restricted to development concerns only, while
-the second involves new features (ie tasks that reach a research objective).
+the second involves new features (i.e. tasks that reach a research objective).
 It is good to annotate these by how important they are:
-- Urgent: fixes for bugs causing problems with plain build
-- Important: fixes for bugs causing problems with other builds
+- **[Urgent]** fixes for bugs causing problems with plain build
+- **[Important]** fixes for bugs causing problems with other builds
+
 The above two refer to problems that cause broken builds or erroneous results,
 and should be done before a merge to the master branch.
-- High: high-priority tasks that do not cause broken builds or erroneous results
+- **[High]** high-priority tasks that do not cause broken builds or erroneous
+results.
 
-# Documentation
+## Documentation
 
-- Update development documentation to reflect use of git [High]
-- Add user documentation explaining parameters accepted for every commsys
-  component available (ie. the list given in the paper) [High]
+- Add user documentation explaining parameters accepted for every `commsys`
+  component available (i.e. the list given in the paper) **[High]**
 
-# Development
+## Development
 
-- Refactor codec_softout_mapped and codec_reshaped to take base class by
+- Refactor `codec_softout_mapped` and `codec_reshaped` to take base class by
   serialization rather than as a template parameter
-- Remove mapper class from commsys objects; replace functionality with the
-  use of codec_softout_mapped
+- Remove `mapper` class from `commsys` objects; replace functionality with the
+  use of `codec_softout_mapped`
 
-# Feature Requests
+## Feature Requests
 
-- Add support for specifying interface arithmethic type in commsys objects
+- Add support for specifying interface arithmethic type in `commsys` objects
 - Add facility for puncturing/padding at the mapper interface
 - Plot posterior PDF at given boundary locations
-- Generalize BPMR model to work with TVB [shelve for now]
-- Implement BPMR receiver side [shelve for now]
-- Implement simulator to capture boundary pdf entropy [shelve for now]
-- Implement simulator to capture symbol pdf entropy [shelve for now]
-
-# Low-Level ToDo List
+- Generalize BPMR model to work with TVB **[shelve for now]**
+- Implement BPMR receiver side **[shelve for now]**
+- Implement simulator to capture boundary pdf entropy **[shelve for now]**
+- Implement simulator to capture symbol pdf entropy **[shelve for now]**
