@@ -20,32 +20,35 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 **Author:** Stephan Wesemeyer
 
 
-# Requirements
+## Requirements
 
 1. Filesystem access to the destination repo (mandatory)
 1. Filesystem or remote access to the source repo
 
 
-# Method
+## Method
 
 1. Create a dump for the required parts of the source repo. This can be done
    in one of two ways:
-   1. Directly, using rsvndump. This method is simplest, as it automatically
+   1. Directly, using `rsvndump`. This method is simplest, as it automatically
       creates files that were copied from other paths in the repo, without
       having to include those other paths as well. The disadvantage is that
       any revisions in the earlier paths are now merged in a single revision.
-      Further, there are cases where rsvndump creates unusable dumps, usually
-      because of extraneous deletes on non-existent files. This seems to be
-      a bug in rsvndump. To use this method:
-```
-rsvndump URL:repo/path |gzip -9c > source.dump.gz
-```
-   1. Indirectly, using svndumpfilter on a complete dump created earlier.
+      Further, there are cases where `rsvndump` creates unusable dumps,
+      usually because of extraneous deletes on non-existent files. This
+      seems to be a bug in rsvndump. To use this method:
+
+      ```
+      rsvndump URL:repo/path |gzip -9c > source.dump.gz
+      ```
+
+   1. Indirectly, using `svndumpfilter` on a complete dump created earlier.
       This method avoids the problems mentioned above.
 1. Load the dump into the target repo. The path within the repo must already
    exist. Note that this needs filesystem access to the repo. To do this:
-```
-gzip -cd < filtered.dump.gz |svnadmin load --parent-dir path/ ./repo/
-```
+
+   ```
+   gzip -cd < filtered.dump.gz |svnadmin load --parent-dir path/ ./repo/
+   ```
 
 **TODO:** Document use of svndumpfilter.
