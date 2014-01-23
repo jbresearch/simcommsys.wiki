@@ -62,8 +62,8 @@ An equivalent alternative is to use NVIDIA Nsight Eclipse Edition.
 
 ### Installing the Necessary Software
 
-This document assumes that you are working with an Ubuntu 12.04 LTS (64-bit)
-server.
+Installing prerequisites is very simple if you are working with the reference
+Ubuntu 12.04 LTS (64-bit) server.
 If you are starting from scratch, download the necessary ISO from Canonical
 (http://www.ubuntu.com/download/server).
 Next, add the following third-party repository.
@@ -129,7 +129,8 @@ Installing this is simply a matter of:
 - Downloading the latest service pack (currently SP1) and installing it.
 - Downloading the MSDN Library documentation and installing it.
 
-All DVDs above may be obtained through MSDNAA.
+If you have an MSDN or MSDNAA subscription, DVDs to install the above may
+be obtained there.
 
 ### Installing Boost
 
@@ -138,32 +139,36 @@ installed.
 However, since the Solution may be built either as 32-bit (Win32) or 64-bit
 (x64), you need two versions for the Boost libraries, one for each platform.
 The location of the Boost root directory should be pointed to by the
-environmental variable \c BOOST_ROOT.
-The 32-bit libraries are assumed to be under \c BOOST_ROOT/lib/w32, whereas the
-64-bit libraries are assumed to be under \c BOOST_ROOT/lib/x64.
+environmental variable `BOOST_ROOT`.
+The 32-bit libraries are assumed to be under `BOOST_ROOT/lib/w32`, whereas the
+64-bit libraries are assumed to be under `BOOST_ROOT/lib/x64`.
 
 1. Download the distribution from `http://www.boost.org/users/download/`.
 It is recommended to use the same version as in Linux builds.
 1. Extract this to a suitable folder
-(e.g. <tt>C:\\Program Files\\boost</tt>)
+(e.g. `C:\Program Files\boost`).
 This will create a subfolder according to the version installed
-(e.g. <tt>C:\\Program Files\\boost\\boost_1_54_0</tt>)
-1. Set the \c BOOST_ROOT environment variable to this folder; in Windows 7 and
+(e.g. `C:\Program Files\boost\boost_1_54_0`).
+1. Set the `BOOST_ROOT` environment variable to this folder; in Windows 7 and
 above this can be done through the 'Edit environment variables for your account'
 link available through the start menu.
 1. Open a terminal and go into this folder. To prepare the installation process
-run \c bootstrap.bat.
+run `bootstrap.bat`.
 1. In order to build the binaries for the 64-bit version of Boost, issue
+
 ```
 bjam --toolset=msvc-10.0 address-model=64 --build-type=complete stage
 ```
-Then move the contents of <tt>stage\\lib</tt> to <tt>lib\\x64</tt>.
+
+Then move the contents of `stage\lib` to `lib\x64`.
 1. For the 32-bit version, you need the command
+
 ```
 bjam --toolset=msvc-10.0 --build-type=complete stage
 ```
-Then move the contents of <tt>stage\\lib</tt> to <tt>lib\\win32</tt>.
-Between builds remove the directories \c bin.v2 and \c stage.
+
+Then move the contents of `stage\lib` to `lib\win32`.
+Between builds remove the directories `bin.v2` and `stage`.
 
 ### Setting up
 
@@ -194,7 +199,7 @@ file under the folder Installer and choose "Install".
 If this is greyed out, you need to build the solution first.
 Make sure that you select the Win32 platform when doing so.
 It is recommended that the binaries are installed under
-<tt>c:\\Program Files (x86)\\SimCommSys</tt>,
+`c:\Program Files (x86)\SimCommSys`,
 which is the default option in this case.
 
 To install the 64-bit binaries right click on the "Install x64" project file
@@ -202,5 +207,5 @@ under the folder Installer and choose "Install".
 If this is greyed out, you need to build the solution first.
 Make sure that you select the x64 platform when doing so.
 It is recommended that the binaries are installed under
-<tt>c:\\Program Files\\SimCommSys</tt>,
+`c:\Program Files\SimCommSys`,
 which is the default option in this case.
