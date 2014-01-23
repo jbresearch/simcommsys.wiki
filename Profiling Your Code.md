@@ -61,7 +61,7 @@ In order to profile your code, you need to follow these steps:
       on the main development branch)
    - `<any required parameters>` are the parameters you would usually pass to
       this program
-1. This will produce a file called gmon.out containing the desired profiling
+1. This will produce a file called `gmon.out` containing the desired profiling
    information. To turn this binary file into human readable form, execute
 
    ```
