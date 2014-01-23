@@ -31,7 +31,10 @@ and users.
 
 ### User Documentation
 
-- [[Installing Prerequisites]]
+- [[Installing Prerequisites]], provides details on the required development
+packages.
+- [[Checking out the Source Code]], provides details on how to check out
+the code and contribute to the project.
 - [[Building and Installing SimCommSys]]
 - [[Setting up and Running a Simulation]], provides details on how to:
    - set up a new simulation
@@ -43,11 +46,12 @@ correcting inner codes.
 
 ### Development Documentation
 
-- [[Installing Prerequisites]]
-- [[Setting up your Development Environment]], provides:
-   - details on the required development packages
-   - instructions on how to set up Eclipse/Visual Studio
-   - details on how to check out the code
+- [[Installing Prerequisites]], provides details on the required development
+packages.
+- [[Checking out the Source Code]], provides details on how to check out
+the code and contribute to the project.
+- [[Setting up your Development Environment]], provides instructions on how
+to set up Eclipse/Visual Studio
 - [[Framework Overview]]
 - [[Extending SimCommSys]]: my first codec, provides a quick introduction to:
    - the classes required to write a codec

@@ -19,165 +19,52 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 
 **Authors:** Stephan Wesemeyer, Johann A. Briffa
 
-The SimCommSys project can be built on either Linux or Windows.
-However, Windows is usually a second-class citizen and the main development
-branch will not always compile for Windows.
-Main development takes place on Linux and effort is made to ensure that the
-main development branch compiles and works.
-Tagged stable branches, however, should always be tested to compile and run
-on all supported operating systems and development environments.
+This document describes how to set up the development environments
+on [Linux](#linux) and [Windows](#windows) systems.
 
-This document describes the pre-requisites for developing on Linux and Windows
-and how to set up the development environments.
+## Assumptions
 
+1. You have installed all required software
+   (c.f. [[Installing Prerequisites]]).
+1. You have cloned and checked out the SimCommSys repository locally to
+   `/path_to_simcommsys/`.
+1. Your working SimCommSys directory is up to date by using
+   `git pull`.
 
-# Software Required
+## IDE Setup on Linux <a name="linux"></a>
 
-The code base is meant to be edited using an IDE; requirements depend on
-the operating system:
-- Linux development is based on an Ubuntu 12.04 LTS (64-bit) reference
-   platform, and includes:
-   - G++ 4.6.3
-   - Eclipse 3.7.2 with EGit plugin and Eclox for Doxygen access.
-- Windows development is based on a Windows Server 2008 R2 (64-bit) reference
-   platform, and assumes Microsoft Visual Studio 2010; the Premium version is
-   suggested for its performance-related tools.
+The currently supported IDE on Linux is Eclipse (or equivalently NVIDIA
+Nsight Eclipse Edition), which will need to be configured as follows:
 
-Other than G++ and GNU Make, the principal build requirement for SimCommSys
-is a recent development version of Boost, together with the 'Program
-Options' optional component.
-The reference version is Boost 1.46.1 as found in the standard Ubuntu repos
-(later versions should also probably work).
-It is suggested to install all optional components, as these may be used in
-later versions of this software.
-
-Further details on how to install each platform follows.
-
-
-# Linux Development Environment
-
-
-## Installing the Necessary Software
-
-This document assumes that you are working with an Ubuntu 12.04 LTS
-(64-bit) server as that's the current University of Surrey supported desktop
-environment.
-If you are starting from scratch, download the necessary ISO from Canonical
-(http://www.ubuntu.com/download/server).
-Next, add the following third-party repositories.
-
-```
-# Johann A. Briffa's repo (for the development meta-packages):
-echo "deb http://guinevere.res.um.edu.mt/packages/ precise main" | sudo tee /etc/apt/sources.list.d/jb.list
-wget -q -O - http://guinevere.res.um.edu.mt/keys/jabriffa.pub | sudo apt-key add -
-# Canonical Partner:
-sudo sed -i '/precise partner/ s/# //' /etc/apt/sources.list
-# Chrome:
-echo "deb http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-# Medibuntu:
-sudo wget --output-document=/etc/apt/sources.list.d/medibuntu.list http://www.medibuntu.org/sources.list.d/$(lsb_release -cs).list
-sudo aptitude update && sudo aptitude install -y medibuntu-keyring
-# VirtualBox:
-echo "deb http://download.virtualbox.org/virtualbox/debian precise contrib non-free" | sudo tee /etc/apt/sources.list.d/virtualbox.list
-wget -q http://download.virtualbox.org/virtualbox/debian/oracle_vbox.asc -O- | sudo apt-key add -
-```
-
-**Note:** The VirtualBox repository is only needed if you want to install a virtual
-machine, for example for Windows development.
-
-Once this has been done, update the package lists and install the meta-packages.
-This will automatically install the necessary dependencies for SimCommSys
-development.
-
-```
-# once we're done, update the package lists
-sudo aptitude update
-# install the meta-packages
-sudo aptitude install jbdevelopment jbdesktop
-```
-
-**Note:** The \c jbdevelopment package is required for building the project.
-The \c jbdesktop package is only needed for a desktop system, and provides the
-necessary software and environment.
-
-
-## Installing Boost Manually
-
-If the version in your OS repos is too old (or if you do not have the
-authority to do the installation), it is possible to install this locally
-(in your home directory) with the following commands, replacing the version
-as needed:
-
-```
-svn co http://svn.boost.org/svn/boost/tags/release/Boost_1_47_0
-cd Boost_1_47_0
-./bootstrap.sh --prefix=$HOME
-./b2 install
-```
-
-Of course you will need to add the local folders into your compiler and
-linker search paths, using (for bash):
-
-```
-export LIBRARY_PATH=$HOME/lib:$LD_LIBRARY_PATH
-export C_INCLUDE_PATH=$HOME/include:$C_INCLUDE_PATH
-export CPLUS_INCLUDE_PATH=$HOME/include:$CPLUS_INCLUDE_PATH
-```
-
-
-## Other Distributions
-
-The code base is meant to be as platform-independent as possible.
-However, the varying support of standard C++ and other odd differences
-between compilers mean that untested platforms may cause problems.
-We document here the platforms currently in use (in addition to the reference
-platform documented earlier):
-- Fedora Core 6 with G++ 4.1.2 and Boost 1.33.1
-- RHEL AS 4 with G++ 3.4.6 and Boost 1.32
-- Scientific Linux CERN 3 with G++ 3.2.3 and Boost 1.32
-
-**TODO:** In the above, document which system each is, to facilitate removal
-or updating in the future.
-
-
-## Eclipse Integrated Development Environment
-
-The currently supported IDE on Linux is Eclipse.
-This can be installed by adding the packages \c eclipse, \c eclipse-cdt,
-and \c eclipse-egit on Ubuntu; note that these are already included as
-dependencies of the \c jbdevelopment meta-package.
-An equivalent alternative is to use NVIDIA Nsight Eclipse Edition.
-Eclipse will need to be configured as follows:
-
-1. Start eclipse and choose your local repository as the location for your
+1. Start Eclipse and choose your local repository as the location for your
 workspace.
 1. Close the welcome screen.
 1. Import the JAB code style file:
    - Select Window->Preferences->C/C++->Code Style->Import
-   - Browse to Code Style/JAB C++ Code Style.xml
+   - Browse to `Code Style/JAB C++ Code Style.xml`
    and click OK followed by Apply & then OK again.
 1. Import the various projects in your branch by selecting
 File->Import->General->Existing Projects into Workspace & clicking Next,
 (you should now be in the root direcory of the project) & clicking finish.
 Initially, the most important projects to import are the following:
 
-```
-Libraries/
-   Libbase/
-   Libcomm/
+   ```
+   Libraries/
+      Libbase/
+      Libcomm/
 
-SimCommsys/
-   CSdecode/
-   CSencode/
-   CStransmit/
-   CSfullcycle/
    SimCommsys/
-   QuickSimulation/
-```
+      CSdecode/
+      CSencode/
+      CStransmit/
+      CSfullcycle/
+      SimCommsys/
+      QuickSimulation/
+   ```
+
 It is safe to import all projects but initially this should be more
 than sufficient.
-1. Use Ctrl-B to compile the whole project. There should be no compilation
+1. Use `Ctrl-B` to compile the whole project. There should be no compilation
 problems.
 1. If the version control information is not accessible through Eclipse, you
 will need to associate the Eclipse projects with their version control metadata.
@@ -187,177 +74,16 @@ Share Project and accept the following screens.
 
 You are now set up!
 Important Eclipse shortcuts:
-   - Ctrl-Shift-F: format the current file (according to the coding style)
-   - Ctrl-B: build all
-   - Ctrl-s: save
-   - Ctrl-o: show outline of class
-   - Ctrl-Space: command completion
-   - Ctrl-Shift-r: open resource
+   - `Ctrl-Shift-F`: format the current file (according to the coding style)
+   - `Ctrl-B`: build all
+   - `Ctrl-s`: save
+   - `Ctrl-o`: show outline of class
+   - `Ctrl-Space`: command completion
+   - `Ctrl-Shift-r`: open resource
 
 
-# Windows Development Environment
+## IDE Setup on Windows <a name="windows"></a>
 
 The current supported IDE for Windows is Microsoft Visual Studio 2010.
-It is recommended to use the Premium or Ultimate edition, as these contains
-the useful profiling tools.
-Installing this is simply a matter of:
-- Downloading the DVD and installing it.
-- Downloading the latest service pack (currently SP1) and installing it.
-- Downloading the MSDN Library documentation and installing it.
-
-All DVDs above may be obtained through MSDNAA.
-
-## Installing Boost
-
-Windows development also requires the development Boost libraries to be
-installed.
-However, since the Solution may be built either as 32-bit (Win32) or 64-bit
-(x64), you need two versions for the Boost libraries, one for each platform.
-The location of the Boost root directory should be pointed to by the
-environmental variable \c BOOST_ROOT.
-The 32-bit libraries are assumed to be under \c BOOST_ROOT/lib/w32, whereas the
-64-bit libraries are assumed to be under \c BOOST_ROOT/lib/x64.
-
-1. Download the distribution from
-```
-http://www.boost.org/users/download/
-```
-It is recommended to use the same version as in Linux builds.
-1. Extract this to a suitable folder
-(e.g. <tt>C:\\Program Files\\boost</tt>)
-This will create a subfolder according to the version installed
-(e.g. <tt>C:\\Program Files\\boost\\boost_1_54_0</tt>)
-1. Set the \c BOOST_ROOT environment variable to this folder; in Windows 7 and
-above this can be done through the 'Edit environment variables for your account'
-link available through the start menu.
-1. Open a terminal and go into this folder. To prepare the installation process
-run \c bootstrap.bat.
-1. In order to build the binaries for the 64-bit version of Boost, issue
-```
-bjam --toolset=msvc-10.0 address-model=64 --build-type=complete stage
-```
-Then move the contents of <tt>stage\\lib</tt> to <tt>lib\\x64</tt>.
-1. For the 32-bit version, you need the command
-```
-bjam --toolset=msvc-10.0 --build-type=complete stage
-```
-Then move the contents of <tt>stage\\lib</tt> to <tt>lib\\win32</tt>.
-Between builds remove the directories \c bin.v2 and \c stage.
-
-## Setting up
-
-Style setup is done by importing "JAB C++ Code Style.vssettings" through
-Tools->Import and Export Settings. This also sets up the necessary folder
-settings for Boost usage.
-
-## Executables Tagging
-
-For Exectutables to be tagged properly with the branch label, you need to
-load the macro file SimCommSys.vsmacros.
-Unfortunately this would apply to all Visual Studio solutions, so you can
-only load one whatever branch you are in.
-Therefore it is suggested that you load the one in the master branch.
-If you need to modify this in a particular branch, it is suggested that you
-temporarily unload the macro file from the master branch and load the one
-from the required branch.
-
-**Note:** The macro file includes also a macro that stops the build process when
-a a build error is encountered.  The normal behaviour of Visual Studio is
-to proceed the build process.  With a Solution with lots of projects this
-could be a problem.
-
-## Installing SimCommsys Executables
-
-To install the 32-bit binaries right click on the "Install Win32" project
-file under the folder Installer and choose "Install".
-If this is greyed out, you need to build the solution first.
-Make sure that you select the Win32 platform when doing so.
-It is recommended that the binaries are installed under
-<tt>c:\\Program Files (x86)\\SimCommSys</tt>,
-which is the default option in this case.
-
-To install the 64-bit binaries right click on the "Install x64" project file
-under the folder Installer and choose "Install".
-If this is greyed out, you need to build the solution first.
-Make sure that you select the x64 platform when doing so.
-It is recommended that the binaries are installed under
-<tt>c:\\Program Files\\SimCommSys</tt>,
-which is the default option in this case.
-
-
-# Checking out the source code
-
-**Note:** In this section we assume you're working with a Linux system.
-
-In order to access the git repository you need to generate yourself a SSH
-key pair, and provide Johann A. Briffa with the public key.
-
-1. Create a key pair by calling
-```
-ssh-keygen
-```
-1. Provide Johann A. Briffa with the public key component (this will be in
-\c ~/.ssh/id_rsa.pub unless you have specified a different location) so that
-he can set you up on the repository.
-You will be provided with a user id that determines your personal branch
-namespace - the current convention is to use initials, e.g. jab.
-1. Once you are set up, change into your git development directory (for
-example, a folder called 'git' under your home directory)
-```
-cd ~/git
-```
-1. clone the repository:
-```
-git clone ssh://git@guinevere.res.um.edu.mt:2222/simcommsys.git
-```
-1. SimCommSys follows a centralized workflow with a single shared repository,
-where the master branch is writable only by the project maintainer.
-Any development should happen in separate branches; to share work with
-other developers, you can push your own branches within your personal branch
-namespace.
-1. For example, you create and start using a (local) branch \c development
-with:
-```
-git branch development
-git checkout development
-```
-You can replace \c development with any appropriate branch name.
-1. This is followed by development work within this branch, committing changes
-as you go.
-Up to this point, any commits are only to your local repository clone.
-1. To share your work with other developers (including the project maintainer),
-push your branch to the shared repository within your personal namespace.
-For example:
-```
-git push origin development:personal/uid/development
-```
-where 'uid' should be changed to your user id, and it is assumed that 'origin'
-is the name of the remote repository (this is the default).
-This will push your local \c development branch to the shared repository
-as branch name \c personal/uid/development.
-You may create as many branches as needed under the \c personal/uid/ namespace.
-1. Typically this is followed by a pull request to the maintainer (or any
-other developers with whom you wish to share the work).
-When the work is mature, the maintainer will merge this into the master branch.
-
-
-# Coding Conventions and Formatting
-
-Conventions for code formatting that are used within this project include:
-- Use of spaces rather than tabs in text files; tabs, when present, should
-   be replaced by spaces.
-- Indenting using 3-space, at all levels
-- Indenting braces, which are to be usually on separate lines
-- Wherever possible, lines should be kept to less than 80 characters width;
-   please use line-breakers only where strictly necessary
-- Doxygen documentation should use '\' to indicate keywords; short-style
-   comment forms should only be used where a brief description only is to
-   be given.
-
-Please set your editor preferences accordingly; for Eclipse and Visual
-Studio these can be found under 'Code Style'.
-When adding to or modifying existing code, please keep to the coding style
-already present, as far as possible, unless this is already non-conforming.
-Setting your editor preference helps avoid needless automatic editing, which
-complicates merges.
-Edits which are primarily sylistic should be committed separately.
+Setup is covered in [[Installing Prerequisities]], as it is also required for
+building the project within Visual Studio.
