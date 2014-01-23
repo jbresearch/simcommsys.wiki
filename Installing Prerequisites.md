@@ -36,6 +36,7 @@ The reference Linux setup is an Ubuntu 12.04 LTS (64-bit) server system with:
 - G++ 4.6.3
 - GNU Make 3.81
 - Boost 1.46.1 (development version)
+
 These are all available as packages on the standard Ubuntu repositories.
 Note that for Boost, the 'Program Options' optional component is required.
 It is suggested that all optional components are installed, as these may be
@@ -51,10 +52,12 @@ Optional components include development versions of:
 - OpenMPI 1.4.3
 - GNU MP 5.0.2
 - CUDA 5.0
+
 The code base is meant to be edited using an IDE; on Linux, development uses:
 - Eclipse 3.7.2 (Indigo) with the C Development Toolkit (CDT)
 - EGit plugin for git integration (optional)
 - Eclox plugin for Doxygen integration (optional)
+
 An equivalent alternative is to use NVIDIA Nsight Eclipse Edition.
 
 ### Installing the Necessary Software
