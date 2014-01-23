@@ -84,6 +84,16 @@ sudo aptitude update
 sudo aptitude install jbdevelopment
 ```
 
+### Setting up
+
+To simplify starting simulations, add `/path_to_simcommsys/Scripts/Server`
+to your shell search path. For example, for bash, add
+```
+# add the SimCommSys server scripts folder to path
+PATH="/path_to_simcommsys/Scripts/Server:$PATH"
+```
+to the `.bashrc` file in your home directory.
+
 ### Installing Boost Manually
 
 If the version of Boost in your OS repos is too old (or if you do not have
@@ -115,8 +125,6 @@ between compilers mean that untested platforms may cause problems.
 We document here the platforms currently in use (in addition to the reference
 platform documented earlier):
 - **Albert:** Scientific Linux 5.7 (Boron) with G++ 4.3.4 and Boost 1.47.0 (manually installed)
-
-
 
 
 ## Windows Setup <a name="windows"></a>
@@ -172,14 +180,12 @@ run `bootstrap.bat`.
 
 ### Setting up
 
-Style setup is done by importing "JAB C++ Code Style.vssettings" through
+Style setup is done by importing `JAB C++ Code Style.vssettings` through
 Tools->Import and Export Settings. This also sets up the necessary folder
 settings for Boost usage.
 
-### Executables Tagging
-
 For Exectutables to be tagged properly with the branch label, you need to
-load the macro file SimCommSys.vsmacros.
+load the macro file `SimCommSys.vsmacros`.
 Unfortunately this would apply to all Visual Studio solutions, so you can
 only load one whatever branch you are in.
 Therefore it is suggested that you load the one in the master branch.
@@ -187,25 +193,7 @@ If you need to modify this in a particular branch, it is suggested that you
 temporarily unload the macro file from the master branch and load the one
 from the required branch.
 
-**Note:** The macro file includes also a macro that stops the build process when
-a a build error is encountered.  The normal behaviour of Visual Studio is
-to proceed the build process.  With a Solution with lots of projects this
-could be a problem.
-
-### Installing SimCommsys Executables
-
-To install the 32-bit binaries right click on the "Install Win32" project
-file under the folder Installer and choose "Install".
-If this is greyed out, you need to build the solution first.
-Make sure that you select the Win32 platform when doing so.
-It is recommended that the binaries are installed under
-`c:\Program Files (x86)\SimCommSys`,
-which is the default option in this case.
-
-To install the 64-bit binaries right click on the "Install x64" project file
-under the folder Installer and choose "Install".
-If this is greyed out, you need to build the solution first.
-Make sure that you select the x64 platform when doing so.
-It is recommended that the binaries are installed under
-`c:\Program Files\SimCommSys`,
-which is the default option in this case.
+**Note:** The macro file includes also a macro that stops the build process
+when a build error is encountered.  The normal behaviour of Visual Studio
+is to proceed with the build process.  With a Solution with lots of projects
+this could be a problem.

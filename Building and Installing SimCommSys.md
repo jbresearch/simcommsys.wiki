@@ -20,27 +20,19 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 **Author:** Johann A. Briffa
 
 This document describes the pre-requisites for building and installing
-SimCommSys on Linux systems.
-
-**TODO:** Add instructions for Windows systems.
+SimCommSys on [Linux](#linux) and [Windows](#windows) systems.
 
 ## Assumptions
 
-1. You have installed required packages (c.f. [[Installing Prerequisites]]).
+1. You have installed all required software
+   (c.f. [[Installing Prerequisites]]).
 1. You have cloned and checked out the SimCommSys repository locally to
    `/path_to_simcommsys/`.
+1. Your working SimCommSys directory is up to date by using
+   `git pull`.
 
-## Method
+## Build and Install on Linux <a name="linux"></a>
 
-1. Ensure that your working SimCommSys directory is up to date by using
-   `git pull`
-1. To simplify starting simulations, add `/path_to_simcommsys/Scripts/Server`
-   to your shell search path. For example, for bash, add
-```
-# add the SimCommSys server scripts folder to path
-PATH="/path_to_simcommsys/Scripts/Server:$PATH"
-```
-   to the `.bashrc` file in your home directory.
 1. Build and install the SimCommSys binaries by running
 ```
 make install
@@ -64,3 +56,21 @@ make install
 PATH="$HOME/bin.x86_64:$PATH"
 ```
    to the `.profile` file in your home directory
+
+## Build and Install on Windows <a name="windows"></a>
+
+To install the 32-bit binaries right click on the "Install Win32" project
+file under the folder Installer and choose "Install".
+If this is greyed out, you need to build the solution first.
+Make sure that you select the Win32 platform when doing so.
+It is recommended that the binaries are installed under
+`c:\Program Files (x86)\SimCommSys`,
+which is the default option in this case.
+
+To install the 64-bit binaries right click on the "Install x64" project file
+under the folder Installer and choose "Install".
+If this is greyed out, you need to build the solution first.
+Make sure that you select the x64 platform when doing so.
+It is recommended that the binaries are installed under
+`c:\Program Files\SimCommSys`,
+which is the default option in this case.
