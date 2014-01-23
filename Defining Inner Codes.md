@@ -178,21 +178,21 @@ General recommendations for all classes:
       These are defined in the same way as type 2.
 
 **Note:** The TVB class was implemented as a generalization of DMinner2 (now
-   obsolete). In generalizing, a decision was taken to harmonize the
-   available options, removing those that can be easily implemented in a
-   more general way.  This leads to some incompatibilities with the DMinner2
-   (and DMinner) serialization; note in particular that in TVB:
-   - there is no user-threshold flag (specification is mandatory)
-   - there is no normalization flag (we always normalize)
-   - there is no batch-computation flag (we always use batch computation)
-   - codebook and marker type fields have values incompatible with dminner/2
-   - codebook stored as vectors not bitfields (lsb is on left rather than
-      right). If converting from dminner/2 to this class, you need to reverse
-      all codebook strings. This can be easily achieved with the shared
-      `reverse.py` script (which can be added as a context command to geany).
-   - the symbol-alternating marker has been removed (can easily be recreated
-      as a user marker)
+obsolete). In generalizing, a decision was taken to harmonize the
+available options, removing those that can be easily implemented in a
+more general way.  This leads to some incompatibilities with the DMinner2
+(and DMinner) serialization; note in particular that in TVB:
+- there is no user-threshold flag (specification is mandatory)
+- there is no normalization flag (we always normalize)
+- there is no batch-computation flag (we always use batch computation)
+- codebook and marker type fields have values incompatible with dminner/2
+- codebook stored as vectors not bitfields (lsb is on left rather than
+right). If converting from dminner/2 to this class, you need to reverse
+all codebook strings. This can be easily achieved with the shared
+`reverse.py` script (which can be added as a context command to geany).
+- the symbol-alternating marker has been removed (can easily be recreated
+as a user marker)
 
-   This note should only be useful when converting from one class to the
-   other - a script (`updatesystem.py`) was written to automate this process,
-   and all historical systems were already updated and canonicalized.
+This note should only be useful when converting from one class to the
+other - a script (`updatesystem.py`) was written to automate this process,
+and all historical systems were already updated and canonicalized.
