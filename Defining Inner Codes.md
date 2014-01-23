@@ -37,6 +37,7 @@ transmission and reception.
 ## Inner Code Classes
 
 Inner codes can be specified using one of two classes:
+
 1. `dminner`: sparse code + distributed marker, BSID channel, bit-level
    (suboptimal) decoder, according to Davey-MacKay model.
 1. `marker`: data bits + marker bits, bit-level MAP decoder, according to
@@ -56,37 +57,49 @@ General recommendations for all classes:
    is significantly slower (about 6x between `logrealfast` and `double`
    if memory serves me right).
 
-### DMinner (version 3)
+### DMinner (version 4)
 
-1. User threshold: if the flag is set, this is followed by two floating-point
+1. *User threshold*: if the flag is set, this is followed by two floating-point
    numbers, representing the threshold multipliers for the inner (forward and
-   backward passes) and outer (results computation) loops. If not set, these
-   default to 1e-15 and 1e-6 respectively.
-1. Normalization: when set, the metrics are normalized between time-steps, so
-   that the sum of the metrics is equal to 1. This is necessary for
-   floating-point types without an extended range (includes float and double).
-1. n: the number of bits in sparse (output) symbol
-1. k: the number of bits in message (input) symbol
-1. Codebook type:
-   1. a sparse codebook is generated internally by filling the codebook
-      with the lowest-weight codewords available, in increasing numerical
-      value.
-   1. a user codebook is defined as a name (with no spaces) followed by a
-      list of 2^k binary codewords; these are represented as bitfields,
-      so that the lsb (transmitted first) is on the right hand side.
-   1. a tvb codebook is a sequence of codebooks, used in the order they are
-      defined, with each new frame starting from the first codebook. These are
-      defined as a name (with no spaces) followed by the number of codebooks
-      and a list of count * 2^k binary codewords.
-1. Marker type:
-   1. a random marker consists of a random sequence of bits re-generated
-      for every block.
-   1. a zero marker is effectively no marker at all
-   1. a symbol-alternating marker uses no marker for the even symbols and a
-      binary inversion for odd symbols
-   1. modification vectors are specified by a count followed by that number of
-      bit-strings; these are used in order as a marker sequence. Every block
-      starts using these from the beginning.
+   backward passes) and outer (results computation) loops respectively. If
+   not set, these default to 1e-15 and 1e-6 respectively.
+1. *Probability of channel event outside chosen limits*: the required
+   probability of encountering a channel event outside the chosen limits.
+   Generally takes a value of 1e-10.
+1. *Normalization*: if the flag is set, the forward and backward metrics
+   are normalized between time-steps, so that the sum of the metrics is equal
+   to 1. This is necessary for floating-point types without an extended range
+   (including `float` and `double`).
+1. *n*: the number of bits in sparse (output) symbol
+1. *k*: the number of bits in message (input) symbol
+1. *Codebook type*:
+   1. *Type 0*: a *sparse* codebook is generated internally by filling the
+      codebook with the lowest-weight codewords available, in increasing
+      numerical value. This type takes no further parameters.
+   1. *Type 1*: a *user* codebook is defined by:
+      1. a name (with no spaces), followed by
+      1. a list of 2^k binary codewords; these are represented as bitfields,
+         so that the lsb (transmitted first) is on the right hand side.
+   1. *Type 2*: a *tvb* codebook is a sequence of codebooks, used in the order
+      they are defined, with each new frame starting from the first
+      codebook. These are defined by:
+      1. a name (with no spaces), followed by
+      1. the number of codebooks (count), followed by
+      1. a list of count * 2^k binary codewords; as for the user codebook,
+         these are represented as bitfields, so that the lsb (transmitted
+         first) is on the right hand side.
+1. *Marker type*:
+   1. *Type 0*: a *random* marker consists of a random sequence of bits
+      re-generated for every block. This type takes no further parameters.
+   1. *Type 1*: a *zero* marker is effectively no marker at all.
+      This type takes no further parameters.
+   1. *Type 2*: a *symbol-alternating* marker uses no marker for the even
+      symbols and a binary inversion for odd symbols.  This type takes no
+      further parameters.
+   1. *Type 1*: *modification vectors* are specified by:
+      1. a count, followed by
+      1. that number of bit-strings; these are used in order as a marker
+         sequence. Every block starts using these from the beginning.
 
 
 ## TVB (version 6)
