@@ -33,22 +33,22 @@ erroneous results, and should be done before a merge to the master branch.
 
 ## Documentation
 
-- [ ] Add user documentation explaining parameters accepted for every `commsys`
+- Add user documentation explaining parameters accepted for every `commsys`
    component available (i.e. the list given in the paper) **[High]**
 
 ## Development
 
-- [ ] Refactor `codec_softout_mapped` and `codec_reshaped` to take base
+- Refactor `codec_softout_mapped` and `codec_reshaped` to take base
    class by serialization rather than as a template parameter
-- [ ] Remove `mapper` class from `commsys` objects; replace functionality
+- Remove `mapper` class from `commsys` objects; replace functionality
    with the use of `codec_softout_mapped`
 
 ## Feature Requests
 
-- [ ] Add support for specifying interface arithmethic type in `commsys` objects
-- [ ] Add facility for puncturing/padding at the mapper interface
-- [ ] Plot posterior PDF at given boundary locations
-- [ ] Generalize BPMR model to work with TVB **[shelve for now]**
-- [ ] Implement BPMR receiver side **[shelve for now]**
-- [ ] Implement simulator to capture boundary pdf entropy **[shelve for now]**
-- [ ] Implement simulator to capture symbol pdf entropy **[shelve for now]**
+- Add support for specifying interface arithmethic type in `commsys` objects
+- Add facility for puncturing/padding at the mapper interface
+- Plot posterior PDF at given boundary locations
+- Generalize BPMR model to work with TVB **[shelve for now]**
+- Implement BPMR receiver side **[shelve for now]**
+- Implement simulator to capture boundary pdf entropy **[shelve for now]**
+- Implement simulator to capture symbol pdf entropy **[shelve for now]**
