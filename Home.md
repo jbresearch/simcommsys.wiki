@@ -76,6 +76,7 @@ together with their last known contact details. Authors are listed in
 order of decreasing contribution.
 - Johann A. Briffa (<j.briffa@surrey.ac.uk>)
 - Stephan Wesemeyer (<s.wesemeyer@surrey.ac.uk>)
+- Victor Buttigieg (<victor.buttigieg@um.edu.mt>)
 
 ### Project Funding
 
