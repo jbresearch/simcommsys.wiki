@@ -23,7 +23,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 ## Assumptions
 
 1. You have cloned and checked out the SimCommSys repository locally to
-   `/path_to_simcommsys/`.
+   `/path_to_simcommsys/` (c.f. [[Checking out the Source Code]]).
 1. You have built and installed SimCommSys as explained in
    [[Building and Installing SimCommSys]]
 1. You keep systems to be simulated and the corresponding simulation results

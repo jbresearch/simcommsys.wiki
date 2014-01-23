@@ -27,7 +27,7 @@ on [Linux](#linux) and [Windows](#windows) systems.
 1. You have installed all required software
    (c.f. [[Installing Prerequisites]]).
 1. You have cloned and checked out the SimCommSys repository locally to
-   `/path_to_simcommsys/`.
+   `/path_to_simcommsys/` (c.f. [[Checking out the Source Code]]).
 1. Your working SimCommSys directory is up to date by using
    `git pull`.
 
@@ -44,9 +44,9 @@ workspace.
    - Browse to `Code Style/JAB C++ Code Style.xml`
    and click OK followed by Apply & then OK again.
 1. Import the various projects in your branch by selecting
-File->Import->General->Existing Projects into Workspace & clicking Next,
-(you should now be in the root direcory of the project) & clicking finish.
-Initially, the most important projects to import are the following:
+   File->Import->General->Existing Projects into Workspace & clicking Next,
+   (you should now be in the root direcory of the project) & clicking finish.
+   Initially, the most important projects to import are the following:
 
    ```
    Libraries/
@@ -62,15 +62,15 @@ Initially, the most important projects to import are the following:
       QuickSimulation/
    ```
 
-It is safe to import all projects but initially this should be more
-than sufficient.
+   It is safe to import all projects but initially this should be more
+   than sufficient.
 1. Use `Ctrl-B` to compile the whole project. There should be no compilation
-problems.
+   problems.
 1. If the version control information is not accessible through Eclipse, you
-will need to associate the Eclipse projects with their version control metadata.
-To do this, right-click on each project and select Team.
-If you get presented with 2 options (Apply Patch/Share Project), select
-Share Project and accept the following screens.
+   will need to associate the Eclipse projects with their version control metadata.
+   To do this, right-click on each project and select Team.
+   If you get presented with 2 options (Apply Patch/Share Project), select
+   Share Project and accept the following screens.
 
 You are now set up!
 Important Eclipse shortcuts:

@@ -27,7 +27,7 @@ SimCommSys on [Linux](#linux) and [Windows](#windows) systems.
 1. You have installed all required software
    (c.f. [[Installing Prerequisites]]).
 1. You have cloned and checked out the SimCommSys repository locally to
-   `/path_to_simcommsys/`.
+   `/path_to_simcommsys/` (c.f. [[Checking out the Source Code]]).
 1. Your working SimCommSys directory is up to date by using
    `git pull`.
 
