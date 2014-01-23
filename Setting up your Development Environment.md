@@ -85,5 +85,5 @@ Important Eclipse shortcuts:
 ## IDE Setup on Windows <a name="windows"></a>
 
 The current supported IDE for Windows is Microsoft Visual Studio 2010.
-Setup is covered in [[Installing Prerequisities]], as it is also required for
+Setup is covered in [[Installing Prerequisites]], as it is also required for
 building the project within Visual Studio.
