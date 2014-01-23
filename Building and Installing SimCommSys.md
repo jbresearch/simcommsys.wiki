@@ -26,6 +26,7 @@ SimCommSys on Linux systems.
 
 ## Assumptions
 
+1. You have installed required packages (c.f. [[Installing Prerequisites]]).
 1. You have cloned and checked out the SimCommSys repository locally to
    `/path_to_simcommsys/`.
 

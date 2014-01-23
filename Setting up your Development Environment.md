@@ -83,7 +83,7 @@ echo "deb http://download.virtualbox.org/virtualbox/debian precise contrib non-f
 wget -q http://download.virtualbox.org/virtualbox/debian/oracle_vbox.asc -O- | sudo apt-key add -
 ```
 
-\note The VirtualBox repository is only needed if you want to install a virtual
+**Note:** The VirtualBox repository is only needed if you want to install a virtual
 machine, for example for Windows development.
 
 Once this has been done, update the package lists and install the meta-packages.
@@ -97,7 +97,7 @@ sudo aptitude update
 sudo aptitude install jbdevelopment jbdesktop
 ```
 
-\note The \c jbdevelopment package is required for building the project.
+**Note:** The \c jbdevelopment package is required for building the project.
 The \c jbdesktop package is only needed for a desktop system, and provides the
 necessary software and environment.
 
@@ -161,6 +161,7 @@ workspace.
 File->Import->General->Existing Projects into Workspace & clicking Next,
 (you should now be in the root direcory of the project) & clicking finish.
 Initially, the most important projects to import are the following:
+
 ```
 Libraries/
    Libbase/
@@ -260,7 +261,7 @@ If you need to modify this in a particular branch, it is suggested that you
 temporarily unload the macro file from the master branch and load the one
 from the required branch.
 
-\note The macro file includes also a macro that stops the build process when
+**Note:** The macro file includes also a macro that stops the build process when
 a a build error is encountered.  The normal behaviour of Visual Studio is
 to proceed the build process.  With a Solution with lots of projects this
 could be a problem.
@@ -286,7 +287,7 @@ which is the default option in this case.
 
 # Checking out the source code
 
-\note In this section we assume you're working with a Linux system.
+**Note:** In this section we assume you're working with a Linux system.
 
 In order to access the git repository you need to generate yourself a SSH
 key pair, and provide Johann A. Briffa with the public key.

@@ -55,7 +55,7 @@ export PYTHONPATH
 1. Ensure your directory contains the folder structure as described in the
    \ref simulation, in particular you need to have a folder called Figures.
 
-\note The current process creates figures in the Figures folder but those
+**Note:** The current process creates figures in the Figures folder but those
 should be ignored by svn and hence not checked in. The reason is that they
 can be re-generated quickly and would simply take up too much space. Plots
 intended for publication need to be copied to the appropriate folder containing

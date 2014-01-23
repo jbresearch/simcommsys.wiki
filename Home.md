@@ -31,6 +31,7 @@ and users.
 
 ### User Documentation
 
+- [[Installing Prerequisites]]
 - [[Building and Installing SimCommSys]]
 - [[Setting up and Running a Simulation]], provides details on how to:
    - set up a new simulation
@@ -42,11 +43,12 @@ correcting inner codes.
 
 ### Development Documentation
 
-- [[Framework Overview]]
+- [[Installing Prerequisites]]
 - [[Setting up your Development Environment]], provides:
    - details on the required development packages
    - instructions on how to set up Eclipse/Visual Studio
    - details on how to check out the code
+- [[Framework Overview]]
 - [[Extending SimCommSys]]: my first codec, provides a quick introduction to:
    - the classes required to write a codec
    - the serialisation macros

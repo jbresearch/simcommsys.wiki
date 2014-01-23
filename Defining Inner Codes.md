@@ -136,7 +136,7 @@ historical systems were already updated and canonicalized.
       by a factor of 2, as each gamma value is re-computed for the alpha
       and beta+results computations.  (Originally this was a factor of 3;
       it was reduced to 2 by computing beta and results together).
-      \note Conditional is followed by the memory threshold in MiB; if the
+      **Note:** Conditional is followed by the memory threshold in MiB; if the
          gamma matrix takes less than this amount of memory, it uses global
          storage.
 
