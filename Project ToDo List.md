@@ -25,30 +25,30 @@ the second involves new features (i.e. tasks that reach a research objective).
 It is good to annotate these by how important they are:
 - **[Urgent]** fixes for bugs causing problems with plain build
 - **[Important]** fixes for bugs causing problems with other builds
-
-The above two refer to problems that cause broken builds or erroneous results,
-and should be done before a merge to the master branch.
 - **[High]** high-priority tasks that do not cause broken builds or erroneous
 results.
 
+Note that the first two refer to problems that cause broken builds or
+erroneous results, and should be done before a merge to the master branch.
+
 ## Documentation
 
-- Add user documentation explaining parameters accepted for every `commsys`
-  component available (i.e. the list given in the paper) **[High]**
+- [ ] Add user documentation explaining parameters accepted for every `commsys`
+   component available (i.e. the list given in the paper) **[High]**
 
 ## Development
 
-- Refactor `codec_softout_mapped` and `codec_reshaped` to take base class by
-  serialization rather than as a template parameter
-- Remove `mapper` class from `commsys` objects; replace functionality with the
-  use of `codec_softout_mapped`
+- [ ] Refactor `codec_softout_mapped` and `codec_reshaped` to take base
+   class by serialization rather than as a template parameter
+- [ ] Remove `mapper` class from `commsys` objects; replace functionality
+   with the use of `codec_softout_mapped`
 
 ## Feature Requests
 
-- Add support for specifying interface arithmethic type in `commsys` objects
-- Add facility for puncturing/padding at the mapper interface
-- Plot posterior PDF at given boundary locations
-- Generalize BPMR model to work with TVB **[shelve for now]**
-- Implement BPMR receiver side **[shelve for now]**
-- Implement simulator to capture boundary pdf entropy **[shelve for now]**
-- Implement simulator to capture symbol pdf entropy **[shelve for now]**
+- [ ] Add support for specifying interface arithmethic type in `commsys` objects
+- [ ] Add facility for puncturing/padding at the mapper interface
+- [ ] Plot posterior PDF at given boundary locations
+- [ ] Generalize BPMR model to work with TVB **[shelve for now]**
+- [ ] Implement BPMR receiver side **[shelve for now]**
+- [ ] Implement simulator to capture boundary pdf entropy **[shelve for now]**
+- [ ] Implement simulator to capture symbol pdf entropy **[shelve for now]**
