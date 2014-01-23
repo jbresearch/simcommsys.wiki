@@ -105,8 +105,7 @@ to the `.bashrc` file in your home directory.
 To use the provided results plotting scripts, you also need to set `PYTHONPATH`
 as follows:
 ```
-PYTHONPATH=/path_to_simcommsys/Scripts/Python/
-export PYTHONPATH
+export PYTHONPATH="/path_to_simcommsys/PyShared:$PYTHONPATH"
 ```
 If you use bash then simply add the above to your `.bashrc`.
 For any other shell, please refer to the shell's documentation.
