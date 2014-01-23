@@ -57,16 +57,17 @@ General recommendations for all classes:
    is significantly slower (about 6x between `logrealfast` and `double`
    if memory serves me right).
 
-### DMinner (version 4)
+### DMinner
 
-1. *User threshold*: if the flag is set, this is followed by two floating-point
+1. *Version*: currently 4
+1. *User threshold?*: if the flag is set, this is followed by two floating-point
    numbers, representing the threshold multipliers for the inner (forward and
    backward passes) and outer (results computation) loops respectively. If
    not set, these default to 1e-15 and 1e-6 respectively.
 1. *Probability of channel event outside chosen limits*: the required
    probability of encountering a channel event outside the chosen limits.
-   Generally takes a value of 1e-10.
-1. *Normalization*: if the flag is set, the forward and backward metrics
+   [normally 1e-10].
+1. *Normalization?*: if the flag is set, the forward and backward metrics
    are normalized between time-steps, so that the sum of the metrics is equal
    to 1. This is necessary for floating-point types without an extended range
    (including `float` and `double`).
@@ -96,81 +97,102 @@ General recommendations for all classes:
    1. *Type 2*: a *symbol-alternating* marker uses no marker for the even
       symbols and a binary inversion for odd symbols.  This type takes no
       further parameters.
-   1. *Type 1*: *modification vectors* are specified by:
+   1. *Type 3*: *modification vectors* are specified by:
       1. a count, followed by
       1. that number of bit-strings; these are used in order as a marker
          sequence. Every block starts using these from the beginning.
 
 
-## TVB (version 6)
+### TVB
 
-This class was implemented as a generalization of DMinner2 (which is now
-obsolete). In generalizing, a decision was taken to harmonize the available
-options, removing those that can be easily implemented in a more general way.
-This leads to some incompatibilities with the DMinner2 (and DMinner)
-serialization; note in particular:
-- there is no user-threshold flag (specification is mandatory)
-- codebook and marker type fields have values incompatible with dminner2
-- codebook stored as vectors not bitfields (lsb is on left rather than right)
-.
-This should only be useful when converting from one class to the other - a
-script (updatesystem.py) was written to automate this process, and all
-historical systems were already updated and canonicalized.
+1. *Version*: currently 10
+1. *Inner threshold*: floating-point number, representing the threshold
+   multiplier for the inner (alpha and beta computation) loops.
+   [normally 0 for no path truncation]
+1. *Outer threshold*: floating-point number, representing the threshold
+   multiplier for the outer (results computation) loop.
+   [normally 0 for no path truncation]
+1. *Probability of channel event outside chosen limits*: the required
+   probability of encountering a channel event outside the chosen limits.
+   Generally takes a value of 1e-10.
+1. *Lazy Computation?*: flag indicating whether to lazily compute the gamma
+   metric (as opposed to pre-computation). Speed implications of this
+   depend on path truncation - for no path truncation, pre-computation
+   is marginally faster on CPUs; speed difference on GPUs is unknown but
+   is likely to be significant.  Note that batch results are cached and
+   re-used for all storage modes, so that we still get the batch advantage.
+   [recommended: only if using path truncation]
+1. *Storage Mode*: storage / computation mode of gamma values.
+   The gamma metric represents the only serious memory constraint on
+   the MAP decoder, and its computation is generally the dominant CPU
+   usage. This allows for a CPU-memory trade-off.
+   1. *Mode 0*: *local* uses a much lower memory footprint, as each gamma
+      value is re-computed for the alpha and beta+results computations.
+   1. *Mode 1*: *global* is faster by a factor of 2.  (Originally this was
+   a factor of 3; it was reduced to 2 by computing beta and results together).
+   1. *Mode 2*: *conditional* is followed by the memory threshold in MiB;
+      if the gamma matrix takes less than this amount of memory, global
+      storage is used.
 
-1. Inner/Outer threshold: floating-point numbers, representing the threshold
-   multipliers for the inner (alpha and beta computation) and outer (results
-   computation) loops. [should normally be kept at 0 for no path truncation]
-1. Flags:
-   1. Normalization: when set, the metrics are normalized between time-steps,
-      so that the sum of the metrics is equal to 1. This is necessary for
-      floating-point types without an extended range (includes float and
-      double). [as for dminner]
-   1. Batch: flag indicating whether to use the batch receiver computation
-      interface.  This interface allows us to simultaneously compute the gamma
-      metric for the same symbol d at index i with the same start-of-symbol
-      drift and all possible end-of-symbol drifts. Use of this interface
-      results in a considerable speed increase. [recommended: always]
-   1. Lazy Computation: flag indicating whether to lazily compute the gamma
-      metric (as opposed to pre-computation). Speed implications of this
-      depend on path truncation - for no path truncation, pre-computation
-      is marginally faster on CPUs; speed difference on GPUs is unknown but
-      is likely to be significant.  When using batch computation, the batch
-      results are cached and re-used for all storage modes, so that we still
-      get the batch advantage.  [recommended: only if using path truncation]
-   1. Storage Mode: setting indicating storage / computation mode of
-      gamma values - can be local, global, or conditional.
-      The gamma metric represents the only serious memory constraint on
-      the MAP decoder, and its computation is generally the dominant CPU
-      usage. This allows for a CPU-memory trade-off. Global storage is faster
-      by a factor of 2, as each gamma value is re-computed for the alpha
-      and beta+results computations.  (Originally this was a factor of 3;
-      it was reduced to 2 by computing beta and results together).
-      **Note:** Conditional is followed by the memory threshold in MiB; if the
-         gamma matrix takes less than this amount of memory, it uses global
-         storage.
-
-      [recommended: conditional, with a reasonable memory limit]
-1. Lookahead: the number of codewords to look ahead when stream decoding. That
-   is, the forward-backward algorithm is applied to the augmented frame,
+   [recommended: conditional, with a reasonable memory limit]
+1. *Lookahead*: the number of codewords to look ahead when stream decoding.
+   That is, the forward-backward algorithm is applied to the augmented frame,
    and the symbols decoded beyond the end of frame are then discarded. This
    improves the streaming performance at the end of frame.
-1. n: the codeword length in symbols
-1. q: the number of codewords
-1. Codebook type:
-   1. The user and tvb codebooks of DMinner are now both defined as a user
-      set of codebooks; the count is therefore mandatory. These can be applied
-      sequentially (compatible to DMinner/2) or randomly. In the latter case,
-      the sequence is generated again for each block.
-   1. We can also opt for a random codebook. In this case, each symbol is
+1. *n*: the codeword length in symbols
+1. *q*: the number of codewords
+1. *Codebook type*:
+   1. *Type 0*: a *sparse* codebook is generated internally by filling the
+      codebook with the lowest-weight codewords available, in increasing
+      numerical value. This type takes no further parameters.
+   1. *Type 1*: a *random* codebook. In this case, each symbol is
       associated with a randomly generated codebook, where the only restriction
       is that no two codewords can be the same (ie the codebook is uniquely
-      decodable). Again, everything is re-generated for every new block.
-   1. Note that the lsb is now on the left, so if converting from dminner/2 to
-      this class, you need to reverse all codebook strings. This can be
-      easily achieved with the shared reverse.py script (which can be added
-      as a context command to geany)
-1. Marker type:
-   1. The symbol-alternating marker has been removed (can easily be recreated
+      decodable). Everything is re-generated for every new block.
+      This type takes no further parameters.
+   1. *Type 2*: a *user, sequential* codebook is a sequence of codebooks,
+      used in the order they are defined, with each new frame starting from
+      the first codebook. These are defined by:
+      1. a name (with no spaces), followed by
+      1. the number of codebooks (count), followed by
+      1. a list of count * 2^k binary codewords, each on a separate line;
+         these are represented as vectors, so that the lsb (transmitted
+         first) is on the left hand side.
+   1. *Type 3*: a *user, random* codebook is a sequence of codebooks,
+      used in random order, with the sequence generated again for each block.
+      These are defined in the same way as type 2.
+1. *Marker type*:
+   1. *Type 0*: a *zero* marker is effectively no marker at all.
+      This type takes no further parameters.
+   1. *Type 1*: a *random* marker consists of a random sequence of bits
+      re-generated for every block. This type takes no further parameters.
+   1. *Type 2*: a *user, sequential* marker is a sequence of marker vectors,
+      used in the order they are defined, with each new frame starting from
+      the first marker. These are defined by:
+      1. a count, followed by
+      1. that number of marker vectors, one on each line;
+         these are represented as vectors, so that the lsb (transmitted
+         first) is on the left hand side,
+   1. *Type 3*: a *user, random* marker is a sequence of marker vectors,
+      used in random order, with the sequence generated again for each block.
+      These are defined in the same way as type 2.
+
+**Note:** The TVB class was implemented as a generalization of DMinner2 (now
+   obsolete). In generalizing, a decision was taken to harmonize the
+   available options, removing those that can be easily implemented in a
+   more general way.  This leads to some incompatibilities with the DMinner2
+   (and DMinner) serialization; note in particular that in TVB:
+   - there is no user-threshold flag (specification is mandatory)
+   - there is no normalization flag (we always normalize)
+   - there is no batch-computation flag (we always use batch computation)
+   - codebook and marker type fields have values incompatible with dminner/2
+   - codebook stored as vectors not bitfields (lsb is on left rather than
+      right). If converting from dminner/2 to this class, you need to reverse
+      all codebook strings. This can be easily achieved with the shared
+      `reverse.py` script (which can be added as a context command to geany).
+   - the symbol-alternating marker has been removed (can easily be recreated
       as a user marker)
-   1. Modification vectors are now called a 'user' marker. As for the codebook,
-      this can be applied sequentially or randomly.
+
+   This note should only be useful when converting from one class to the
+   other - a script (`updatesystem.py`) was written to automate this process,
+   and all historical systems were already updated and canonicalized.
