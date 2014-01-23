@@ -17,50 +17,46 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-**Author:** Stephan Wesemeyer
-
-**TODO:** Review for consistency with current class structure and serialization
-version.
+**Authors:** Stephan Wesemeyer, Johann A. Briffa
 
 
-# Class Hierarchy
+## Class Hierarchy
 
 Inner Codes for insertion/deletion correction are implemented as a
-'stream_modulator' object, which itself is derived as follows:
+`stream_modulator` object, which itself is derived as follows:
 
-stream_modulator -> informed_modulator -> blockmodem
+`stream_modulator` → `informed_modulator` → `blockmodem`
 
-The base class 'blockmodem' defines an interface where a fixed-size block of
+The base class `blockmodem` defines an interface where a fixed-size block of
 input symbols is represented by a block of channel symbols, where the alphabet
-sizes are possibly different. The 'informed_modulator' adds a demodulation
-interface that can make use of prior information, while 'stream_modulator'
-adds support for stream transmission and reception.
+sizes are possibly different.
+The `informed_modulator` adds a demodulation interface that can make use
+of prior information, while `stream_modulator` adds support for stream
+transmission and reception.
 
-
-# Inner Code Classes
+## Inner Code Classes
 
 Inner codes can be specified using one of two classes:
-1. dminner - sparse code + distributed marker, BSID channel, bit-level
+1. `dminner`: sparse code + distributed marker, BSID channel, bit-level
    (suboptimal) decoder, according to Davey-MacKay model.
-1. marker - data bits + marker bits, bit-level MAP decoder, according to
+1. `marker`: data bits + marker bits, bit-level MAP decoder, according to
    Ratzer model.
-1. tvb - a generalization of dminner construction, with QIDS channel and some
+1. `tvb`: a generalization of dminner construction, with QIDS channel and some
    other options, uses a symbol-level (MAP) decoder.
+
 We consider the details for each in turn. In the following we explain those
 elements in the latest canonical representation that are not self-evident.
 In general, a comment phrased as a question indicates a boolean flag.
-
 General recommendations for all classes:
-- It is suggested that the math used is 'double' generally, and 'float' for
-     the channel receiver metric computation, with normalization on. If there
-     is any doubt with respect to math range problems, then use 'double'
-     for the channel receiver metric computation and 'logrealfast' otherwise
-     (without normalization should also be fine for logrealfast). This is
-     significantly slower (about 6x between logrealfast and double if memory
-     serves me right).
+- It is suggested that the math used is `double` generally, and `float` for
+   the channel receiver metric computation, with normalization on.
+- If there is any doubt with respect to math range problems, then use `double`
+   for the channel receiver metric computation and `logrealfast` otherwise
+   (without normalization should also be fine for `logrealfast`). This
+   is significantly slower (about 6x between `logrealfast` and `double`
+   if memory serves me right).
 
-
-## DMinner (version 3)
+### DMinner (version 3)
 
 1. User threshold: if the flag is set, this is followed by two floating-point
    numbers, representing the threshold multipliers for the inner (forward and
