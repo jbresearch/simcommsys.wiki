@@ -33,12 +33,6 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
    [[Setting up and Running a Simulation]], in particular you need to have
    a folder called `Figures`.
 
-**Note:** The current process creates figures in the Figures folder but those
-should be ignored by svn and hence not checked in. The reason is that they
-can be re-generated quickly and would simply take up too much space. Plots
-intended for publication need to be copied to the appropriate folder containing
-the details of the paper.
-
 
 ## Plotting the Graphs
 
@@ -54,6 +48,12 @@ the details of the paper.
    on the file.
 1. In the same directory as the file, execute it by calling
    `./nameOfYourPlotGraphs.py`
+
+**Note:** The current process creates figures in the `Figures` folder but those
+should be ignored by git and hence not checked in. The reason is that they
+can be re-generated quickly and would simply take up too much space. Plots
+intended for publication need to be copied to the appropriate folder containing
+the details of the paper.
 
 
 ## Troubleshooting
