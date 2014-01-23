@@ -17,41 +17,22 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-**Author:** Stephan Wesemeyer
+**Authors:** Stephan Wesemeyer, Johann A. Briffa
 
-**TODO:** Update instructions according to current scripts.
+## Assumptions
 
-**TODO:** Move necessary scripts, libraries, and templates into the simcommsys
-folder and update the documentation accordingly.
-
-
-# Assumptions
-
-1. You have a working svn directory:/path_to_simcommsys/ with the following
-   projects checked out
-   - Projects/ECW
-   - Programming
-   - Scripts
-1. You have followed \ref simulation and ran a couple of simulations.
+1. You have cloned and checked out the SimCommSys repository locally to
+   `/path_to_simcommsys/` (c.f. [[Checking out the Source Code]]).
+1. You have built and installed SimCommSys as explained in
+   [[Building and Installing SimCommSys]]
+1. You keep systems to be simulated and the corresponding simulation results
+   in a local folder `/path_to_experiments/`, presumably as a git repository.
+1. You have followed [[Setting up and Running a Simulation]] and ran a couple
+   of simulations.
 
 
 # Prerequisites
 
-1. You need the following python packages installed:
-   - python
-   - ipython
-   - python-matplotlib
-   - python-numpy
-   - python-tk
-   .
-   (plus the various dependencies these pull in)
-1. You also need set and export PYTHONPATH as follows:
-```
-PYTHONPATH=/path_to_simcommsys/Scripts/Python/
-export PYTHONPATH
-```
-   If you use bash then simply add the above 2 lines to your .bashrc. For
-   any other shell, please refer to the shell's documentation.
 1. Ensure your directory contains the folder structure as described in the
    \ref simulation, in particular you need to have a folder called Figures.
 

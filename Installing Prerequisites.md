@@ -60,6 +60,14 @@ The code base is meant to be edited using an IDE; on Linux, development uses:
 
 An equivalent alternative is to use NVIDIA Nsight Eclipse Edition.
 
+For interpreting and plotting simulation results, a library and scripts are
+provided in Python. These require:
+- Python 2.7.3
+- iPython interpreter (recommended)
+- Matplotlib 1.1.1
+- NumPy 1.6.1
+- SciPy 0.9.0
+
 ### Installing the Necessary Software
 
 Installing prerequisites is very simple if you are working with the reference
@@ -93,6 +101,15 @@ to your shell search path. For example, for bash, add
 PATH="/path_to_simcommsys/Scripts/Server:$PATH"
 ```
 to the `.bashrc` file in your home directory.
+
+To use the provided results plotting scripts, you also need to set `PYTHONPATH`
+as follows:
+```
+PYTHONPATH=/path_to_simcommsys/Scripts/Python/
+export PYTHONPATH
+```
+If you use bash then simply add the above to your `.bashrc`.
+For any other shell, please refer to the shell's documentation.
 
 ### Installing Boost Manually
 
