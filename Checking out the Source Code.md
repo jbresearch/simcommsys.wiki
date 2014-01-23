@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-**Authors:** Johann A. Briffa
+**Author:** Johann A. Briffa
 
 This document describes the development workflow used in SimCommSys and
 includes instructions for contributing to the project.

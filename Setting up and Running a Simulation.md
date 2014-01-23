@@ -36,9 +36,11 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 1. Set up a new directory for your new set of simulations (`NewSimulations`)
    by copying the provided template in
    `/path_to_simcommsys/Examples/TemplateFolder`, for example:
-```
-cp -r /path_to_simcommsys/Examples/TemplateFolder NewSimulations
-```
+
+   ```
+   cp -r /path_to_simcommsys/Examples/TemplateFolder NewSimulations
+   ```
+
 1. Change directory to `NewSimulations`.
 1. Copy the systems that you want to simulate into the `Systems` folder (either
    using `git cp` if they are under version control or just `cp` and `git add`
