@@ -129,12 +129,13 @@ with QIDS channel and some other options, uses a symbol-level (MAP) decoder.
    the MAP decoder, and its computation is generally the dominant CPU
    usage. This allows for a CPU-memory trade-off.
    1. *Mode 0*: *local* uses a much lower memory footprint, as each gamma
-      value is re-computed for the alpha and beta+results computations.
+   value is re-computed for the alpha and beta+results computations.
    1. *Mode 1*: *global* is faster by a factor of 2.  (Originally this was
    a factor of 3; it was reduced to 2 by computing beta and results together).
    1. *Mode 2*: *conditional* is followed by the memory threshold in MiB;
-      if the gamma matrix takes less than this amount of memory, global
-      storage is used.
+   if the gamma matrix takes less than this amount of memory, global
+   storage is used.
+
    [recommended: conditional, with a reasonable memory limit]
 1. *Lookahead*: the number of codewords to look ahead when stream decoding.
    That is, the forward-backward algorithm is applied to the augmented frame,
