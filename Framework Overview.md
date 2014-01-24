@@ -77,15 +77,15 @@ sub-components.
 |   *Base* | *Class* | *Description* |
 | --- | --- | --- |
 | `codec` | [`reedsolomon`](Defining Outer Codes#wiki-reed-solomon) | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
-|   | `ldpc` | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
-|   | `mapcc` | Convolutional code with BCJR decoder |
-|   | `repacc` | Repeat-Accumulate code with BCJR decoder |
-|   | `sysrepacc` | Systematic Repeat-Accumulate code with BCJR decoder |
-|   | `turbo` | Parallel concatenated convolutional code with variable interleavers and BCJR decoder |
-|   | `memoryless` | Simple mapping, with or without repetition |
-|   | `uncoded` | Uncoded transmission (output is copy of input) |
-|   | `codec_multiblock` | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
-|   | `codec_concatenated` | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
+|   | [`ldpc`](Defining Outer Codes#wiki-ldpc) | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
+|   | [`mapcc`](Defining Outer Codes#wiki-map-decoded-convolutional-code) | Convolutional code with BCJR decoder |
+|   | [`repacc`](Defining Outer Codes#wiki-repeat-accumulate) | Repeat-Accumulate code with BCJR decoder |
+|   | [`sysrepacc`](Defining Outer Codes#wiki-systematic-repeat-accumulate) | Systematic Repeat-Accumulate code with BCJR decoder |
+|   | [`turbo`](Defining Outer Codes#wiki-turbo) | Parallel concatenated convolutional code with variable interleavers and BCJR decoder |
+|   | [`memoryless`](Defining Outer Codes#wiki-memoryless) | Simple mapping, with or without repetition |
+|   | [`uncoded`](Defining Outer Codes#wiki-uncoded) | Uncoded transmission (output is copy of input) |
+|   | [`codec_multiblock`](Defining Outer Codes#wiki-multi-block) | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
+|   | [`codec_concatenated`](Defining Outer Codes#wiki-concatenated) | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
 | `blockmodem` | [`dminner`](Defining Inner Codes#wiki-dminner) | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
 |   | [`marker`](Defining Inner Codes#wiki-marker) | Marker codes with bit-level MAP decoder (Ratzer) |
 |   | [`tvb`](Defining Inner Codes#wiki-tvb) | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder |

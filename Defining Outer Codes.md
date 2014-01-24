@@ -85,7 +85,7 @@ dimension *m*.
 1. *Non-zero values*: indicates how the non-zero values are to be determined:
    * `ones` sets all entries to 1. This setting requires no further parameters.
    * `random` generates non-zero entries randomly. This must be followed by:
-      1. *Seed*: an unsigned 32bit integer which contains the seed for the
+      1. *Seed*: an unsigned 32-bit integer which contains the seed for the
       random number generator
    * `provided` reads the values from the file
 1. *Column weight vector*:
