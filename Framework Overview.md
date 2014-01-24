@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
-## The communication system model}
+## The communication system model
 
 The figure below shows a simplified version of the communication
 system model that is supported by our framework.
