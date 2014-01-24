@@ -86,7 +86,7 @@ sub-components.
 |   | `uncoded` | Uncoded transmission (output is copy of input) |
 |   | `codec_multiblock` | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
 |   | `codec_concatenated` | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
-| `blockmodem` | `dminner` | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
+| `blockmodem` | [`dminner`](Defining Inner Codes#DMinner) | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
 |   | `marker` | Marker codes with bit-level MAP decoder (Ratzer) |
 |   | `tvb` | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder |
 | `mapper` | `map_straight` | Each modulation symbol encodes exactly one encoder symbol |
