@@ -17,6 +17,8 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
+**Authors:** Stephan Wesemeyer, Johann A. Briffa
+
 ## The communication system model
 
 The figure below shows a simplified version of the communication
