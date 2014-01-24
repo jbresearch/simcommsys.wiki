@@ -51,6 +51,8 @@ This class defines an encoding using a sparse code + distributed marker,
 suitable for the BSID channel, with a bit-level (suboptimal) decoder,
 according to Davey-MacKay model.
 
+1. *Identifier*: `dminner<real>`, where:
+   * `real` = `float` | `double` | `logrealfast`
 1. *Version*: currently 4
 1. *User threshold?*: if the flag is set, this is followed by two floating-point
    numbers, representing the threshold multipliers for the inner (forward and
