@@ -65,8 +65,10 @@ In the case of such synchronization error channels, the length of the
 transmitted sequence (i.e. entering the channel) might not be the same as
 that of the received sequence.
 
-A summary of the principal communication system components available in the
-SimCommSys code base is given below.
+A summary of the principal communication system components available
+in the SimCommSys code base is given below, followed by a list of codec
+sub-components.
+
 
 **Table I:** Summary of the principal communication system components available in the code base.
 
@@ -106,7 +108,6 @@ SimCommSys code base is given below.
 implemented using the `blockmodem` interface due to the required access to
 the `channel`, which is only available through the `blockmodem` interface.
 
-This is followed by a list of codec sub-components below.
 
 **Table II:** Summary of available codec sub-components.
 
