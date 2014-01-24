@@ -76,7 +76,7 @@ sub-components.
 | --- | --- | --- |
 | `codec` | `reedsolomon` | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
 |   | `ldpc` | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
-|   | `mapcc` | Convolutional code with BCJR decoder \cite{bahl74} |
+|   | `mapcc` | Convolutional code with BCJR decoder |
 |   | `repacc` | Repeat-Accumulate code with BCJR decoder |
 |   | `sysrepacc` | Systematic Repeat-Accumulate code with BCJR decoder |
 |   | `turbo` | Parallel concatenated convolutional code with variable interleavers and BCJR decoder |
@@ -84,9 +84,9 @@ sub-components.
 |   | `uncoded` | Uncoded transmission (output is copy of input) |
 |   | `codec_multiblock` | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
 |   | `codec_concatenated` | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
-| `blockmodem` | `dminner` | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder \cite{dm01ids} |
-|   | `marker` | Marker codes with bit-level MAP decoder \cite{ratzer05telecom} |
-|   | `tvb` | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder \cite{bsw10icc,briffa13jcomml} |
+| `blockmodem` | `dminner` | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
+|   | `marker` | Marker codes with bit-level MAP decoder (Ratzer) |
+|   | `tvb` | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder |
 | `mapper` | `map_straight` | Each modulation symbol encodes exactly one encoder symbol |
 |   | `map_interleaved` | Random interleaving of symbols within the block |
 |   | `map_permuted` | Random permutation of symbols at each index |
@@ -102,7 +102,7 @@ sub-components.
 |   | `qec` | *q*-ary erasure channel (for abstract modulations) |
 |   | `qsc` | *q*-ary symmetric substitution channel (for abstract modulations) |
 |   | `qids` | *q*-ary insertion, deletion, and substitution channel (for abstract modulations) |
-|   | `bpmr` | Bit-Patterned Media Recording channel of \cite{iyen11} |
+|   | `bpmr` | Bit-Patterned Media Recording channel of Iyengar, Siegel and Wolf, 2011 |
 
 **Note:** The encoders/decoders for insertion/deletion correcting codes are
 implemented using the `blockmodem` interface due to the required access to
@@ -113,7 +113,7 @@ the `channel`, which is only available through the `blockmodem` interface.
 
 |   *Base* | *Class* | *Description* |
 | --- | --- | --- |
-| `fsm` | `dvbcrsc` | Circular recursive systematic convolutional code from the DVB standard \cite{dvb-rcs} |
+| `fsm` | `dvbcrsc` | Circular recursive systematic convolutional code from the DVB standard |
 |   | `gnrcc` | Non-recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
 |   | `grscc` | Recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
 |   | `nrcc` | Binary non-recursive convolutional code with encoder polynomials expressed in controller-canonical form |
@@ -121,13 +121,13 @@ the `channel`, which is only available through the `blockmodem` interface.
 |   | `zsm` | A zero-state machine, or in other words a repeater |
 |   | `cached_fsm` | Meta-fsm that pre-computes and caches the input/output table of its component `fsm` |
 | `interleaver` | `flat` | Null interleaver (usually used for the first parity sequence) |
-|   | `berrou` | The original turbo code interleaver of \cite{berr93} |
-|   | `helical` | Helical interleaver \cite{barb95} |
+|   | `berrou` | The original turbo code interleaver of Berrou *et al.*, 1993 |
+|   | `helical` | Helical interleaver |
 |   | `rectangular` | Simple rectangular interleaver |
 |   | `shift_lut` | Circular-shifting interleaver |
 |   | `named_lut` | A general interleaver specified as a look-up table (generated externally) |
 |   | `uniform_lut` | Random interleaver (with uniform distribution) |
-|   | `rand_lut` | Random interleaver with simile property \cite{barb95} |
+|   | `rand_lut` | Random interleaver with simile property |
 |   | `onetimepad` | Interleaver that performs symbol-by-symbol modular addition between input and a random sequence |
 |   | `padded` | Meta-interleaver that concatenates any interleaver with a `onetimepad` |
 
@@ -183,7 +183,7 @@ A summary of classes providing simulation types and related facilities
 |   | `commsys_threshold` | Variation on `commsys_simulator` where the simulation parameter specifies the modem threshold setting; the channel conditions are fixed to a value specified in this object |
 | `experiment_normal` | `commsys_timer` | Meta-experiment to determine timings of individual components of a given communication system |
 | results collector | `errors_hamming` | Conventional symbol and frame error rates (SER, FER) computed using the Hamming distance metric |
-|   | `errors_levenshtein` | As for `errors_hamming`, with additional symbol error rate computed using the Levenshtein metric \cite{leve66} |
+|   | `errors_levenshtein` | As for `errors_hamming`, with additional symbol error rate computed using the Levenshtein metric |
 |   | `fidelity_pos` | Computation of the fidelity metric at frame and codeword boundary positions, for synchronization error correcting codes |
 |   | `hist_symerr` | Computes histogram of symbol error count for each block simulated |
 |   | `prof_burst` | Determines the error probabilities for the first symbol in a frame, a symbol following a correctly-decoded one. and a symbol following an incorrectly-decoded one; used to determine the error burstiness profile |
