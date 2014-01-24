@@ -44,3 +44,14 @@ General notes and recommendations for all classes:
 significantly slower (about 6x between `logrealfast` and `double` if memory
 serves me right).
 
+### Reed-Solomon
+
+This class defines a Reed-Solomon code of length *n* and dimension *k* over a
+*q*-ary finite field.  Note that *n* is either *q* or *q*-1 and 1<*k*<*n*-1.
+The Berlekamp algorithm is used to decode any received word.
+
+1. *Identifier*: `reedsolomon<type>`, where:
+   * `type` = `gf2` | `gf4` ..., is the channel symbol type and the size of
+   the finite field
+1. *n*: the length of the code
+1. *k*: the code dimension
