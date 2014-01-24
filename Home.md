@@ -67,6 +67,12 @@ moving material to a new SVN repository, keeping version history. This is
 currently of little use to this project, since the move from svn to git,
 but has been kept for completeness.
 
+### Contact Us
+
+- For bug reports, use the [issue tracker](https://github.com/jbresearch/simcommsys/issues)
+- [User and developer project forums](https://groups.google.com/d/forum/simcommsys)
+   - Discussions about the use of simcommsys should be tagged with the 'User' category.
+   - Longer discussions about simcommsys development should be tagged with the 'Developer' category.
 
 ## About the project
 
