@@ -100,7 +100,33 @@ according to Davey-MacKay model.
 This class defines an encoding using data bits + marker bits, bit-level MAP
 decoder, according to Ratzer model.
 
-**TODO:** Document this class.
+1. *Version*: currently 2
+1. *Probability of channel event outside chosen limits*: the required
+   probability of encountering a channel event outside the chosen limits.
+   Generally takes a value of 1e-10.
+1. *Normalization?*: if the flag is set, the forward and backward metrics
+   are normalized between time-steps, so that the sum of the metrics is equal
+   to 1. This is necessary for floating-point types without an extended range
+   (including `float` and `double`).
+1. *Lookahead*: the number of codewords to look ahead when stream decoding.
+   That is, the forward-backward algorithm is applied to the augmented frame,
+   and the symbols decoded beyond the end of frame are then discarded. This
+   improves the streaming performance at the end of frame.
+1. *d*: the number of data symbols between markers
+1. *m*: the number of marker symbols
+1. *Marker type*:
+   1. *Type 0*: a *random* marker consists of a random sequence of bits
+      re-generated for every block. This type takes no further parameters.
+   1. *Type 1*: a *user, sequential* marker is a sequence of marker vectors,
+      used in the order they are defined, with each new frame starting from
+      the first marker. These are defined by:
+      1. a count, followed by
+      1. that number of marker vectors, one on each line;
+         these are represented as vectors, so that the lsb (transmitted
+         first) is on the left hand side,
+   1. *Type 2*: a *user, random* marker is a sequence of marker vectors,
+      used in random order, with the sequence generated again for each block.
+      These are defined in the same way as type 2.
 
 ### TVB
 
