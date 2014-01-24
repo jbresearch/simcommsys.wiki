@@ -70,7 +70,7 @@ dimension *m*.
 1. *SPA type*: `trad` | `gdl`, is the sum-product algorithm implementation:
    * `trad` is computationally expensive but easy to understand
    * `gdl` uses Fast Hadamard/Fourier Transforms to speed up the computations
-1. *Number of iterations*: the maximum number of iterations for the SPA
+1. *Number of iterations*: the maximum number of iterations for the algorithm
    [normally 100]
 1. *Clipping method*: method of avoiding probs of zero:
    * `zero` is where all probabilities of zero are replaced with `almostzero`
@@ -127,16 +127,37 @@ trellis (i.e. the start and end state of the trellis are guaranteed to be
 the same at the encoder).
 
 ### Repeat-Accumulate
-`repacc`
 
 This class defines a repeat-accumulate code with BCJR decoder.
 
+1. *Identifier*: `repacc<real1,real2>`, where:
+   * `real1` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the internal arithmetic type
+   * `real2` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+1. *Version*: currently 3
+1. *Repetition codec*: the [`memoryless`](#wiki-memoryless) object defining
+the repetition code; note that this allows any simple mapping.
+1. *Accumulator*: the finite state machine object defining the accumulator
+(c.f. [[Defining Encoders]])
+1. *Interleaver*: the interleaver object between repeater and accumulator
+(c.f. [[Defining Interleavers]])
+1. *Number of iterations*: the number of iterations for the algorithm
+1. *Terminated?*: flag indicating the trellis will be terminated; the length
+of the tail depends on the number of states in the accumulator.
+1. *Lower clipping threshold*: any probabilities below this value will be
+replaced by this value.
 
 ### Systematic Repeat-Accumulate
-`sysrepacc`
 
 This class defines a systematic repeat-accumulate code with BCJR decoder.
 
+1. *Identifier*: `sysrepacc<real1,real2>`, where:
+   * `real1` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the internal arithmetic type
+   * `real2` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+1. Remaining entries are the same as for [`repacc`](#wiki-repeat-accumulate).
 
 ### Turbo
 `turbo`
