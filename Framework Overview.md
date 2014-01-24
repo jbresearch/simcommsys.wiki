@@ -22,7 +22,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 The figure below shows a simplified version of the communication
 system model that is supported by our framework.
 
-![The SimCommSys communication system model](Figures/CommSysFlowchart)
+![The SimCommSys communication system model](Figures/CommSysFlowchart.pdf)
 
 The codec block represents the code that is to be tested, and consists of
 an encoder and its corresponding decoder.
@@ -167,7 +167,7 @@ shown in the figure below, where the communication system is
 considered as a block box that performs the complete cycle of events of
 the communication system model.
 
-![The SimCommSys simulator model](Figures/SimulatorFlowchart)
+![The SimCommSys simulator model](Figures/SimulatorFlowchart.pdf)
 
 In SimCommSys, the simulator object defines the input sequences to be cycled
 through the communication system object; a results collector component
@@ -254,7 +254,7 @@ This behaviour prevents the client processes from using up resources on the
 client machines unneccessarily.
 The figure below illustrates this principle.
 
-![The SimCommSys client-server model](Figures/ClientServer)
+![The SimCommSys client-server model](Figures/ClientServer.pdf)
 
 Note that in the distributed case, timings are only useful provided all the
 client machines are homogeneous both in hardware and software.
