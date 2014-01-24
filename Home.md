@@ -41,9 +41,11 @@ the code and contribute to the project.
    - run a simulation locally and on the cluster
 - [[Plotting Results of a Simulation]], provides details on how to turn the
 simulation results into graphs.
-- [[Framework Overview]]
-- [[Defining Inner Codes]], explains how to define insertion/deletion
-correcting inner codes.
+- [[Framework Overview]], explains how the various components fit together,
+and provides links to the serialization format of each component.
+The serialization formats are grouped as follows:
+   - [[Defining Inner Codes]], explains how to define insertion/deletion
+   correcting inner codes.
 
 ### Development Documentation
 
