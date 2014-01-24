@@ -83,7 +83,9 @@ dimension *m*.
 1. *Max column weight*: the maxiumum number of non-zero entries per column
 1. *Max row weight*: the maximum number of non-zero entries per row
 1. *Non-zero values*: indicates how the non-zero values are to be determined:
-   * `ones` sets all entries to 1. This setting requires no further parameters.
+   * `ones` sets all entries to 1. This is usual in the binary case, where
+   there is no point in writing the values as they will be 1 anyway. This
+   setting requires no further parameters.
    * `random` generates non-zero entries randomly. This must be followed by:
       1. *Seed*: an unsigned 32-bit integer which contains the seed for the
       random number generator
@@ -105,10 +107,24 @@ dimension *m*.
    * a space-separated list of elements, each identifying the row value
 
 ### MAP-decoded Convolutional Code
-`mapcc`
 
 This class defines a fixed-length convolutional code with BCJR decoder.
 
+1. *Identifier*: `mapcc<real1,real2>`, where:
+   * `real1` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the internal arithmetic type
+   * `real2` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+1. *Encoder*: the finite state machine object defining the encoder
+(c.f. [[Defining Encoders]])
+1. *Message length (including tail, if any)*: input sequence length in
+timesteps (including tail, if any). Note that if the encoder has more than one
+input line, the actual message length will be a multiple of this value.
+1. *Terminated?*: flag indicating the trellis will be terminated; the length
+of the tail depends on the number of states in the encoder.
+1. *Circular?*: flag indicating that tail-biting is used, for a circular
+trellis (i.e. the start and end state of the trellis are guaranteed to be
+the same at the encoder).
 
 ### Repeat-Accumulate
 `repacc`
