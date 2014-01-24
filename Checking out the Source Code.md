@@ -24,7 +24,7 @@ includes instructions for contributing to the project.
 As a small project with few developers, SimCommSys uses a centralized workflow.
 However, two repositories are kept:
 - the public blessed repository:
-   - clone: `git@github.com:jbresearch/simcommsys.git>`
+   - clone: `git@github.com:jbresearch/simcommsys.git`
    - is publicly accessible
    - the project maintainer has write access and is responsible for
       pushing changes from the main shared development repository
