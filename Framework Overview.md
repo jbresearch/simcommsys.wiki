@@ -82,11 +82,9 @@ SimCommSys code base is given below.
 |   | `uncoded` | Uncoded transmission (output is copy of input) |
 |   | `codec_multiblock` | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
 |   | `codec_concatenated` | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
-| --- | --- | --- |
 | `blockmodem` | `dminner` | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder \cite{dm01ids} |
 |   | `marker` | Marker codes with bit-level MAP decoder \cite{ratzer05telecom} |
 |   | `tvb` | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder \cite{bsw10icc,briffa13jcomml} |
-| --- | --- | --- |
 | `mapper` | `map_straight` | Each modulation symbol encodes exactly one encoder symbol |
 |   | `map_interleaved` | Random interleaving of symbols within the block |
 |   | `map_permuted` | Random permutation of symbols at each index |
@@ -94,11 +92,9 @@ SimCommSys code base is given below.
 |   | `map_dividing` | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) |
 |   | `map_stipple` | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
 |   | `map_concatenated` | Meta-mapper that concatenates a sequence of mappers |
-| --- | --- | --- |
 | `blockmodem` | `direct_blockmodem` | Abstract *q*-ary channel modulation |
 |   | `mpsk` | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
 |   | `qam` | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
-| --- | --- | --- |
 | `channel` | `awgn` | Additive White Gaussian Noise channel (for signal-space modulations) |
 |   | `laplacian` | Additive Laplacian Noise channel (for signal-space modulations) |
 |   | `qec` | *q*-ary erasure channel (for abstract modulations) |
@@ -112,29 +108,18 @@ the `channel`, which is only available through the `blockmodem` interface.
 
 This is followed by a list of codec sub-components below.
 
-Table II: Summary of available codec sub-components.
+**Table II:** Summary of available codec sub-components.
 
 |   *Base* | *Class* | *Description* |
 | --- | --- | --- |
-   `fsm`%
-      \footnote{This class implements a finite state machine interface,
-      which is used to specify the encoder in a convolutional code.  This is
-      needed for obvious reasons in the `mapcc` and `turbo`
-      classes; it is also used to specify the accumulator in `repacc`
-      and the mapping in `memoryless`.}
-|   | `dvbcrsc` | Circular recursive systematic convolutional code from the DVB standard \cite{dvb-rcs} |
+| `fsm` | `dvbcrsc` | Circular recursive systematic convolutional code from the DVB standard \cite{dvb-rcs} |
 |   | `gnrcc` | Non-recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
 |   | `grscc` | Recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
 |   | `nrcc` | Binary non-recursive convolutional code with encoder polynomials expressed in controller-canonical form |
 |   | `rscc` | Binary recursive convolutional code with encoder polynomials expressed in controller-canonical form |
 |   | `zsm` | A zero-state machine, or in other words a repeater |
 |   | `cached_fsm` | Meta-fsm that pre-computes and caches the input/output table of its component `fsm` |
-| --- | --- | --- |
-   `interleaver`%
-      \footnote{This class implemented the interface for the interleaver
-      used in parallel concatenated convolutional codes, creating diversity
-      between the parity sequences.}
-|   | `flat` | Null interleaver (usually used for the first parity sequence) |
+| `interleaver` | `flat` | Null interleaver (usually used for the first parity sequence) |
 |   | `berrou` | The original turbo code interleaver of \cite{berr93} |
 |   | `helical` | Helical interleaver \cite{barb95} |
 |   | `rectangular` | Simple rectangular interleaver |
@@ -144,6 +129,15 @@ Table II: Summary of available codec sub-components.
 |   | `rand_lut` | Random interleaver with simile property \cite{barb95} |
 |   | `onetimepad` | Interleaver that performs symbol-by-symbol modular addition between input and a random sequence |
 |   | `padded` | Meta-interleaver that concatenates any interleaver with a `onetimepad` |
+
+**Note:** The `fsm` class implements a finite state machine interface, which
+is used to specify the encoder in a convolutional code.  This is needed
+for obvious reasons in the `mapcc` and `turbo` classes; it is also used to
+specify the accumulator in `repacc` and the mapping in `memoryless`.
+
+**Note:** The `interleaver` class implements the interface for the interleaver
+used in parallel concatenated convolutional codes, creating diversity between
+the parity sequences.
 
 ## The Monte Carlo simulator model
 
@@ -179,35 +173,33 @@ enough samples until convergence is achieved.
 A summary of classes providing simulation types and related facilities
 (such as results collectors) can be found below.
 
-Table III: Summary of classes providing simulation types and related facilities (such as results collectors).
+**Table III:** Summary of classes providing simulation types and related facilities (such as results collectors).
 
 |   *Base* | *Class* | *Description* |
 | --- | --- | --- |
-   `experiment_binomial`%
-      \footnote{Implements the interface for an experiment where a binomial
-      proportion is estimated, approximating the error with a normal
-      distribution.}
-|   | `commsys_simulator` | Generic simulator of communication systems, supporting random, all-zero, or user-specified input sequences, and a modular results collection interface; simulation parameter specifies channel conditions |
+| `experiment_binomial` | `commsys_simulator` | Generic simulator of communication systems, supporting random, all-zero, or user-specified input sequences, and a modular results collection interface; simulation parameter specifies channel conditions |
 |   | `commsys_stream_simulator` | Variation on `commsys_simulator` that simulates stream transmission and reception, where the start and end of each frame are not assumed to be known *a priori* and are instead estimated by the receiver |
 |   | `commsys_threshold` | Variation on `commsys_simulator` where the simulation parameter specifies the modem threshold setting; the channel conditions are fixed to a value specified in this object |
-| --- | --- | --- |
-   `experiment_normal`%
-      \footnote{Implements the interface for an experiment where the samples
-      take a normal distribution, and the mean of the distribution needs to
-      be estimated.}
-|   | `commsys_timer` | Meta-experiment to determine timings of individual components of a given communication system |
-| --- | --- | --- |
-   results collector%
-      \footnote{While there is no base class, the interface is specified in
-      `commsys_simulator`, where objects of this type are used to
-      specify the results to be collected in a given simulation.}
-|   | `errors_hamming` | Conventional symbol and frame error rates (SER, FER) computed using the Hamming distance metric |
+| `experiment_normal` | `commsys_timer` | Meta-experiment to determine timings of individual components of a given communication system |
+| results collector | `errors_hamming` | Conventional symbol and frame error rates (SER, FER) computed using the Hamming distance metric |
 |   | `errors_levenshtein` | As for `errors_hamming`, with additional symbol error rate computed using the Levenshtein metric \cite{leve66} |
 |   | `fidelity_pos` | Computation of the fidelity metric at frame and codeword boundary positions, for synchronization error correcting codes |
 |   | `hist_symerr` | Computes histogram of symbol error count for each block simulated |
 |   | `prof_burst` | Determines the error probabilities for the first symbol in a frame, a symbol following a correctly-decoded one. and a symbol following an incorrectly-decoded one; used to determine the error burstiness profile |
 |   | `prof_pos` | Computes symbol-error histogram as dependent on position within block |
 |   | `prof_sym` | Computes symbol-error histogram as dependent on source symbol value |
+
+**Note:** `experiment_binomial` implements the interface for an experiment
+where a binomial proportion is estimated, approximating the error with a
+normal distribution.
+
+**Note:** `experiment_normal` implements the interface for an experiment
+where the samples take a normal distribution, and the mean of the distribution
+needs to be estimated.
+
+**Note:** While there is no base class for results collectors, the interface
+is specified in `commsys_simulator`, where objects of this type are used to
+specify the results to be collected in a given simulation.
 
 ## Local or distributed simulation
 
