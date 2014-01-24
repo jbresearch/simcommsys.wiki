@@ -34,7 +34,7 @@ allows us to look at some of the features used by most modern codes.
 The main method that needs to be implemented for the encoding is the
 `do_encode` method below.
 
-```
+```cpp
 template <class dbl>
 void uncoded<dbl>::do_encode(const array1i_t& src, array1i_t& enc)
    {
@@ -57,7 +57,7 @@ sequence.
 For a soft-input, soft-output codec, the methods that need to be
 implemented for this are the `do_init_decoder` methods below.
 
-```
+```cpp
 template <class dbl>
 void uncoded<dbl>::do_init_decoder(const array1vd_t& ptable)
    {
@@ -90,7 +90,7 @@ information from previous decodings.
 For a soft-input, soft-output codec, the methods that need to
 be implemented for this are the `softdecode` methods below.
 
-```
+```cpp
 \begin{lstlisting}[float,
    caption=uncoded.cpp (decode),
    label=lst:uncoded-softdecode]
@@ -136,7 +136,7 @@ The first method writes the details of the codec to an output stream
 class parameters (and components, where applicable) from an input stream.
 Both are shown below.
 
-```
+```cpp
 template <class dbl>
 std::ostream& uncoded<dbl>::serialize(std::ostream& sout) const
    {
@@ -175,7 +175,7 @@ The listing below shows how [Boost preprocessor metaprogramming](http://www.boos
 is used to create the various instances of the templated codec
 which can then be serialized using the name of the class.
 
-```
+```cpp
 namespace libcomm {
 
 // Explicit Realizations
