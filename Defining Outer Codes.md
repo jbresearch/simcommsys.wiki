@@ -55,3 +55,103 @@ The Berlekamp algorithm is used to decode any received word.
    the finite field
 1. *n*: the length of the code
 1. *k*: the code dimension
+
+### LDPC
+
+This class defines a LDPC code over *q*-ary alphabet of length *n* and
+dimension *m*.
+
+1. *Identifier*: `ldpc<type,real>`, where:
+   * `type` = `gf2` | `gf4` ..., is the channel symbol type and the size of
+   the finite field
+   * `real` = `double` | `logrealfast` | `mpreal`, is the internal arithmetic
+   type
+1. *Version*: currently 5
+1. *SPA type*: `trad` | `gdl`, is the sum-product algorithm implementation:
+   * `trad` is computationally expensive but easy to understand
+   * `gdl` uses Fast Hadamard/Fourier Transforms to speed up the computations
+1. *Number of iterations*: the maximum number of iterations for the SPA
+   [normally 100]
+1. *Clipping method*: method of avoiding probs of zero:
+   * `zero` is where all probabilities of zero are replaced with `almostzero`
+   * `clip` is where all probabilities less than `almostzero` are replaced with `almostzero`
+1. *Reduce generator matrix to REF?*: flag to indicate whether
+   to reduce the generator matrix to row-echelon form (guarantees systematic
+   output).
+1. *Length (n)*: the length of the code
+1. *Dimension (m)*: the dimension of the parity check matrix
+1. *Max column weight*: the maxiumum number of non-zero entries per column
+1. *Max row weight*: the maximum number of non-zero entries per row
+1. *Non-zero values*: indicates how the non-zero values are to be determined:
+   * `ones` sets all entries to 1. This setting requires no further parameters.
+   * `random` generates non-zero entries randomly. This must be followed by:
+      1. *Seed*: an unsigned 32bit integer which contains the seed for the
+      random number generator
+   * `provided` reads the values from the file
+1. *Column weight vector*:
+   * the number of columns, followed by
+   * a space-separated list of the number of non-zero entries for each column
+1. *Column weight vector*:
+   * the number of rows, followed by
+   * a space-separated list of the number of non-zero entries for each row
+1. *Non zero positions per col*: specified as a sequence of vectors, one for
+   each column, where each vector is serialized as:
+   * the number of elements
+   * a space-separated list of elements, each identifying the row index
+1. *Non zero values per col*: (only if non-zero values are `provided`)
+   specified as a sequence of vectors, one for each column, where each vector
+   is serialized as:
+   * the number of elements
+   * a space-separated list of elements, each identifying the row value
+
+### MAP-decoded Convolutional Code
+`mapcc`
+
+This class defines a fixed-length convolutional code with BCJR decoder.
+
+
+### Repeat-Accumulate
+`repacc`
+
+This class defines a repeat-accumulate code with BCJR decoder.
+
+
+### Systematic Repeat-Accumulate
+`sysrepacc`
+
+This class defines a systematic repeat-accumulate code with BCJR decoder.
+
+
+### Turbo
+`turbo`
+
+This class defines a parallel concatenated convolutional code with variable
+interleavers and BCJR decoder.
+
+
+### Memoryless
+`memoryless`
+
+This class defines a simple mapping, with or without repetition.
+
+
+### Uncoded
+`uncoded`
+
+This class defines an uncoded transmission (output is copy of input).
+
+
+### Multi-block
+`codec_multiblock`
+
+This class defines a meta-codec that concatenates a number of blocks of the
+underlying codec (for interleaving across blocks).
+
+
+### Concatenated
+`codec_concatenated`
+
+This class defines a meta-codec that concatenates a sequence of codecs
+(with intermediate mappers).
+
+
