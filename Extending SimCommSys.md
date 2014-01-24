@@ -91,9 +91,6 @@ For a soft-input, soft-output codec, the methods that need to
 be implemented for this are the `softdecode` methods below.
 
 ```cpp
-\begin{lstlisting}[float,
-   caption=uncoded.cpp (decode),
-   label=lst:uncoded-softdecode]
 template <class dbl>
 void uncoded<dbl>::softdecode(array1vd_t& ri)
    {
