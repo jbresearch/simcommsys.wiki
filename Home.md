@@ -46,6 +46,8 @@ and provides links to the serialization format of each component.
 The serialization formats are grouped as follows:
    - [[Defining Inner Codes]], explains how to define insertion/deletion
    correcting inner codes.
+   - [[Defining Outer Codes]], explains how to define conventional error
+   correcting codes.
 
 ### Development Documentation
 
