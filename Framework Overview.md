@@ -38,7 +38,7 @@ After encoding the information with the encoder, it is the responsibility
 of the mapper component to translate, if required, the output symbols of the
 encoder to the symbols that can be modulated by the chosen modulation scheme.
 For example, this translation is necessary when the code alphabet is over
-$\field{F}_{q}$ with $q=2^k$ for some $k>1$, and the channel modulation scheme
+$$\field{F}_{q}$$ with $$q=2^k$$ for some $k>1$, and the channel modulation scheme
 is binary.
 The mapper can also be used to interleave the codec output and to puncture
 it to increase the code rate.
@@ -66,8 +66,8 @@ transmitted sequence (i.e. entering the channel) might not be the same as
 that of the received sequence.
 
 A summary of the principal communication system components available in the
-SimCommSys code base is given in Table~\ref{tab:commsys}.
-%
+SimCommSys code base is given below.
+
 \inserttabd{tab:commsys}{ccp{4.75in}}
    {Summary of the principal communication system components available in
    the code base.}{
