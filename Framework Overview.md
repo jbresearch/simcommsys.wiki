@@ -68,12 +68,11 @@ that of the received sequence.
 A summary of the principal communication system components available in the
 SimCommSys code base is given below.
 
-Table I: Summary of the principal communication system components available in the code base.
+**Table I:** Summary of the principal communication system components available in the code base.
 
 |   *Base* | *Class* | *Description* |
 | --- | --- | --- |
-   `codec`
-|   | `reedsolomon` | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
+| `codec` | `reedsolomon` | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
 |   | `ldpc` | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
 |   | `mapcc` | Convolutional code with BCJR decoder \cite{bahl74} |
 |   | `repacc` | Repeat-Accumulate code with BCJR decoder |
@@ -84,13 +83,11 @@ Table I: Summary of the principal communication system components available in t
 |   | `codec_multiblock` | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
 |   | `codec_concatenated` | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
 | --- | --- | --- |
-   `blockmodem`
-|   | `dminner` | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder \cite{dm01ids} |
+| `blockmodem` | `dminner` | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder \cite{dm01ids} |
 |   | `marker` | Marker codes with bit-level MAP decoder \cite{ratzer05telecom} |
 |   | `tvb` | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder \cite{bsw10icc,briffa13jcomml} |
 | --- | --- | --- |
-   `mapper`
-|   | `map_straight` | Each modulation symbol encodes exactly one encoder symbol |
+| `mapper` | `map_straight` | Each modulation symbol encodes exactly one encoder symbol |
 |   | `map_interleaved` | Random interleaving of symbols within the block |
 |   | `map_permuted` | Random permutation of symbols at each index |
 |   | `map_aggregating` | Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems) |
@@ -98,13 +95,11 @@ Table I: Summary of the principal communication system components available in t
 |   | `map_stipple` | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
 |   | `map_concatenated` | Meta-mapper that concatenates a sequence of mappers |
 | --- | --- | --- |
-   `blockmodem`
-|   | `direct_blockmodem` | Abstract *q*-ary channel modulation |
+| `blockmodem` | `direct_blockmodem` | Abstract *q*-ary channel modulation |
 |   | `mpsk` | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
 |   | `qam` | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
 | --- | --- | --- |
-   `channel`
-|   | `awgn` | Additive White Gaussian Noise channel (for signal-space modulations) |
+| `channel` | `awgn` | Additive White Gaussian Noise channel (for signal-space modulations) |
 |   | `laplacian` | Additive Laplacian Noise channel (for signal-space modulations) |
 |   | `qec` | *q*-ary erasure channel (for abstract modulations) |
 |   | `qsc` | *q*-ary symmetric substitution channel (for abstract modulations) |
