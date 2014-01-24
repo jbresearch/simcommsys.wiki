@@ -47,7 +47,7 @@ serves me right).
 ### Reed-Solomon
 
 This class defines a Reed-Solomon code of length *n* and dimension *k* over a
-*q*-ary finite field.  Note that *n* is either *q* or *q*-1 and 1<*k*<*n*-1.
+*q*-ary finite field.  Note that *n* is either *q* or *q*-1 and 1 < *k* < *n*-1.
 The Berlekamp algorithm is used to decode any received word.
 
 1. *Identifier*: `reedsolomon<type>`, where:

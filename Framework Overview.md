@@ -76,7 +76,7 @@ sub-components.
 
 |   *Base* | *Class* | *Description* |
 | --- | --- | --- |
-| `codec` | `reedsolomon` | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
+| `codec` | [`reedsolomon`]((Defining Outer Codes#wiki-reed-solomon) | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
 |   | `ldpc` | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
 |   | `mapcc` | Convolutional code with BCJR decoder |
 |   | `repacc` | Repeat-Accumulate code with BCJR decoder |
