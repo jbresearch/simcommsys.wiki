@@ -45,7 +45,7 @@ for the channel receiver metric computation and `logrealfast` otherwise
 significantly slower (about 6x between `logrealfast` and `double` if memory
 serves me right).
 
-### DMinner <a name="dminner"></a>
+### DMinner
 
 This class defines an encoding using a sparse code + distributed marker,
 suitable for the BSID channel, with a bit-level (suboptimal) decoder,
@@ -95,14 +95,14 @@ according to Davey-MacKay model.
          sequence. Every block starts using these from the beginning.
 
 
-### Marker <a name="marker"></a>
+### Marker
 
 This class defines an encoding using data bits + marker bits, bit-level MAP
 decoder, according to Ratzer model.
 
 **TODO:** Document this class.
 
-### TVB <a name="tvb"></a>
+### TVB
 
 This class defines an encoding using a generalization of dminner construction,
 with QIDS channel and some other options, uses a symbol-level (MAP) decoder.
