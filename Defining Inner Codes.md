@@ -52,7 +52,8 @@ suitable for the BSID channel, with a bit-level (suboptimal) decoder,
 according to Davey-MacKay model.
 
 1. *Identifier*: `dminner<real>`, where:
-   * `real` = `float` | `double` | `logrealfast`
+   * `real` = `float` | `double` | `logrealfast`, is the arithmetic type for
+   metric computations
 1. *Version*: currently 4
 1. *User threshold?*: if the flag is set, this is followed by two floating-point
    numbers, representing the threshold multipliers for the inner (forward and
@@ -102,6 +103,12 @@ according to Davey-MacKay model.
 This class defines an encoding using data bits + marker bits, bit-level MAP
 decoder, according to Ratzer model.
 
+1. *Identifier*: `marker<type,real,real2>`, where:
+   * `type` = `bool` | `gf2` | `gf4` ..., is the channel symbol type
+   * `real` = `float` | `double` | `logrealfast`, is the arithmetic type for
+   forward/backward metric computations
+   * `real2` = `float` | `double`, is the arithmetic type for receiver
+   metric computations
 1. *Version*: currently 2
 1. *Probability of channel event outside chosen limits*: the required
    probability of encountering a channel event outside the chosen limits.
@@ -135,6 +142,12 @@ decoder, according to Ratzer model.
 This class defines an encoding using a generalization of dminner construction,
 with QIDS channel and some other options, uses a symbol-level (MAP) decoder.
 
+1. *Identifier*: `tvb<type,real,real2>`, where:
+   * `type` = `bool` | `gf2` | `gf4` ..., is the channel symbol type
+   * `real` = `float` | `double` | `logrealfast`, is the arithmetic type for
+   forward/backward metric computations
+   * `real2` = `float` | `double`, is the arithmetic type for receiver
+   metric computations
 1. *Version*: currently 10
 1. *Inner threshold*: floating-point number, representing the threshold
    multiplier for the inner (alpha and beta computation) loops.
