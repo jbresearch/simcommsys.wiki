@@ -38,7 +38,7 @@ After encoding the information with the encoder, it is the responsibility
 of the mapper component to translate, if required, the output symbols of the
 encoder to the symbols that can be modulated by the chosen modulation scheme.
 For example, this translation is necessary when the code alphabet is over
-$$\field{F}_{q}$$ with $$q=2^k$$ for some $k>1$, and the channel modulation scheme
+*q*-ary alphabet with *q* = 2<sup>*k*</sup> for some *k*>1, and the channel modulation scheme
 is binary.
 The mapper can also be used to interleave the codec output and to puncture
 it to increase the code rate.
@@ -50,16 +50,16 @@ The modem is responsible for translating the abstract symbols to their
 equivalent channel representation.
 A number of different modems are available, including commonly used
 ones for channels with a signal-space representation.
-These include $M$-ary phase-shift keying (PSK) with variable $M$ (including
-$M=2$ for BPSK, etc.) and quadrature amplitude modulation (QAM).
+These include *M*-ary phase-shift keying (PSK) with variable *M* (including
+*M*=2 for BPSK, etc.) and quadrature amplitude modulation (QAM).
 Null modems are also available for abstract channels.
 
 Finally, the channel represents the medium over which the modulated signal
 is transmitted and exposed to noise or corruption.
 Again a number of channels are available, including the commonly used
 additive white Gaussian noise (AWGN) channel.
-Asbtract channels are also available, including the $q$-ary erasure channel,
-$q$-ary symmetric channel, and also channels with insertion, deletion and
+Asbtract channels are also available, including the *q*-ary erasure channel,
+*q*-ary symmetric channel, and also channels with insertion, deletion and
 substitution errors.
 In the case of such synchronization error channels, the length of the
 transmitted sequence (i.e. entering the channel) might not be the same as
@@ -74,8 +74,8 @@ SimCommSys code base is given below.
    \emph{Base} & \emph{Class} & \emph{Description} \\
    \hline
    `codec`
-   & `reedsolomon` & Reed-Solomon code over $\field{F}_{q}$ of length $n \in \{q,q-1\}$ and dimension $1<k<n-1$ with Berlekamp decoder \\
-   & `ldpc` & LDPC code over $\field{F}_{q}$ of length $n$ and dimension $m$ \\
+   & `reedsolomon` & Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder \\
+   & `ldpc` & LDPC code over *q*-ary alphabet of length *n* and dimension *m* \\
    & `mapcc` & Convolutional code with BCJR decoder \cite{bahl74} \\
    & `repacc` & Repeat-Accumulate code with BCJR decoder \\
    & `sysrepacc` & Systematic Repeat-Accumulate code with BCJR decoder \\
@@ -98,22 +98,22 @@ SimCommSys code base is given below.
    & `map_straight` & Each modulation symbol encodes exactly one encoder symbol \\
    & `map_interleaved` & Random interleaving of symbols within the block \\
    & `map_permuted` & Random permutation of symbols at each index \\
-   & `map_aggregating` & Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on $q$-ary modems) \\
-   & `map_dividing` & Each encoder symbol is represented by more than one modulation symbol (e.g. $q$-ary codecs on binary modems) \\
+   & `map_aggregating` & Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems) \\
+   & `map_dividing` & Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) \\
    & `map_stipple` & Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes \\
    & `map_concatenated` & Meta-mapper that concatenates a sequence of mappers \\
    \hline
    `blockmodem`
-   & `direct_blockmodem` & Abstract $q$-ary channel modulation \\
-   & `mpsk` & $M$-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation \\
+   & `direct_blockmodem` & Abstract *q*-ary channel modulation \\
+   & `mpsk` & *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation \\
    & `qam` & Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols \\
    \hline
    `channel`
    & `awgn` & Additive White Gaussian Noise channel (for signal-space modulations) \\
    & `laplacian` & Additive Laplacian Noise channel (for signal-space modulations) \\
-   & `qec` & $q$-ary erasure channel (for abstract modulations) \\
-   & `qsc` & $q$-ary symmetric substitution channel (for abstract modulations) \\
-   & `qids` & $q$-ary insertion, deletion, and substitution channel (for abstract modulations) \\
+   & `qec` & *q*-ary erasure channel (for abstract modulations) \\
+   & `qsc` & *q*-ary symmetric substitution channel (for abstract modulations) \\
+   & `qids` & *q*-ary insertion, deletion, and substitution channel (for abstract modulations) \\
    & `bpmr` & Bit-Patterned Media Recording channel of \cite{iyen11} \\
    }
 %
@@ -130,8 +130,8 @@ This is followed by a list of codec sub-components in Table~\ref{tab:turbo}.
       classes; it is also used to specify the accumulator in `repacc`
       and the mapping in `memoryless`.}
    & `dvbcrsc` & Circular recursive systematic convolutional code from the DVB standard \cite{dvb-rcs} \\
-   & `gnrcc` & Non-recursive convolutional code over $\field{F}_{q}$ with encoder polynomials expressed in controller-canonical form \\
-   & `grscc` & Recursive convolutional code over $\field{F}_{q}$ with encoder polynomials expressed in controller-canonical form \\
+   & `gnrcc` & Non-recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form \\
+   & `grscc` & Recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form \\
    & `nrcc` & Binary non-recursive convolutional code with encoder polynomials expressed in controller-canonical form \\
    & `rscc` & Binary recursive convolutional code with encoder polynomials expressed in controller-canonical form \\
    & `zsm` & A zero-state machine, or in other words a repeater \\
