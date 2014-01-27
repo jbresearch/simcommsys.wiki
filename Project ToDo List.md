@@ -38,6 +38,8 @@ erroneous results, and should be done before a merge to the master branch.
 
 ## Development
 
+- Update handling of `SIMCOMMSYS_VERSION` so that source files that use it
+   get recompiled whenever the contents of this string changes **[High]**
 - Refactor `codec_softout_mapped` and `codec_reshaped` to take base
    class by serialization rather than as a template parameter
 - Remove `mapper` class from `commsys` objects; replace functionality
