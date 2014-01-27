@@ -43,6 +43,27 @@ Current developers are:
 - Victor Buttigieg
 
 
+## Assumptions
+
+1. You have installed all required software
+   (c.f. [[Installing Prerequisites]]).
+1. You have configured your git client; at the very least:
+   1. Set your identity:
+
+      ```
+      git config --global user.name "John Doe"
+      git config --global user.email johndoe@example.com
+      ```
+
+      Note that this name and email address will be included in every git
+      commit you make, making it public, so make sure it is correct and that
+      you use an email address you are willing to make public.
+   1. Check your settings:
+
+      ```
+      git config --list
+      ```
+
 ## Developer Access
 
 In order to access the git repository you need to generate yourself a SSH
