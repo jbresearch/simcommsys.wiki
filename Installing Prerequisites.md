@@ -163,8 +163,27 @@ However, since the Solution may be built either as 32-bit (Win32) or 64-bit
 (x64), you need two versions for the Boost libraries, one for each platform.
 The location of the Boost root directory should be pointed to by the
 environmental variable `BOOST_ROOT`.
-The 32-bit libraries are assumed to be under `BOOST_ROOT/lib/w32`, whereas the
-64-bit libraries are assumed to be under `BOOST_ROOT/lib/x64`.
+The 32-bit libraries are assumed to be under `BOOST_ROOT/lib32-msvc-10.0`,
+whereas the 64-bit libraries are assumed to be under
+`BOOST_ROOT/lib64-msvc-10.0`.
+You have two options to install Boost, either a manual installation that
+involves building the package locally (this may take quite some time to
+build), or by downloading pre-built binaries (recommended).
+
+#### Installation of Boost using Pre-Built Libraries
+
+**Note:** This has been tested last with Boost 1.55.0.
+
+1. Download the Windows pre-built libraries from
+`http://www.boost.org/users/download/`. For Visual Studio 2010 choose an
+`msvc-10.0` version.  Download either the 32-bit and/or 64-bit installers
+as appropriate.
+1. Simply execute the installer and set the environment variable `BOOST_ROOT`
+to point to the installation folder.
+
+#### Manual Boost Installation
+
+**Note:** This has been tested last with Boost 1.54.0.
 
 1. Download the distribution from `http://www.boost.org/users/download/`.
 It is recommended to use the same version as in Linux builds.
@@ -183,7 +202,7 @@ run `bootstrap.bat`.
    bjam --toolset=msvc-10.0 address-model=64 --build-type=complete stage
    ```
 
-   Then move the contents of `stage\lib` to `lib\x64`.
+   Then move the contents of `stage\lib` to `lib64-msvc-10.0`.
 1. Between builds remove the directories `bin.v2` and `stage`.
 1. For the 32-bit version, you need the command
 
@@ -191,7 +210,7 @@ run `bootstrap.bat`.
    bjam --toolset=msvc-10.0 --build-type=complete stage
    ```
 
-   Then move the contents of `stage\lib` to `lib\win32`.
+   Then move the contents of `stage\lib` to `lib32-msvc-10.0`.
 
 ### Setting up
 
