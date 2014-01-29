@@ -215,17 +215,14 @@ run `bootstrap.bat`.
 ### Setting up
 
 Style setup is done by importing `JAB C++ Code Style.vssettings` through
-Tools->Import and Export Settings. This also sets up the necessary folder
-settings for Boost usage.
+Tools->Import and Export Settings. Note that doing so will change the code
+style settings throughout the installation of Visual Studio. If you work
+with multiple projects make sure you have a simple way to revert to the
+style settings from other projects (e.g. by saving your current settings,
+so you can easily reload them).
 
 For Exectutables to be tagged properly with the branch label, you need to
 load the macro file `SimCommSys.vsmacros`.
-Unfortunately this would apply to all Visual Studio solutions, so you can
-only load one whatever branch you are in.
-Therefore it is suggested that you load the one in the master branch.
-If you need to modify this in a particular branch, it is suggested that you
-temporarily unload the macro file from the master branch and load the one
-from the required branch.
 
 **Note:** The macro file includes also a macro that stops the build process
 when a build error is encountered.  The normal behaviour of Visual Studio
