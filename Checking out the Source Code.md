@@ -117,6 +117,43 @@ key pair, and provide the project maintainer with the public key.
    When the work is mature, the maintainer will merge this into the master
    branch.
 
+**Notes:**
+
+1. Once you are done with work on a local branch `development` this can be
+   deleted with:
+
+   ```
+   git branch -d development
+   ```
+
+   Git will complain if there are changes in the branch that have not been
+   merged back to master, for safety.
+1. To remove a remote branch `personal/uid/development`, this can be done with:
+
+   ```
+   git push origin :personal/uid/development
+   ```
+
+   Observe that this is effectively the same as pushing nothing locally onto
+   the remote branch `personal/uid/development` on origin.
+1. To check out a remote branch `personal/uid/development` on origin, when
+   there is no equivalent local one, use:
+
+   ```
+   git checkout --track origin/personal/uid/development
+   ```
+
+   This creates a local branch `personal/uid/development` that tracks the
+   remote branch and checks it out. If you want to change the name of the
+   local branch use:
+
+   ```
+   git checkout -b development origin/personal/uid/development
+   ```
+
+   which creates a local branch `development` that tracks remote branch
+   `personal/uid/development`.
+
 
 ## Coding Conventions and Formatting
 
