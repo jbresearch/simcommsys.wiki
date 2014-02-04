@@ -221,8 +221,14 @@ with multiple projects make sure you have a simple way to revert to the
 style settings from other projects (e.g. by saving your current settings,
 so you can easily reload them).
 
-For Exectutables to be tagged properly with the branch label, you need to
-load the macro file `SimCommSys.vsmacros`.
+It is also important to load the macro file `SimCommSys.vsmacros` so that
+Visual Studio can link with the appropriate Boost library and for the
+executables to be properly tagged with the branch label.
+To load this macro file select the menu command Tools->Macros->Load Macro
+Project.
+A warning dialog box is displayed once the macro is selected.
+Choose "Enable event handling code" so as to enable the functionality of
+this macro.
 
 **Note:** The macro file includes also a macro that stops the build process
 when a build error is encountered.  The normal behaviour of Visual Studio
