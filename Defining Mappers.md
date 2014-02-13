@@ -115,11 +115,11 @@ For example, it will allow the use of *q*-ary codecs on binary modulators.
 
 ### Stipple Mapper
 
-This class defines a punctured mapper suitable for turbo codes, where:
-- all information symbols are transmitted
-- parity symbols are taken from successive sets
-This results in an overall rate of 1/2
-For a two-set turbo code, this corresponds to odd/even puncturing.
+This class defines a punctured mapper suitable for turbo codes, where all
+information symbols are transmitted, and parity symbols are taken from
+successive sets.
+This results in an overall rate of 1/2; for a two-set turbo code, this
+corresponds to odd/even puncturing.
 
 1. *Identifier*: `map_stipple<container,real>`, where:
    * `container` = `vector`,
