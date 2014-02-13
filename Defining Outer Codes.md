@@ -160,35 +160,82 @@ This class defines a systematic repeat-accumulate code with BCJR decoder.
 1. Remaining entries are the same as for [`repacc`](#wiki-repeat-accumulate).
 
 ### Turbo
-`turbo`
 
 This class defines a parallel concatenated convolutional code with variable
 interleavers and BCJR decoder.
 
+1. *Identifier*: `turbo<real1,real2>`, where:
+   * `real1` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the internal arithmetic type
+   * `real2` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+1. *Version*: currently 2
+1. *Encoder*: the finite state machine object defining the parity encoder
+(c.f. [[Defining Encoders]])
+1. *Number of parallel sets*: total number of parallel concatenations
+1. *Interleavers*: a sequence of interleavers, one for each parallel encoding
+(c.f. [[Defining Interleavers]])
+1. *Terminated?*: flag indicating the trellis will be terminated; the length
+of the tail depends on the number of states in the encoder.
+1. *Circular?*: flag indicating that tail-biting is used, for a circular
+trellis (i.e. the start and end state of the trellis are guaranteed to be
+the same at the encoder).
+1. *Parallel decoder?*: flag indicating that the parallel encodings are decoded
+in parallel, taking as prior input the combined extrinsic information from
+all other encodings. For a turbo code with two parallel encodings, this is
+equivalent to serial decoding.
+1. *Number of iterations*: the number of decoding iterations to perform
+(this is a fixed value).
 
 ### Memoryless
-`memoryless`
 
 This class defines a simple mapping, with or without repetition.
 
+1. *Identifier*: `memoryless<real>`, where:
+   * `real` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the interface arithmetic type
+1. *Encoder*: the finite state machine object defining the memoryless encoding
+(c.f. [[Defining Encoders]])
+1. *Block length*: input sequence length in timesteps. Note that if the
+encoder has more than one input line, the actual message length will be a
+multiple of this value.
 
 ### Uncoded
-`uncoded`
 
 This class defines an uncoded transmission (output is copy of input).
 
+1. *Identifier*: `uncoded<real>`, where:
+   * `real` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the interface arithmetic type
+1. *Alphabet size*: the alphabet size for input and output sequences
+1. *Block length*: input (and output) sequence length in symbols
 
 ### Multi-block
-`codec_multiblock`
 
 This class defines a meta-codec that concatenates a number of blocks of the
 underlying codec (for interleaving across blocks).
 
+1. *Identifier*: `codec_multiblock<real>`, where:
+   * `real` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the interface arithmetic type
+1. *Version*: currently 1
+1. *Underlying codec*: the `codec` object defining a single encoding block
+1. *Number of blocks to aggregate*: the number of blocks from the underlying
+codec to concatenate as a single block for this meta-codec
 
 ### Concatenated
-`codec_concatenated`
 
 This class defines a meta-codec that concatenates a sequence of codecs
 (with intermediate mappers).
 
-
+1. *Identifier*: `codec_concatenated<real>`, where:
+   * `real` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
+   is the interface arithmetic type
+1. *Version*: currently 1
+1. *Number of concatenated codecs*: the number of `codec` objects to
+concatenate; a value of 1 is allowed, representing the degenerate case.
+1. *Underlying codecs*: a sequence of `codec_softout` objects, to be
+concatenated in the order given.
+1. *Underlying mappers*: a sequence of `mapper` objects, where the first mapper
+is used between the first and second codecs, the second mapper is used between
+the second and third codecs, etc. (c.f. [[Defining Mappers]])
