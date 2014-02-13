@@ -96,9 +96,9 @@ sub-components.
 |   | [`map_dividing`](Defining Mappers#wiki-dividing-mapper) | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) |
 |   | [`map_stipple`](Defining Mappers#wiki-stipple-mapper) | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
 |   | [`map_concatenated`](Defining Mappers#wiki-concatenated-mapper) | Meta-mapper that concatenates a sequence of mappers |
-| `blockmodem` | `direct_blockmodem` | Abstract *q*-ary channel modulation |
-|   | `mpsk` | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
-|   | `qam` | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
+| `blockmodem` | [`direct_blockmodem`](Defining Modems#wiki-abstract-modem) | Abstract *q*-ary channel modulation |
+|   | [`mpsk`](Defining Modems#wiki-m-ary-phase-shift-keying) | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
+|   | [`qam`](Defining Modems#wiki-quadrature-amplitude-modulation) | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
 | `channel` | `awgn` | Additive White Gaussian Noise channel (for signal-space modulations) |
 |   | `laplacian` | Additive Laplacian Noise channel (for signal-space modulations) |
 |   | `qec` | *q*-ary erasure channel (for abstract modulations) |
