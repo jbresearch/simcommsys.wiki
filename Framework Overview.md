@@ -99,12 +99,12 @@ sub-components.
 | `blockmodem` | [`direct_blockmodem`](Defining Modems#wiki-abstract-modem) | Abstract *q*-ary channel modulation |
 |   | [`mpsk`](Defining Modems#wiki-m-ary-phase-shift-keying) | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
 |   | [`qam`](Defining Modems#wiki-quadrature-amplitude-modulation) | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
-| `channel` | `awgn` | Additive White Gaussian Noise channel (for signal-space modulations) |
-|   | `laplacian` | Additive Laplacian Noise channel (for signal-space modulations) |
-|   | `qec` | *q*-ary erasure channel (for abstract modulations) |
-|   | `qsc` | *q*-ary symmetric substitution channel (for abstract modulations) |
-|   | `qids` | *q*-ary insertion, deletion, and substitution channel (for abstract modulations) |
-|   | `bpmr` | Bit-Patterned Media Recording channel of Iyengar, Siegel and Wolf, 2011 |
+| `channel` | [`awgn`](Defining Channels#wiki-additive-white-gaussian-noise) | Additive White Gaussian Noise channel (for signal-space modulations) |
+|   | [`laplacian`](Defining Channels#wiki-additive-laplacian-noise) | Additive Laplacian Noise channel (for signal-space modulations) |
+|   | [`qec`](Defining Channels#wiki-q-ary-erasure-channel) | *q*-ary erasure channel (for abstract modulations) |
+|   | [`qsc`](Defining Channels#wiki-q-ary-symmetric-channel) | *q*-ary symmetric substitution channel (for abstract modulations) |
+|   | [`qids`](Defining Channels#wiki-q-ary-insertion-deletion-substitution-channel) | *q*-ary insertion, deletion, and substitution channel (for abstract modulations) |
+|   | [`bpmr`](Defining Channels#wiki-bit-patterned-media-recording) | Bit-Patterned Media Recording channel of Iyengar, Siegel and Wolf, 2011 |
 
 **Note:** The encoders/decoders for insertion/deletion correcting codes are
 implemented using the `blockmodem` interface due to the required access to
