@@ -89,13 +89,13 @@ sub-components.
 | `blockmodem` | [`dminner`](Defining Inner Codes#wiki-dminner) | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
 |   | [`marker`](Defining Inner Codes#wiki-marker) | Marker codes with bit-level MAP decoder (Ratzer) |
 |   | [`tvb`](Defining Inner Codes#wiki-tvb) | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder |
-| `mapper` | `map_straight` | Each modulation symbol encodes exactly one encoder symbol |
-|   | `map_interleaved` | Random interleaving of symbols within the block |
-|   | `map_permuted` | Random permutation of symbols at each index |
-|   | `map_aggregating` | Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems) |
-|   | `map_dividing` | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) |
-|   | `map_stipple` | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
-|   | `map_concatenated` | Meta-mapper that concatenates a sequence of mappers |
+| `mapper` | [`map_straight`](Defining Mappers#wiki-straight-mapper) | Each modulation symbol encodes exactly one encoder symbol |
+|   | [`map_interleaved`](Defining Mappers#wiki-interleaved-mapper) | Random interleaving of symbols within the block |
+|   | [`map_permuted`](Defining Mappers#wiki-permuted-mapper) | Random permutation of symbols at each index |
+|   | [`map_aggregating`](Defining Mappers#wiki-aggregating-mapper) | Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems) |
+|   | [`map_dividing`](Defining Mappers#wiki-dividing-mapper) | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) |
+|   | [`map_stipple`](Defining Mappers#wiki-stipple-mapper) | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
+|   | [`map_concatenated`](Defining Mappers#wiki-concatenated-mapper) | Meta-mapper that concatenates a sequence of mappers |
 | `blockmodem` | `direct_blockmodem` | Abstract *q*-ary channel modulation |
 |   | `mpsk` | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
 |   | `qam` | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
