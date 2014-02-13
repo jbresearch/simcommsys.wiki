@@ -219,7 +219,8 @@ underlying codec (for interleaving across blocks).
    * `real` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
    is the interface arithmetic type
 1. *Version*: currently 1
-1. *Underlying codec*: the `codec` object defining a single encoding block
+1. *Underlying codec*: the `codec_softout` object defining a single encoding
+block
 1. *Number of blocks to aggregate*: the number of blocks from the underlying
 codec to concatenate as a single block for this meta-codec
 
@@ -232,7 +233,7 @@ This class defines a meta-codec that concatenates a sequence of codecs
    * `real` = `float` | `double` | `mpreal` | `mpgnu` | `logreal` | `logrealfast`,
    is the interface arithmetic type
 1. *Version*: currently 1
-1. *Number of concatenated codecs*: the number of `codec` objects to
+1. *Number of concatenated codecs*: the number of `codec_softout` objects to
 concatenate; a value of 1 is allowed, representing the degenerate case.
 1. *Underlying codecs*: a sequence of `codec_softout` objects, to be
 concatenated in the order given.
