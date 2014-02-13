@@ -84,8 +84,64 @@ for every frame.
 
 ### Aggregating Mapper
 
+This class defines an aggregating symbol mapper; this is a rate-1 mapper
+for cases where each modulation symbol encodes more than one encoder symbol.
+For example, it will allow the use of binary codecs on *q*-ary modulators.
+
+1. *Identifier*: `map_aggregating<container,real1,real2>`, where:
+   * `container` = `vector`,
+   is the shape of the input/output sequences
+   * `real1` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+   * `real2` = `float` | `double` | `logrealfast`,
+   is the internal arithmetic type
+1. This mapper requires no further parameters
+
 ### Dividing Mapper
+
+This class defines a dividing symbol mapper; this is a rate-1 mapper for
+cases where each encoder symbol is represented by more than one modulation
+symbol.
+For example, it will allow the use of *q*-ary codecs on binary modulators.
+
+1. *Identifier*: `map_dividing<container,real1,real2>`, where:
+   * `container` = `vector`,
+   is the shape of the input/output sequences
+   * `real1` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+   * `real2` = `float` | `double` | `logrealfast`,
+   is the internal arithmetic type
+1. This mapper requires no further parameters
 
 ### Stipple Mapper
 
+This class defines a punctured mapper suitable for turbo codes, where:
+- all information symbols are transmitted
+- parity symbols are taken from successive sets
+This results in an overall rate of 1/2
+For a two-set turbo code, this corresponds to odd/even puncturing.
+
+1. *Identifier*: `map_stipple<container,real>`, where:
+   * `container` = `vector`,
+   is the shape of the input/output sequences
+   * `real` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+1. *Stride*: the number of parity sequences from which to successively take
+one (generally equal to the number of turbo code parallel sets)
+
 ### Concatenated Mapper
+
+This class defines a meta-mapper that concatenates a sequence of mappers.
+
+1. *Identifier*: `map_concatenated<container,real>`, where:
+   * `container` = `vector`,
+   is the shape of the input/output sequences
+   * `real` = `float` | `double` | `logrealfast`,
+   is the interface arithmetic type
+1. *Version*: currently 1
+1. *Number of concatenated mappers*: the number of `mapper` objects to
+concatenate; a value of 1 is allowed, representing the degenerate case.
+1. *Underlying mappers*: a sequence of `mapper` objects, to be applied in the
+sequence presented. Each mapper except the last in the sequence is followed by:
+   - *Interface size*: an integer specifying the alphabet size at the interface
+   between this mapper and the next in the sequence
