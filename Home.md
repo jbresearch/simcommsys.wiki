@@ -114,10 +114,13 @@ order.
 - University of Malta, 2004-2007
    - JAB was employed as a Lecturer.
    - The software was developed as part of his ongoing research.
-- University of Surrey, 2007-
+- University of Surrey, 2007-2014
    - JAB was employed as a Research Fellow on the Error-Control Watermaring
       project, and later as a Lecturer.
    - SW was employed as a Research Fellow on the same project, and later
       as a Tutor.
    - The software was developed for the ECW project and later as part of
       the authors' ongoing research.
+- University of Malta, 2014-
+   - JAB was employed as a Lecturer.
+   - The software was developed as part of his ongoing research.
