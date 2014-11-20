@@ -86,7 +86,7 @@ but has been kept for completeness.
 This is the list of authors who have contributed directly to the code base,
 together with their last known contact details. Authors are listed in
 order of decreasing contribution.
-- Johann A. Briffa (<j.briffa@surrey.ac.uk>)
+- Johann A. Briffa (<johann.briffa@um.edu.mt>)
 - Stephan Wesemeyer (<s.wesemeyer@surrey.ac.uk>)
 - Victor Buttigieg (<victor.buttigieg@um.edu.mt>)
 
