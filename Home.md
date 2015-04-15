@@ -71,6 +71,10 @@ code optimization.
 moving material to a new SVN repository, keeping version history. This is
 currently of little use to this project, since the move from svn to git,
 but has been kept for completeness.
+- [[Connecting a local GIT repository to a new remote]], explains how to
+reconfigure local repositories to point to a new server. This procedure
+is necessary to update local repositories following the migration of the
+development server.
 
 ### Contact Us
 
