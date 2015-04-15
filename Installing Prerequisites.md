@@ -32,10 +32,10 @@ on all supported operating systems and development environments.
 
 ## Linux Setup <a name="linux"></a>
 
-The reference Linux setup is an Ubuntu 12.04 LTS (64-bit) server system with:
-- G++ 4.6.3
+The reference Linux setup is an Ubuntu 14.04 LTS (64-bit) server system with:
+- G++ 4.8.2
 - GNU Make 3.81
-- Boost 1.46.1 (development version)
+- Boost 1.54.0 (development version)
 
 These are all available as packages on the standard Ubuntu repositories.
 Note that for Boost, the 'Program Options' optional component is required.
@@ -49,36 +49,36 @@ This is most often due to a change in interpretation or support of the C++
 standard, and generally requires very minor fixes.
 Optional components include development versions of:
 - OpenMP compiler support for G++
-- OpenMPI 1.4.3
-- GNU MP 5.0.2
-- CUDA 5.0
+- OpenMPI 1.6.5
+- GNU MP 5.1.3
+- CUDA 6.5
 
 The code base is meant to be edited using an IDE; on Linux, development uses:
-- Eclipse 3.7.2 (Indigo) with the C Development Toolkit (CDT)
+- Eclipse 3.8.1 with the C Development Toolkit (CDT)
 - An equivalent alternative is to use NVIDIA Nsight Eclipse Edition
 - EGit plugin for git integration (optional)
 - Eclox plugin for Doxygen integration (optional)
 
 For interpreting and plotting simulation results, a library and scripts are
 provided in Python. These require:
-- Python 2.7.3
+- Python 2.7.6
 - iPython interpreter (recommended)
-- Matplotlib 1.1.1
-- NumPy 1.6.1
-- SciPy 0.9.0
+- Matplotlib 1.3.1
+- NumPy 1.8.2
+- SciPy 0.13.3
 
 ### Installing the Necessary Software
 
 Installing prerequisites is very simple if you are working with the reference
-Ubuntu 12.04 LTS (64-bit) server.
+Ubuntu 14.04 LTS (64-bit) server.
 If you are starting from scratch, download the necessary ISO from Canonical
 (http://www.ubuntu.com/download/server).
 Next, add the following third-party repository.
 
 ```
 # Johann A. Briffa's repo (for the development meta-packages):
-echo "deb http://guinevere.res.um.edu.mt/packages/ precise main" | sudo tee /etc/apt/sources.list.d/jb.list
-wget -q -O - http://guinevere.res.um.edu.mt/keys/jabriffa.pub | sudo apt-key add -
+echo "deb http://guinevere-ict.research.um.edu.mt/packages/ trusty main" | sudo tee /etc/apt/sources.list.d/jb.list
+wget -q -O - http://guinevere-ict.research.um.edu.mt/keys/jabriffa-C44F0EA9.pub | sudo apt-key add -
 ```
 
 Once this has been done, update the package lists and install the meta-package,
@@ -117,8 +117,8 @@ the authority to install packages), it is possible to install this locally
 as needed:
 
 ```
-svn co http://svn.boost.org/svn/boost/tags/release/Boost_1_47_0
-cd Boost_1_47_0
+svn co http://svn.boost.org/svn/boost/tags/release/Boost_1_54_0
+cd Boost_1_54_0
 ./bootstrap.sh --prefix=$HOME
 ./b2 install
 ```
