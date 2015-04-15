@@ -29,9 +29,7 @@ However, two repositories are kept:
    - the project maintainer has write access and is responsible for
       pushing changes from the main shared development repository
 - the main shared development repository:
-   - clone: `ssh://git@guinevere.res.um.edu.mt:2222/simcommsys.git`
-   - clone: `ssh://git@guinevere.res.um.edu.mt:22/simcommsys.git`
-      (only from within the University of Malta firewall)
+   - clone: `ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git`
    - is accessible only to developers
    - each developer has write access to their personal branch namespace
    - the project maintainer has write access to the master branch
@@ -80,7 +78,7 @@ key pair, and provide the project maintainer with the public key.
 1. clone the repository:
 
    ```
-   git clone ssh://git@guinevere.res.um.edu.mt:2222/simcommsys.git
+   git clone ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git
    ```
 
 1. SimCommSys follows a centralized workflow where the master branch is
