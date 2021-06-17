@@ -117,9 +117,9 @@ the `channel`, which is only available through the `blockmodem` interface.
 | --- | --- | --- |
 | `fsm` | `dvbcrsc` | Circular recursive systematic convolutional code from the DVB standard |
 |   | `gnrcc` | Non-recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
-|   | `grscc` | Recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
+|   | `grscc` | Recursive systematic convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
 |   | `nrcc` | Binary non-recursive convolutional code with encoder polynomials expressed in controller-canonical form |
-|   | `rscc` | Binary recursive convolutional code with encoder polynomials expressed in controller-canonical form |
+|   | `rscc` | Binary recursive systematic convolutional code with encoder polynomials expressed in controller-canonical form |
 |   | `zsm` | A zero-state machine, or in other words a repeater |
 |   | `cached_fsm` | Meta-fsm that pre-computes and caches the input/output table of its component `fsm` |
 | `interleaver` | `flat` | Null interleaver (usually used for the first parity sequence) |
