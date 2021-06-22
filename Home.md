@@ -45,13 +45,10 @@ and users.
   details on how to turn the simulation results into graphs.
 - [Framework Overview](Framework Overview): Explains how the various components
   fit together, and provides links to the serialization format of each
-  component.
-
-The serialization formats are grouped as follows:
-
-- [Defining Inner Codes](Defining Inner Codes): Explains how to define
+  component. The serialization formats are grouped as follows:
+   - [Defining Inner Codes](Defining Inner Codes): Explains how to define
    insertion/deletion correcting inner codes.
-- [Defining Outer Codes](Defining Outer Codes): Explains how to define
+   - [Defining Outer Codes](Defining Outer Codes): Explains how to define
    conventional error correcting codes.
 
 ### Development Documentation
