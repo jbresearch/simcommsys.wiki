@@ -76,35 +76,35 @@ sub-components.
 
 |   *Base* | *Class* | *Description* |
 | --- | --- | --- |
-| `codec` | [`reedsolomon`](Defining Outer Codes#wiki-reed-solomon) | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
-|   | [`ldpc`](Defining Outer Codes#wiki-ldpc) | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
-|   | [`mapcc`](Defining Outer Codes#wiki-map-decoded-convolutional-code) | Convolutional code with BCJR decoder |
-|   | [`repacc`](Defining Outer Codes#wiki-repeat-accumulate) | Repeat-Accumulate code with BCJR decoder |
-|   | [`sysrepacc`](Defining Outer Codes#wiki-systematic-repeat-accumulate) | Systematic Repeat-Accumulate code with BCJR decoder |
-|   | [`turbo`](Defining Outer Codes#wiki-turbo) | Parallel concatenated convolutional code with variable interleavers and BCJR decoder |
-|   | [`memoryless`](Defining Outer Codes#wiki-memoryless) | Simple mapping, with or without repetition |
-|   | [`uncoded`](Defining Outer Codes#wiki-uncoded) | Uncoded transmission (output is copy of input) |
-|   | [`codec_multiblock`](Defining Outer Codes#wiki-multi-block) | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
-|   | [`codec_concatenated`](Defining Outer Codes#wiki-concatenated) | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
-| `blockmodem` | [`dminner`](Defining Inner Codes#wiki-dminner) | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
-|   | [`marker`](Defining Inner Codes#wiki-marker) | Marker codes with bit-level MAP decoder (Ratzer) |
-|   | [`tvb`](Defining Inner Codes#wiki-tvb) | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder |
-| `mapper` | [`map_straight`](Defining Mappers#wiki-straight-mapper) | Each modulation symbol encodes exactly one encoder symbol |
-|   | [`map_interleaved`](Defining Mappers#wiki-interleaved-mapper) | Random interleaving of symbols within the block |
-|   | [`map_permuted`](Defining Mappers#wiki-permuted-mapper) | Random permutation of symbols at each index |
-|   | [`map_aggregating`](Defining Mappers#wiki-aggregating-mapper) | Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems) |
-|   | [`map_dividing`](Defining Mappers#wiki-dividing-mapper) | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) |
-|   | [`map_stipple`](Defining Mappers#wiki-stipple-mapper) | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
-|   | [`map_concatenated`](Defining Mappers#wiki-concatenated-mapper) | Meta-mapper that concatenates a sequence of mappers |
-| `blockmodem` | [`direct_blockmodem`](Defining Modems#wiki-abstract-modem) | Abstract *q*-ary channel modulation |
-|   | [`mpsk`](Defining Modems#wiki-m-ary-phase-shift-keying) | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
-|   | [`qam`](Defining Modems#wiki-quadrature-amplitude-modulation) | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
-| `channel` | [`awgn`](Defining Channels#wiki-additive-white-gaussian-noise) | Additive White Gaussian Noise channel (for signal-space modulations) |
-|   | [`laplacian`](Defining Channels#wiki-additive-laplacian-noise) | Additive Laplacian Noise channel (for signal-space modulations) |
-|   | [`qec`](Defining Channels#wiki-q-ary-erasure-channel) | *q*-ary erasure channel (for abstract modulations) |
-|   | [`qsc`](Defining Channels#wiki-q-ary-symmetric-channel) | *q*-ary symmetric substitution channel (for abstract modulations) |
-|   | [`qids`](Defining Channels#wiki-q-ary-insertion-deletion-substitution-channel) | *q*-ary insertion, deletion, and substitution channel (for abstract modulations) |
-|   | [`bpmr`](Defining Channels#wiki-bit-patterned-media-recording) | Bit-Patterned Media Recording channel of Iyengar, Siegel and Wolf, 2011 |
+| `codec` | [`reedsolomon`](Defining-Outer-Codes#reed-solomon) | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
+|   | [`ldpc`](Defining-Outer-Codes#ldpc) | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
+|   | [`mapcc`](Defining-Outer-Codes#map-decoded-convolutional-code) | Convolutional code with BCJR decoder |
+|   | [`repacc`](Defining-Outer-Codes#repeat-accumulate) | Repeat-Accumulate code with BCJR decoder |
+|   | [`sysrepacc`](Defining-Outer-Codes#systematic-repeat-accumulate) | Systematic Repeat-Accumulate code with BCJR decoder |
+|   | [`turbo`](Defining-Outer-Codes#turbo) | Parallel concatenated convolutional code with variable interleavers and BCJR decoder |
+|   | [`memoryless`](Defining-Outer-Codes#memoryless) | Simple mapping, with or without repetition |
+|   | [`uncoded`](Defining-Outer-Codes#uncoded) | Uncoded transmission (output is copy of input) |
+|   | [`codec_multiblock`](Defining-Outer-Codes#multi-block) | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
+|   | [`codec_concatenated`](Defining-Outer-Codes#concatenated) | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
+| `blockmodem` | [`dminner`](Defining-Inner-Codes#dminner) | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
+|   | [`marker`](Defining-Inner-Codes#marker) | Marker codes with bit-level MAP decoder (Ratzer) |
+|   | [`tvb`](Defining-Inner-Codes#tvb) | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder |
+| `mapper` | [`map_straight`](Defining-Mappers#straight-mapper) | Each modulation symbol encodes exactly one encoder symbol |
+|   | [`map_interleaved`](Defining-Mappers#interleaved-mapper) | Random interleaving of symbols within the block |
+|   | [`map_permuted`](Defining-Mappers#permuted-mapper) | Random permutation of symbols at each index |
+|   | [`map_aggregating`](Defining-Mappers#aggregating-mapper) | Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems) |
+|   | [`map_dividing`](Defining-Mappers#dividing-mapper) | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) |
+|   | [`map_stipple`](Defining-Mappers#stipple-mapper) | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
+|   | [`map_concatenated`](Defining-Mappers#concatenated-mapper) | Meta-mapper that concatenates a sequence of mappers |
+| `blockmodem` | [`direct_blockmodem`](Defining-Modems#abstract-modem) | Abstract *q*-ary channel modulation |
+|   | [`mpsk`](Defining-Modems#m-ary-phase-shift-keying) | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
+|   | [`qam`](Defining-Modems#quadrature-amplitude-modulation) | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
+| `channel` | [`awgn`](Defining-Channels#additive-white-gaussian-noise) | Additive White Gaussian Noise channel (for signal-space modulations) |
+|   | [`laplacian`](Defining-Channels#additive-laplacian-noise) | Additive Laplacian Noise channel (for signal-space modulations) |
+|   | [`qec`](Defining-Channels#q-ary-erasure-channel) | *q*-ary erasure channel (for abstract modulations) |
+|   | [`qsc`](Defining-Channels#q-ary-symmetric-channel) | *q*-ary symmetric substitution channel (for abstract modulations) |
+|   | [`qids`](Defining-Channels#q-ary-insertion-deletion-substitution-channel) | *q*-ary insertion, deletion, and substitution channel (for abstract modulations) |
+|   | [`bpmr`](Defining-Channels#bit-patterned-media-recording) | Bit-Patterned Media Recording channel of Iyengar, Siegel and Wolf, 2011 |
 
 **Note:** The encoders/decoders for insertion/deletion correcting codes are
 implemented using the `blockmodem` interface due to the required access to
@@ -236,7 +236,7 @@ Should the server process stop inadvertently, for example if the user
 switched off the machine running the server process, all clients terminate
 automatically when their connection with the server process is lost.
 This behaviour prevents the client processes from using up resources on the
-client machines unneccessarily.
+client machines unnecessarily.
 The figure below illustrates this principle.
 
 ![The SimCommSys client-server model](Figures/ClientServer.png)
