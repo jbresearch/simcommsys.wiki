@@ -31,54 +31,60 @@ and users.
 
 ### User Documentation
 
-- [[Installing Prerequisites]], provides details on the required development
-packages.
-- [[Checking out the Source Code]], provides details on how to check out
-the code and contribute to the project.
-- [[Building and Installing SimCommSys]]
-- [[Setting up and Running a Simulation]], provides details on how to:
-   - set up a new simulation
-   - run a simulation locally and on the cluster
-- [[Plotting Results of a Simulation]], provides details on how to turn the
-simulation results into graphs.
-- [[Framework Overview]], explains how the various components fit together,
-and provides links to the serialization format of each component.
+- [Installing Prerequisites](Installing Prerequisites): Provides details on the
+  required development packages.
+- [Checking out the Source Code](Checking out the Source Code): Provides details
+  on how to check out the code and contribute to the project.
+- [Building and Installing SimCommSys](Building and Installing SimCommSys):
+  Provides details on how to build and install SimCommSys.
+- [Setting up and Running a Simulation](Setting up and Running a Simulation):
+  Provides details on how to
+   - Set up a new simulation
+   - Run a simulation locally and on the cluster
+- [Plotting Results of a Simulation](Plotting Results of a Simulation): Provides
+  details on how to turn the simulation results into graphs.
+- [Framework Overview](Framework Overview): Explains how the various components
+  fit together, and provides links to the serialization format of each
+  component.
+
 The serialization formats are grouped as follows:
-   - [[Defining Inner Codes]], explains how to define insertion/deletion
-   correcting inner codes.
-   - [[Defining Outer Codes]], explains how to define conventional error
-   correcting codes.
+
+- [Defining Inner Codes](Defining Inner Codes): Explains how to define
+   insertion/deletion correcting inner codes.
+- [Defining Outer Codes](Defining Outer Codes): Explains how to define
+   conventional error correcting codes.
 
 ### Development Documentation
 
-- [[Installing Prerequisites]], provides details on the required development
-packages.
-- [[Checking out the Source Code]], provides details on how to check out
-the code and contribute to the project.
-- [[Setting up your Development Environment]], provides instructions on how
-to set up Eclipse/Visual Studio
-- [[Framework Overview]]
-- [[Extending SimCommSys]]: my first codec, provides a quick introduction to:
-   - the classes required to write a codec
-   - the serialisation macros
-- [[Profiling Your Code]], for guidance on using the profiler to help with
-code optimization.
-- [[Project ToDo List]]
+- [Installing Prerequisites](Installing Prerequisites): Provides details on the
+  required development packages.
+- [Checking out the Source Code](Checking out the Source Code): Provides details
+  on how to check out the code and contribute to the project.
+- [Setting up your Development Environment](Setting up your Development Environment):
+  Provides instructions on how to set up Eclipse/Visual Studio
+- [Framework Overview](Framework Overview)
+- [Extending SimCommSys](Extending SimCommSys): Provides a quick introduction
+  to:
+   - The classes required to write a codec
+   - The serialisation macros
+- [Profiling Your Code](Profiling Your Code): For guidance on using the profiler
+  to help with code optimization.
+- [Project ToDo List](Project ToDo List)
 
 ### Other Documentation
 
-- [[Moving parts of an SVN repository into another repository]], useful for
-moving material to a new SVN repository, keeping version history. This is
-currently of little use to this project, since the move from svn to git,
-but has been kept for completeness.
-- [[Connecting a local GIT repository to a new remote]], explains how to
-reconfigure local repositories to point to a new server. This procedure
-is necessary to update local repositories following the migration of the
-development server.
+- [Moving parts of an SVN repository into another repository](Moving parts of an SVN repository into another repository)
+  : Useful for moving material to a new SVN repository, keeping version history.
+  This is currently of little use to this project, since the move from svn to
+  git, but has been kept for completeness.
+- [Connecting a local GIT repository to a new remote](Connecting a local GIT repository to a new remote)
+  : Explains how to reconfigure local repositories to point to a new server.
+  This procedure is necessary to update local repositories following the
+  migration of the development server.
 
 ### Contact Us
 
-- For bug reports, use the [issue tracker](https://github.com/jbresearch/simcommsys/issues)
+- For bug reports, use the [issue tracker](https://github.com/jbresearch/simcommsys/issues).
 - [User and developer project forums](https://groups.google.com/d/forum/simcommsys)
    - Discussions about the use of simcommsys should be tagged with the 'User' category.
    - Longer discussions about simcommsys development should be tagged with the 'Developer' category.
