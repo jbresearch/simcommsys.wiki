@@ -104,7 +104,7 @@ dimension *m*.
    specified as a sequence of vectors, one for each column, where each vector
    is serialized as:
    * the number of elements
-   * a space-separated list of elements, each identifying the row value
+   * a space-separated list of elements, each identifying the row value. Each element/row value needs to be in binary format. E.g. the element/row value (in decimal) 32 has to be inputted as 1000.
 
 ### MAP-decoded Convolutional Code
 
