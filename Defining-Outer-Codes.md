@@ -93,7 +93,7 @@ dimension *m*.
 1. *Column weight vector*:
    * the number of columns, followed by
    * a space-separated list of the number of non-zero entries for each column
-1. *Column weight vector*:
+1. *Row weight vector*:
    * the number of rows, followed by
    * a space-separated list of the number of non-zero entries for each row
 1. *Non zero positions per col*: specified as a sequence of vectors, one for
