@@ -56,7 +56,7 @@ In this example we will show how to convert an AList format for a GF(2) LDPC cod
 
 ![Example showing how to convert an AList format over GF(2) to Serialized Format](Figures/alisttoserialize-gf2.png)
 
-## Converting an AList Format to Serialized Format overe Non-Binary GF
+## Converting an AList Format to Serialized Format over Non-Binary GF
 
 In this example we will show how to convert an AList format for a GF(64) LDPC code.
 
