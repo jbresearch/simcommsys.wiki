@@ -19,16 +19,15 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 
 **Author:** Aaron Abela
 
-This document describes how to convert an AList format for LDPC codes to the serialised format required by SimCommSys on Linux.
+This document describes how to convert an AList format for LDPC codes to the serialized format required by SimCommSys on Linux.
 
 ## Assumptions
 
 1. You know what are AList formats.
 1. You know what is a Galois Field (GF).
-1. You have installed all required software
-   (c.f. [[Building and Installing SimCommSys]]).
+1. You have installed all required software (c.f. [[Building and Installing SimCommSys]]).
 
-## Converting an AList Format to Serialised Format for GF(2)
+## Converting an AList Format to Serialized Format over GF(2)
 
 1. Copy an AList format for a GF(2) LDPC code that you want to convert. Below is an example of an AList format for the 3×7 parity-check matrix of the binary (7,4) Hamming Code:
 
@@ -52,12 +51,12 @@ This document describes how to convert an AList format for LDPC codes to the ser
 1. Open a new Linux shell.
 1. Run the following command in the Linux shell:  `testldpc.master-omp-mpi-gmp.release -s`
 1. Copy and paste the AList format of step 1 to the Linux shell and press  `enter `.
-1. The outputted serialised format is only the serialised format for the Codec part NOT the full serialized format required by SimCommSys. In the case you want some full examples, make sure to check the SimCommSys paper written by Professor Joann A. Briffa and Stephan Wesemeyer.
-1. The respective seralised format for the chosen LDPC code should be printed in the terminal as shown in the below image.
+1. The outputted serialized format is only the serialized part for the Codec part NOT the full serialized format required by SimCommSys. In the case you want some full examples, make sure to check the SimCommSys paper written by Professor Joann A. Briffa and Stephan Wesemeyer.
+1. The respective seralized format for the chosen LDPC code should be printed in the terminal as shown in the below image.
 
-![Example showing how to convert an AList format over GF(2) to Serialised Format](Figures/alisttoserialize-gf2.png)
+![Example showing how to convert an AList format over GF(2) to Serialized Format](Figures/alisttoserialize-gf2.png)
 
-## Converting an AList Format to Serialised Format for Non-Binary GF
+## Converting an AList Format to Serialized Format overe Non-Binary GF
 
 In this example we will show how to convert an AList format for a GF(64) LDPC code.
 
@@ -97,9 +96,9 @@ In this example we will show how to convert an AList format for a GF(64) LDPC co
 1. Open a new Linux shell.
 1. Run the following command in the Linux shell:  `testldpc.master-omp-mpi-gmp.release -s -t gf64`
 1. Copy and paste the AList format of step 1 to the Linux shell and press  `enter`.
-1. The respective seralised format for the chosen non-binary LDPC code should be printed in the terminal as shown in the below image.
+1. The respective seralized format for the chosen non-binary LDPC code should be printed in the terminal as shown in the below image.
 
-![Example showing how to convert an AList format for to Serialized Format](Figures/alisttoserialize-gf64.png)
+![Example showing how to convert an AList format over GF(64) to Serialized Format](Figures/alisttoserialize-gf64.png)
 
 Some important points to consider:
 1. For the `testldpc.master-omp-mpi-gmp.release` the `master-omp-mpi-gmp` part will vary according to the binaries you built. Make sure to change that accordingly.
