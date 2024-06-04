@@ -100,7 +100,7 @@ In this example we will show how to convert an alist format for an LDPC code ove
 ![Example showing how to convert an alist format of an LDPC code over GF(64) to serialised format as required by SimCommSys.](Figures/alisttoserialize-gf64.png)
 
 Some important points to consider:
-1. For the `testldpc.master-omp-mpi-gmp.release` the `master-omp-mpi-gmp` part will vary according to the binaries you built. Make sure to change that accordingly.
+1. For the `testldpc.master-omp-mpi-gmp.release`, the `master-omp-mpi-gmp` part will vary according to the binaries you built. Make sure to change that accordingly.
 1. The second example for non-binary LDPC codes applies to any non-binary Galios Fields. Just change the respective GF parameter accordingly e.g. for an LDPC code over GF(128) replace `gf64` with `gf128`
 1. To see all the options available in the  `testldpc.master-omp-mpi-gmp.release` binary use the following command: `testldpc.master-omp-mpi-gmp.release --help`
 
