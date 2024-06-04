@@ -94,7 +94,7 @@ In this example we will show how to convert an alist format for an LDPC code ove
 1. Copy an alist format for an LDPC code over GF(64) that you want to convert. Above is another example of an alist format for a (N=16,K=8) LDPC code with Code Rate 0.5 over GF(64):
 1. Open a new Linux terminal.
 1. Run the following command in the Linux terminal:  `testldpc.master-omp-mpi-gmp.release -s -t gf64`
-1. Copy and paste the above alist to the Linux shell and press `enter`.
+1. Copy and paste the above alist to the Linux terminal and press `enter`.
 1. The respective serialised format for the chosen non-binary LDPC code should be printed in the terminal as shown in the below image.
 
 ![Example showing how to convert an alist format of an LDPC code over GF(64) to serialised format as required by SimCommSys.](Figures/alisttoserialize-gf64.png)
