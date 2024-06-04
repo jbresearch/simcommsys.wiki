@@ -25,7 +25,7 @@ This document describes how to convert an alist format for LDPC codes to the ser
 
 1. You know what are alist formats.
 1. You know what is a Galois Field (GF).
-1. You have installed all required software as instructed: (c.f. [Building and Installing SimCommSys](#Building-and-Installing-SimCommSys)).
+1. You have installed all required software as instructed: (c.f. [Building and Installing SimCommSys](https://dsrg-ict.research.um.edu.mt/jabriffa/simcommsys/-/wikis/Building-and-Installing-SimCommSys)).
 
 ## Converting an Alist Format to Serialised Format for an LDPC Code over GF(2)
 
