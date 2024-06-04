@@ -115,7 +115,7 @@ This class defines a fixed-length convolutional code with BCJR decoder.
      is the internal arithmetic type
    - `real2` = `float` | `double` | `logrealfast`,
      is the interface arithmetic type
-2. **Encoder**: the finite state machine object defining the encoder ([[Defining Encoders]])
+2. **Encoder**: the finite state machine object defining the encoder (c.f. [Defining Encoders])
 3. **Message length (including tail, if any)**: input sequence length in timesteps (including tail, if any). Note that if the encoder has more than one input line, the actual message length will be a multiple of this value.
 4. **Terminated?**: flag indicating the trellis will be terminated; the length of the tail depends on the number of states in the encoder.
 5. **Circular?**: flag indicating that tail-biting is used, for a circular trellis (i.e. the start and end state of the trellis are guaranteed to be the same state at the encoder).
