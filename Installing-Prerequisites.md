@@ -69,6 +69,8 @@ provided in Python. These require:
 
 ### Installing the Necessary Software
 
+TODO: Instructions in this section are obsolete, and need to be updated.
+
 Installing prerequisites is very simple if you are working with the reference
 Ubuntu 14.04 LTS (64-bit) server.
 If you are starting from scratch, download the necessary ISO from Canonical
