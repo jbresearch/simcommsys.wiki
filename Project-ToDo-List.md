@@ -99,7 +99,7 @@ results, and should be done before a merge to the master branch.
   traversal methods, etc. (need to think about how this affects results file
   interface, particularly for concurrent access)
 - [ ] consider the use of a database for results storage (e.g. SQLite / DuckDB)
-- [ ] Use the UM repositories for prerequisites
+- [x] Use the UM repositories for prerequisites
 - [ ] simcommsys - add facility to specify which variables need to converge
   (right now it's all of them)
 - [ ] simcommsys - add facility to specify which variables to keep (right now
@@ -152,7 +152,7 @@ results, and should be done before a merge to the master branch.
 
 - [ ] To think of how to setup dependency between simcommsys and
   simcommsys-utils (both ways)
-- [ ] To add capability of Makefile to specify CUDA compute capability used in
+- [x] To add capability of Makefile to specify CUDA compute capability used in
   build.
 - [ ] Make other binaries use the boost pre-processor library
 - [ ] Allow user to select which vars should converge in the Monte-carlo
