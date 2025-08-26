@@ -58,7 +58,7 @@ and users.
 - [Checking out the Source Code](Checking-out-the-Source-Code): Provides details
   on how to check out the code and contribute to the project.
 - [Setting up your Development Environment](Setting-up-your-Development-Environment):
-  Provides instructions on how to set up Eclipse/Visual Studio
+  Provides instructions on how to set up VS Code
 - [Framework Overview](Framework-Overview)
 - [Extending SimCommSys](Extending-SimCommSys): Provides a quick introduction
   to:
@@ -91,11 +91,15 @@ and users.
 ### Contributing Authors
 
 This is the list of authors who have contributed directly to the code base,
-together with their last known contact details. Authors are listed in
-order of decreasing contribution.
+together with their last known contact details (unless this is known to be no
+longer current). Authors are listed in chronological order of their first
+contribution.
 - Johann A. Briffa (<johann.briffa@um.edu.mt>)
 - Stephan Wesemeyer (<s.wesemeyer@surrey.ac.uk>)
 - Victor Buttigieg (<victor.buttigieg@um.edu.mt>)
+- Noel Farrugia
+- Aaron Abela (<aaron.abela@um.edu.mt>)
+- Mark Mizzi (<mark.mizzi@um.edu.mt>)
 
 ### Project Funding
 
@@ -105,14 +109,24 @@ following funding sources. Sources are listed in chronological order.
 - EUMedGrid FP6 project, contract No 026024, 2007.
 - Engineering and Physical Sciences Research Council (EPSRC) UK,
    grant EP/E056407/1, 2007-2010.
+- "cubesat for QUANtum and 5G cOmmunication (QUANGO)", EU H2020-SPACE-2018-2020
+  / H2020-SPACE-2020, grant 101004341, 2021-2023.
+- "QUantum DevIces and subsystems for Communications in space (QUDICE)",
+  EU HORIZON-CL4-2021-SPACE-01, grant 101082596, 2023-2025.
+- "Physical Security for Public Infrastructure in Malta (PRISM)", EU
+  DIGITAL-2022-QCI-02, grant 101111875, 2023-2026.
+- "Quantum Secure Networks Partnership (QSNP)", EU
+  HORIZON-CL4-2022-QUANTUM-04-SGA, grant 101114043, 2023-2026.
+- "Secure QUantum Information REconciliation (SQUIRE)", Xjenza Malta Digital
+  Technologies Programme, grant DTP-2024-15, 2024-2026.
 
 Parts of this software were developed while the authors were studying or
 employed with the following institutions. These are listed in chronological
 order.
 - University of Malta, 1997-1999
-   - JAB was employed as a Research Engineer on the project "Integrated
-      DigitalSignal Processing and Telecommunication Systems" in collaboration
-      with the University of Lecce, and later as an Assistant Lecturer.
+   - JAB was employed as a Research Engineer on the project "Integrated Digital
+      Signal Processing and Telecommunication Systems" in collaboration with the
+      University of Lecce, and later as an Assistant Lecturer.
    - The software was developed as part of his M.Phil. studies.
 - Oakland University, Rochester MI, 2000-2003
    - JAB was employed as a Graduate Assistant with the Dept of Electronics
@@ -129,5 +143,13 @@ order.
    - The software was developed for the ECW project and later as part of
       the authors' ongoing research.
 - University of Malta, 2014-
-   - JAB was employed as a Lecturer.
-   - The software was developed as part of his ongoing research.
+   - JAB was employed as a Lecturer / Senior Lecturer / Associate Professor /
+     Professor.
+   - NF was a MSc and PhD student and a Research Support Officer on the QUANGO
+     project.
+   - AA was a PhD student and a Research Support Officer on the QUDICE and PRISM
+     projects.
+   - MM was a BSc and MSc student and a Research Support Officer on the PRISM
+     and SQUIRE projects.
+   - The software was developed as part of the QUDICE, PRISM, QSNP, and SQUIRE
+     projects, and JAB's ongoing research.
