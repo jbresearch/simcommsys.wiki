@@ -105,6 +105,7 @@ results, and should be done before a merge to the master branch.
 - [ ] simcommsys - add facility to specify which variables to keep (right now
   it's all of them)
 - [ ] add non-blind embedder in libcomm, to implement QKD
+- [ ] remove OSARCH in build system, and choose a better target location
 
 ### Mark
 
