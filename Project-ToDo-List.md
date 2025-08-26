@@ -28,8 +28,8 @@ It is good to annotate these by how important they are:
 - **[High]** high-priority tasks that do not cause broken builds or erroneous
 results.
 
-Note that the first two refer to problems that cause broken builds or
-erroneous results, and should be done before a merge to the master branch.
+Note that the first two refer to problems that cause broken builds or erroneous
+results, and should be done before a merge to the master branch.
 
 # Documentation
 
@@ -61,16 +61,17 @@ erroneous results, and should be done before a merge to the master branch.
 
 - [ ] Update handling of `SIMCOMMSYS_VERSION` so that source files that use it
    get recompiled whenever the contents of this string changes **[High]**
-- [ ] Refactor `codec_softout_mapped` and `codec_reshaped` to take base
-   class by serialization rather than as a template parameter
-- [ ] Remove `mapper` class from `commsys` objects; replace functionality
-   with the use of `codec_softout_mapped`
+- [ ] Refactor `codec_softout_mapped` and `codec_reshaped` to take base class by
+   serialization rather than as a template parameter
+- [ ] Remove `mapper` class from `commsys` objects; replace functionality with
+   the use of `codec_softout_mapped`
 
 ## Immediate
 
 ### Johann
 
-- [x] To consider changing binary tag to <git-tag>-<last 8 digits of commit hash>.
+- [x] To consider changing binary tag to <git-tag>-<last 8 digits of commit
+  hash>.
 - [x] Make simcommsys-utils public github instance.
 - [x] Update simcommsys-utils history and public instance
 - [x] Make wiki public
@@ -90,10 +91,13 @@ erroneous results, and should be done before a merge to the master branch.
   - simcommsys: release, simcommsys-utils: build_type / simcommsys_type
   - check whether these can be combined (probably yes to a point in simcommsys,
     but also check simcommsys-utils)
-- [ ] make sure build process can cater for installing to a specific (local) folder
+- [ ] make sure build process can cater for installing to a specific (local)
+  folder
 - [ ] simcommsys - move stop condition logic to simcommsys-utils, and make
   simcommsys take one or more specific operating points to simulate in that
-  order. this facilitates giving a set of user-defined points, or different grid traversal methods, etc. (need to think about how this affects results file interface, particularly for concurrent access)
+  order. this facilitates giving a set of user-defined points, or different grid
+  traversal methods, etc. (need to think about how this affects results file
+  interface, particularly for concurrent access)
 - [ ] consider the use of a database for results storage (e.g. SQLite / DuckDB)
 - [ ] Use the UM repositories for prerequisites
 - [ ] simcommsys - add facility to specify which variables need to converge
@@ -106,8 +110,9 @@ erroneous results, and should be done before a merge to the master branch.
 
 - [x] Remove Windows IFDEFs
 - [x] Remove uint128 and int128 typedefs
-- [ ] Remove old scripts under Scripts/Server and Scripts/Client if these are outdated
-- [ ] Go over Scripts/Development and see what should be removed/updated.
+- [ ] Remove old scripts under Scripts/Server and Scripts/Client if these are
+  outdated
+- [x] Go over Scripts/Development and see what should be removed/updated.
 - [ ] Update Scripts/Utils/canonicalize.py to use Python3
 - [ ] Review Scripts/Utils and see what we want to keep and what we don't
 - [ ] Canonicalize system files under Examples/TestCases
@@ -118,15 +123,18 @@ erroneous results, and should be done before a merge to the master branch.
   - [ ] document
   - [ ] add functions from PyShared that are relevant
   - [ ] add CLI command to convert old text format to new JSON format
-- [ ] Check that warning in `util.cu` makes sense (one that compares runtime version w/ driver version)
+- [ ] Check that warning in `util.cu` makes sense (one that compares runtime
+  version w/ driver version)
 - [x] Remove cuda-all.h
-- [ ] Look at `Scripts/Utils/mk-compile-commands.bash` and see whether we need to keep and why
+- [ ] Look at `Scripts/Utils/mk-compile-commands.bash` and see whether we need
+  to keep and why
   - [ ] Clean up dry-run targets in Makefile; we don't really need them.
   - [ ] If we keep it, annotate Makefiles to show why we need abspath
 
 #### Simcommsys-utils
 
-- [ ] Add option in simcommsys-utils masterslave executor to redirect stderr and stdout of workers somewhere, with a more sensible default.
+- [ ] Add option in simcommsys-utils masterslave executor to redirect stderr and
+  stdout of workers somewhere, with a more sensible default.
 - [ ] Finalizing the slurm_masterslave executor, which will allow us to run
   master-slave Simcommsys simulations as a SLURM array. Also write documentation
   for this in the wiki.
@@ -147,7 +155,8 @@ erroneous results, and should be done before a merge to the master branch.
 - [ ] To add capability of Makefile to specify CUDA compute capability used in
   build.
 - [ ] Make other binaries use the boost pre-processor library
-- [ ] Allow user to select which vars should converge in the Monte-carlo simulation
+- [ ] Allow user to select which vars should converge in the Monte-carlo
+  simulation
 
 ## Far future
 
@@ -155,8 +164,8 @@ erroneous results, and should be done before a merge to the master branch.
   is now possible.
 - [ ] Rethink interface of codec to use matrix of probability dists instead of
   vector of vectors.
-- [ ] Refactor instrumented to use a list of objects (each with timing, name, and
-  count) rather than separate lists
+- [ ] Refactor instrumented to use a list of objects (each with timing, name,
+  and count) rather than separate lists
 
 # Feature Requests
 
