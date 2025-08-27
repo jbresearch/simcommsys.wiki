@@ -24,7 +24,6 @@ of codes, the `uncoded` code, where the information sequence is transmitted
 as is and the received sequence is simply decoded by taking a hard decision.
 This will illustrate several features and concepts of the framework without
 getting bogged down in any implementation issues of an actual codec.
-%
 To make this exercise slightly more interesting, our implementation extends
 the `codec_softout` abstract class rather than the plain `codec`
 abstract class.
@@ -168,9 +167,10 @@ return the length, dimension, and alphabet size of the code.
 For such a templated class, the implementation file needs to contain explicit
 instantiations of the different combinations of template parameters of
 the codec.
-The listing below shows how [Boost preprocessor metaprogramming](http://www.boost.org/doc/libs/release/libs/preprocessor/)
-is used to create the various instances of the templated codec
-which can then be serialized using the name of the class.
+The listing below shows how [Boost preprocessor
+metaprogramming](http://www.boost.org/doc/libs/release/libs/preprocessor/) is
+used to create the various instances of the templated codec which can then be
+serialized using the name of the class.
 
 ```cpp
 namespace libcomm {

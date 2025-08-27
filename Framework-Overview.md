@@ -40,8 +40,8 @@ After encoding the information with the encoder, it is the responsibility
 of the mapper component to translate, if required, the output symbols of the
 encoder to the symbols that can be modulated by the chosen modulation scheme.
 For example, this translation is necessary when the code alphabet is over
-*q*-ary alphabet with *q* = 2<sup>*k*</sup> for some *k*>1, and the channel modulation scheme
-is binary.
+*q*-ary alphabet with *q* = 2<sup>*k*</sup> for some *k*>1, and the channel
+modulation scheme is binary.
 The mapper can also be used to interleave the codec output and to puncture
 it to increase the code rate.
 Obviously, at the receiving end any interleaving or puncturing needs to be
@@ -74,37 +74,37 @@ sub-components.
 
 **Table I:** Summary of the principal communication system components available in the code base.
 
-|   *Base* | *Class* | *Description* |
-| --- | --- | --- |
-| `codec` | [`reedsolomon`](Defining-Outer-Codes#reed-solomon) | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder |
-|   | [`ldpc`](Defining-Outer-Codes#ldpc) | LDPC code over *q*-ary alphabet of length *n* and dimension *m* |
-|   | [`mapcc`](Defining-Outer-Codes#map-decoded-convolutional-code) | Convolutional code with BCJR decoder |
-|   | [`repacc`](Defining-Outer-Codes#repeat-accumulate) | Repeat-Accumulate code with BCJR decoder |
-|   | [`sysrepacc`](Defining-Outer-Codes#systematic-repeat-accumulate) | Systematic Repeat-Accumulate code with BCJR decoder |
-|   | [`turbo`](Defining-Outer-Codes#turbo) | Parallel concatenated convolutional code with variable interleavers and BCJR decoder |
-|   | [`memoryless`](Defining-Outer-Codes#memoryless) | Simple mapping, with or without repetition |
-|   | [`uncoded`](Defining-Outer-Codes#uncoded) | Uncoded transmission (output is copy of input) |
-|   | [`codec_multiblock`](Defining-Outer-Codes#multi-block) | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks) |
-|   | [`codec_concatenated`](Defining-Outer-Codes#concatenated) | Meta-codec that concatenates a sequence of codecs (with intermediate mappers) |
-| `blockmodem` | [`dminner`](Defining-Inner-Codes#dminner) | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder |
-|   | [`marker`](Defining-Inner-Codes#marker) | Marker codes with bit-level MAP decoder (Ratzer) |
-|   | [`tvb`](Defining-Inner-Codes#tvb) | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder |
-| `mapper` | [`map_straight`](Defining-Mappers#straight-mapper) | Each modulation symbol encodes exactly one encoder symbol |
-|   | [`map_interleaved`](Defining-Mappers#interleaved-mapper) | Random interleaving of symbols within the block |
-|   | [`map_permuted`](Defining-Mappers#permuted-mapper) | Random permutation of symbols at each index |
-|   | [`map_aggregating`](Defining-Mappers#aggregating-mapper) | Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems) |
-|   | [`map_dividing`](Defining-Mappers#dividing-mapper) | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems) |
-|   | [`map_stipple`](Defining-Mappers#stipple-mapper) | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
-|   | [`map_concatenated`](Defining-Mappers#concatenated-mapper) | Meta-mapper that concatenates a sequence of mappers |
-| `blockmodem` | [`direct_blockmodem`](Defining-Modems#abstract-modem) | Abstract *q*-ary channel modulation |
-|   | [`mpsk`](Defining-Modems#m-ary-phase-shift-keying) | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation |
-|   | [`qam`](Defining-Modems#quadrature-amplitude-modulation) | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols |
-| `channel` | [`awgn`](Defining-Channels#additive-white-gaussian-noise) | Additive White Gaussian Noise channel (for signal-space modulations) |
-|   | [`laplacian`](Defining-Channels#additive-laplacian-noise) | Additive Laplacian Noise channel (for signal-space modulations) |
-|   | [`qec`](Defining-Channels#q-ary-erasure-channel) | *q*-ary erasure channel (for abstract modulations) |
-|   | [`qsc`](Defining-Channels#q-ary-symmetric-channel) | *q*-ary symmetric substitution channel (for abstract modulations) |
-|   | [`qids`](Defining-Channels#q-ary-insertion-deletion-substitution-channel) | *q*-ary insertion, deletion, and substitution channel (for abstract modulations) |
-|   | [`bpmr`](Defining-Channels#bit-patterned-media-recording) | Bit-Patterned Media Recording channel of Iyengar, Siegel and Wolf, 2011 |
+| *Base*       | *Class*                                                                   | *Description*                                                                                                                                                                       |
+| ------------ | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `codec`      | [`reedsolomon`](Defining-Outer-Codes#reed-solomon)                        | Reed-Solomon code over *q*-ary alphabet of length *n* ∈ {*q*,*q*-1} and dimension 1 < *k* < *n*-1 with Berlekamp decoder                                                            |
+|              | [`ldpc`](Defining-Outer-Codes#ldpc)                                       | LDPC code over *q*-ary alphabet of length *n* and dimension *m*                                                                                                                     |
+|              | [`mapcc`](Defining-Outer-Codes#map-decoded-convolutional-code)            | Convolutional code with BCJR decoder                                                                                                                                                |
+|              | [`repacc`](Defining-Outer-Codes#repeat-accumulate)                        | Repeat-Accumulate code with BCJR decoder                                                                                                                                            |
+|              | [`sysrepacc`](Defining-Outer-Codes#systematic-repeat-accumulate)          | Systematic Repeat-Accumulate code with BCJR decoder                                                                                                                                 |
+|              | [`turbo`](Defining-Outer-Codes#turbo)                                     | Parallel concatenated convolutional code with variable interleavers and BCJR decoder                                                                                                |
+|              | [`memoryless`](Defining-Outer-Codes#memoryless)                           | Simple mapping, with or without repetition                                                                                                                                          |
+|              | [`uncoded`](Defining-Outer-Codes#uncoded)                                 | Uncoded transmission (output is copy of input)                                                                                                                                      |
+|              | [`codec_multiblock`](Defining-Outer-Codes#multi-block)                    | Meta-codec that concatenates a number of blocks of the underlying codec (for interleaving across blocks)                                                                            |
+|              | [`codec_concatenated`](Defining-Outer-Codes#concatenated)                 | Meta-codec that concatenates a sequence of codecs (with intermediate mappers)                                                                                                       |
+| `blockmodem` | [`dminner`](Defining-Inner-Codes#dminner)                                 | Sparse inner codes with distributed marker sequence and Davey-MacKay decoder                                                                                                        |
+|              | [`marker`](Defining-Inner-Codes#marker)                                   | Marker codes with bit-level MAP decoder (Ratzer)                                                                                                                                    |
+|              | [`tvb`](Defining-Inner-Codes#tvb)                                         | Time-Varying Block codes with GPU-enabled symbol-level MAP decoder                                                                                                                  |
+| `mapper`     | [`map_straight`](Defining-Mappers#straight-mapper)                        | Each modulation symbol encodes exactly one encoder symbol                                                                                                                           |
+|              | [`map_interleaved`](Defining-Mappers#interleaved-mapper)                  | Random interleaving of symbols within the block                                                                                                                                     |
+|              | [`map_permuted`](Defining-Mappers#permuted-mapper)                        | Random permutation of symbols at each index                                                                                                                                         |
+|              | [`map_aggregating`](Defining-Mappers#aggregating-mapper)                  | Each modulation symbol encodes more than one encoder symbol (e.g. binary codecs on *q*-ary modems)                                                                                  |
+|              | [`map_dividing`](Defining-Mappers#dividing-mapper)                        | Each encoder symbol is represented by more than one modulation symbol (e.g. *q*-ary codecs on binary modems)                                                                        |
+|              | [`map_stipple`](Defining-Mappers#stipple-mapper)                          | Punctured mapper for turbo codes, with all information symbols transmitted and parity symbols taken from successive sets; equivalent to odd/even puncturing for two-set turbo codes |
+|              | [`map_concatenated`](Defining-Mappers#concatenated-mapper)                | Meta-mapper that concatenates a sequence of mappers                                                                                                                                 |
+| `blockmodem` | [`direct_blockmodem`](Defining-Modems#abstract-modem)                     | Abstract *q*-ary channel modulation                                                                                                                                                 |
+|              | [`mpsk`](Defining-Modems#m-ary-phase-shift-keying)                        | *M*-ary Phase Shift Keying modulation with Gray code mapping of adjacent symbols in constellation                                                                                   |
+|              | [`qam`](Defining-Modems#quadrature-amplitude-modulation)                  | Quadrature Amplitude Modulation for square constellations with Gray code mapping of adjacent symbols                                                                                |
+| `channel`    | [`awgn`](Defining-Channels#additive-white-gaussian-noise)                 | Additive White Gaussian Noise channel (for signal-space modulations)                                                                                                                |
+|              | [`laplacian`](Defining-Channels#additive-laplacian-noise)                 | Additive Laplacian Noise channel (for signal-space modulations)                                                                                                                     |
+|              | [`qec`](Defining-Channels#q-ary-erasure-channel)                          | *q*-ary erasure channel (for abstract modulations)                                                                                                                                  |
+|              | [`qsc`](Defining-Channels#q-ary-symmetric-channel)                        | *q*-ary symmetric substitution channel (for abstract modulations)                                                                                                                   |
+|              | [`qids`](Defining-Channels#q-ary-insertion-deletion-substitution-channel) | *q*-ary insertion, deletion, and substitution channel (for abstract modulations)                                                                                                    |
+|              | [`bpmr`](Defining-Channels#bit-patterned-media-recording)                 | Bit-Patterned Media Recording channel of Iyengar, Siegel and Wolf, 2011                                                                                                             |
 
 **Note:** The encoders/decoders for insertion/deletion correcting codes are
 implemented using the `blockmodem` interface due to the required access to
@@ -113,25 +113,25 @@ the `channel`, which is only available through the `blockmodem` interface.
 
 **Table II:** Summary of available codec sub-components.
 
-|   *Base* | *Class* | *Description* |
-| --- | --- | --- |
-| `fsm` | `dvbcrsc` | Circular recursive systematic convolutional code from the DVB standard |
-|   | `gnrcc` | Non-recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
-|   | `grscc` | Recursive systematic convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
-|   | `nrcc` | Binary non-recursive convolutional code with encoder polynomials expressed in controller-canonical form |
-|   | `rscc` | Binary recursive systematic convolutional code with encoder polynomials expressed in controller-canonical form |
-|   | `zsm` | A zero-state machine, or in other words a repeater |
-|   | `cached_fsm` | Meta-fsm that pre-computes and caches the input/output table of its component `fsm` |
-| `interleaver` | `flat` | Null interleaver (usually used for the first parity sequence) |
-|   | `berrou` | The original turbo code interleaver of Berrou *et al.*, 1993 |
-|   | `helical` | Helical interleaver |
-|   | `rectangular` | Simple rectangular interleaver |
-|   | `shift_lut` | Circular-shifting interleaver |
-|   | `named_lut` | A general interleaver specified as a look-up table (generated externally) |
-|   | `uniform_lut` | Random interleaver (with uniform distribution) |
-|   | `rand_lut` | Random interleaver with simile property |
-|   | `onetimepad` | Interleaver that performs symbol-by-symbol modular addition between input and a random sequence |
-|   | `padded` | Meta-interleaver that concatenates any interleaver with a `onetimepad` |
+| *Base*        | *Class*       | *Description*                                                                                                                 |
+| ------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `fsm`         | `dvbcrsc`     | Circular recursive systematic convolutional code from the DVB standard                                                        |
+|               | `gnrcc`       | Non-recursive convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form        |
+|               | `grscc`       | Recursive systematic convolutional code over *q*-ary alphabet with encoder polynomials expressed in controller-canonical form |
+|               | `nrcc`        | Binary non-recursive convolutional code with encoder polynomials expressed in controller-canonical form                       |
+|               | `rscc`        | Binary recursive systematic convolutional code with encoder polynomials expressed in controller-canonical form                |
+|               | `zsm`         | A zero-state machine, or in other words a repeater                                                                            |
+|               | `cached_fsm`  | Meta-fsm that pre-computes and caches the input/output table of its component `fsm`                                           |
+| `interleaver` | `flat`        | Null interleaver (usually used for the first parity sequence)                                                                 |
+|               | `berrou`      | The original turbo code interleaver of Berrou *et al.*, 1993                                                                  |
+|               | `helical`     | Helical interleaver                                                                                                           |
+|               | `rectangular` | Simple rectangular interleaver                                                                                                |
+|               | `shift_lut`   | Circular-shifting interleaver                                                                                                 |
+|               | `named_lut`   | A general interleaver specified as a look-up table (generated externally)                                                     |
+|               | `uniform_lut` | Random interleaver (with uniform distribution)                                                                                |
+|               | `rand_lut`    | Random interleaver with simile property                                                                                       |
+|               | `onetimepad`  | Interleaver that performs symbol-by-symbol modular addition between input and a random sequence                               |
+|               | `padded`      | Meta-interleaver that concatenates any interleaver with a `onetimepad`                                                        |
 
 **Note:** The `fsm` class implements a finite state machine interface, which
 is used to specify the encoder in a convolutional code.  This is needed
@@ -178,19 +178,19 @@ A summary of classes providing simulation types and related facilities
 
 **Table III:** Summary of classes providing simulation types and related facilities (such as results collectors).
 
-|   *Base* | *Class* | *Description* |
-| --- | --- | --- |
-| `experiment_binomial` | `commsys_simulator` | Generic simulator of communication systems, supporting random, all-zero, or user-specified input sequences, and a modular results collection interface; simulation parameter specifies channel conditions |
-|   | `commsys_stream_simulator` | Variation on `commsys_simulator` that simulates stream transmission and reception, where the start and end of each frame are not assumed to be known *a priori* and are instead estimated by the receiver |
-|   | `commsys_threshold` | Variation on `commsys_simulator` where the simulation parameter specifies the modem threshold setting; the channel conditions are fixed to a value specified in this object |
-| `experiment_normal` | `commsys_timer` | Meta-experiment to determine timings of individual components of a given communication system |
-| results collector | `errors_hamming` | Conventional symbol and frame error rates (SER, FER) computed using the Hamming distance metric |
-|   | `errors_levenshtein` | As for `errors_hamming`, with additional symbol error rate computed using the Levenshtein metric |
-|   | `fidelity_pos` | Computation of the fidelity metric at frame and codeword boundary positions, for synchronization error correcting codes |
-|   | `hist_symerr` | Computes histogram of symbol error count for each block simulated |
-|   | `prof_burst` | Determines the error probabilities for the first symbol in a frame, a symbol following a correctly-decoded one. and a symbol following an incorrectly-decoded one; used to determine the error burstiness profile |
-|   | `prof_pos` | Computes symbol-error histogram as dependent on position within block |
-|   | `prof_sym` | Computes symbol-error histogram as dependent on source symbol value |
+| *Base*                | *Class*                    | *Description*                                                                                                                                                                                                     |
+| --------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `experiment_binomial` | `commsys_simulator`        | Generic simulator of communication systems, supporting random, all-zero, or user-specified input sequences, and a modular results collection interface; simulation parameter specifies channel conditions         |
+|                       | `commsys_stream_simulator` | Variation on `commsys_simulator` that simulates stream transmission and reception, where the start and end of each frame are not assumed to be known *a priori* and are instead estimated by the receiver         |
+|                       | `commsys_threshold`        | Variation on `commsys_simulator` where the simulation parameter specifies the modem threshold setting; the channel conditions are fixed to a value specified in this object                                       |
+| `experiment_normal`   | `commsys_timer`            | Meta-experiment to determine timings of individual components of a given communication system                                                                                                                     |
+| results collector     | `errors_hamming`           | Conventional symbol and frame error rates (SER, FER) computed using the Hamming distance metric                                                                                                                   |
+|                       | `errors_levenshtein`       | As for `errors_hamming`, with additional symbol error rate computed using the Levenshtein metric                                                                                                                  |
+|                       | `fidelity_pos`             | Computation of the fidelity metric at frame and codeword boundary positions, for synchronization error correcting codes                                                                                           |
+|                       | `hist_symerr`              | Computes histogram of symbol error count for each block simulated                                                                                                                                                 |
+|                       | `prof_burst`               | Determines the error probabilities for the first symbol in a frame, a symbol following a correctly-decoded one. and a symbol following an incorrectly-decoded one; used to determine the error burstiness profile |
+|                       | `prof_pos`                 | Computes symbol-error histogram as dependent on position within block                                                                                                                                             |
+|                       | `prof_sym`                 | Computes symbol-error histogram as dependent on source symbol value                                                                                                                                               |
 
 **Note:** `experiment_binomial` implements the interface for an experiment
 where a binomial proportion is estimated, approximating the error with a
