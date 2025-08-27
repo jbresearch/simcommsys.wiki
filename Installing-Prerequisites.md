@@ -62,8 +62,8 @@ provided in Python. These require:
 
 Installing prerequisites is very simple if you are working with the reference
 Ubuntu LTS setup.
-If you are starting from scratch, download the necessary ISO from Canonical
-(http://www.ubuntu.com/download/server).
+If you are starting from scratch, download the necessary [ISO from
+Canonical](http://www.ubuntu.com/download/server).
 Next, add the UM repository as follows:
 
 ```
