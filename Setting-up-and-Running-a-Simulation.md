@@ -19,6 +19,7 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 
 **Authors:** Stephan Wesemeyer, Johann A. Briffa
 
+TODO: Instructions in this page are obsolete, and need to be updated.
 
 ## Assumptions
 

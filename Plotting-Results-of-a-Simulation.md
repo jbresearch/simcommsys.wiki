@@ -19,6 +19,8 @@ along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 
 **Authors:** Stephan Wesemeyer, Johann A. Briffa
 
+TODO: Instructions in this page are obsolete, and need to be updated.
+
 ## Assumptions
 
 1. You have cloned and checked out the SimCommSys repository locally to
