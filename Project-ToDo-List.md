@@ -54,8 +54,10 @@ results, and should be done before a merge to the master branch.
   will probably come in handy if you need to use anything other than SLURM).
 - [ ] Recommended a new, more general JSON-based input language (need to
   document in the Wiki)
-- [ ] Document how to build for specific architecture and CUDA compute
-  capability (using USE_ARCH= and USE_CUDA= with make)
+- [ ] Document build process:
+  - [ ] For specific architecture (using USE_ARCH=)
+  - [ ] For specific CUDA compute capability (using USE_CUDA=)
+  - [ ] Installing to a specific (local) folder (using BINDIR=)
 
 # Development
 
@@ -83,8 +85,6 @@ results, and should be done before a merge to the master branch.
   - simcommsys: release, simcommsys-utils: build_type / simcommsys_type
   - check whether these can be combined (probably yes to a point in simcommsys,
     but also check simcommsys-utils)
-- [ ] make sure build process can cater for installing to a specific (local)
-  folder
 - [ ] simcommsys - move stop condition logic to simcommsys-utils, and make
   simcommsys take one or more specific operating points to simulate in that
   order. this facilitates giving a set of user-defined points, or different grid
@@ -96,7 +96,7 @@ results, and should be done before a merge to the master branch.
 - [ ] simcommsys - add facility to specify which variables to keep (right now
   it's all of them)
 - [ ] add non-blind embedder in libcomm, to implement QKD
-- [ ] remove OSARCH in build system, and choose a better target location
+- [ ] consider choosing a better default target location
 
 ### Mark
 
