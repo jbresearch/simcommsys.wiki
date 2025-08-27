@@ -59,8 +59,6 @@ results, and should be done before a merge to the master branch.
 
 ## Old todos
 
-- [ ] Update handling of `SIMCOMMSYS_VERSION` so that source files that use it
-   get recompiled whenever the contents of this string changes **[High]**
 - [ ] Refactor `codec_softout_mapped` and `codec_reshaped` to take base class by
    serialization rather than as a template parameter
 - [ ] Remove `mapper` class from `commsys` objects; replace functionality with
@@ -70,14 +68,6 @@ results, and should be done before a merge to the master branch.
 
 ### Johann
 
-- [x] To consider changing binary tag to <git-tag>-<last 8 digits of commit
-  hash>.
-- [x] Make simcommsys-utils public github instance.
-- [x] Update simcommsys-utils history and public instance
-- [x] Make wiki public
-- [x] Remove typedefs of fixed-size integers, use std defs instead
-- [x] Switch over to std math functions instead of defs in config.h
-- [x] Check what needs to be removed from .gitignore
 - [ ] Debug `make all`; when running in parallel it gives some errors.
 - [ ] Consider changing default spacers for vector/matrix serialize
 - [ ] Select a set of old simulator files to ensure that simcommsys works as
@@ -99,7 +89,6 @@ results, and should be done before a merge to the master branch.
   traversal methods, etc. (need to think about how this affects results file
   interface, particularly for concurrent access)
 - [ ] consider the use of a database for results storage (e.g. SQLite / DuckDB)
-- [x] Use the UM repositories for prerequisites
 - [ ] simcommsys - add facility to specify which variables need to converge
   (right now it's all of them)
 - [ ] simcommsys - add facility to specify which variables to keep (right now
@@ -109,11 +98,8 @@ results, and should be done before a merge to the master branch.
 
 ### Mark
 
-- [x] Remove Windows IFDEFs
-- [x] Remove uint128 and int128 typedefs
 - [ ] Remove old scripts under Scripts/Server and Scripts/Client if these are
   outdated
-- [x] Go over Scripts/Development and see what should be removed/updated.
 - [ ] Update Scripts/Utils/canonicalize.py to use Python3
 - [ ] Review Scripts/Utils and see what we want to keep and what we don't
 - [ ] Canonicalize system files under Examples/TestCases
@@ -126,7 +112,6 @@ results, and should be done before a merge to the master branch.
   - [ ] add CLI command to convert old text format to new JSON format
 - [ ] Check that warning in `util.cu` makes sense (one that compares runtime
   version w/ driver version)
-- [x] Remove cuda-all.h
 - [ ] Look at `Scripts/Utils/mk-compile-commands.bash` and see whether we need
   to keep and why
   - [ ] Clean up dry-run targets in Makefile; we don't really need them.
@@ -144,8 +129,6 @@ results, and should be done before a merge to the master branch.
 
 ## Pre-blessed merge
 
-- [x] To change history so that commits pre 29 April 2024 use student email,
-  more recent use work email.
 - [ ] Think of what to do with pyshared library
 - [ ] Fix the floor min and floor max logic (maybe move to simcommsys-utils)
 
