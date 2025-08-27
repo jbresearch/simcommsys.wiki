@@ -67,16 +67,17 @@ Canonical](http://www.ubuntu.com/download/server).
 Next, add the UM repository as follows:
 
 ```
-folder=https://packages-ict.research.um.edu.mt/pool/main/u/um-repositories/; file=$(curl -s -L ${folder} |grep -o 'um-repositories_24\.04\.[0-9]*_all\.deb' |head -1); tmpfile=$(mktemp) && curl -s -L ${folder}${file} -o ${tmpfile} && sudo dpkg -i ${tmpfile} && rm -f ${tmpfile}
+url=https://packages-ict.research.um.edu.mt/pool/main/u/um-repositories/; \
+    file=$(curl -sL ${url} |grep -Po 'um-repositories_24\.04\.\d*_all\.deb' \
+    |head -1); tmpfile=$(mktemp) && curl -sL ${url}${file} -o ${tmpfile} \
+    && sudo dpkg -i ${tmpfile} && rm -f ${tmpfile}
 ```
 
 Once this has been done, update the package lists and install the meta-package,
 automatically installing the necessary dependencies for SimCommSys development.
 
 ```
-# once we're done, update the package lists
 sudo apt update
-# install the meta-packages
 sudo apt install um-project-simcommsys
 ```
 
@@ -105,7 +106,8 @@ For any other shell, please refer to the shell's documentation.
 The code base is meant to be as platform-independent as possible.
 However, the varying support of standard C++ and other odd differences
 between compilers mean that untested platforms may cause problems.
-If you find any such issues, kindly let us know, preferable including a pull request with a minimal set of changes to make things work.
+If you find any such issues, kindly let us know, preferable including a pull
+request with a minimal set of changes to make things work.
 
 ## Windows Setup <a name="windows"></a>
 
