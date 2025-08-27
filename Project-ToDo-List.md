@@ -54,6 +54,8 @@ results, and should be done before a merge to the master branch.
   will probably come in handy if you need to use anything other than SLURM).
 - [ ] Recommended a new, more general JSON-based input language (need to
   document in the Wiki)
+- [ ] Document how to build for specific architecture and CUDA compute
+  capability (using USE_ARCH= and USE_CUDA= with make)
 
 # Development
 
@@ -136,8 +138,6 @@ results, and should be done before a merge to the master branch.
 
 - [ ] To think of how to setup dependency between simcommsys and
   simcommsys-utils (both ways)
-- [x] To add capability of Makefile to specify CUDA compute capability used in
-  build.
 - [ ] Make other binaries use the boost pre-processor library
 - [ ] Allow user to select which vars should converge in the Monte-carlo
   simulation
