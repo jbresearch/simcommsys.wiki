@@ -111,7 +111,7 @@ request with a minimal set of changes to make things work.
 
 ## Windows Setup <a name="windows"></a>
 
-Windows is supported through
-[WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Follow the
-instructions from Microsoft to install WSL with the default latest Ubuntu LTS
-distribution. Then continue with the instructions for [Linux](#linux)
+Windows is supported through WSL. Follow the [instructions from Microsoft to
+install WSL](https://learn.microsoft.com/en-us/windows/wsl/install) with the
+default latest Ubuntu LTS distribution. Then continue with the instructions for
+[Linux](#linux)
