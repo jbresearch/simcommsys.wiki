@@ -72,7 +72,7 @@ results, and should be done before a merge to the master branch.
 
 ### Johann
 
-- [ ] Debug `make all`; when running in parallel it gives some errors.
+- [x] Debug `make all`; when running in parallel it gives some errors.
 - [ ] Consider changing default spacers for vector/matrix serialize
 - [ ] Select a set of old simulator files to ensure that simcommsys works as
   expected
@@ -95,7 +95,7 @@ results, and should be done before a merge to the master branch.
   (right now it's all of them)
 - [ ] simcommsys - add facility to specify which variables to keep (right now
   it's all of them)
-- [ ] add non-blind embedder in libcomm, to implement QKD
+- [x] add non-blind embedder in libcomm, to implement QKD
 - [ ] consider choosing a better default target location
 
 ### Mark
