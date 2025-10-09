@@ -73,6 +73,8 @@ results, and should be done before a merge to the master branch.
 ### Johann
 
 - [x] Debug `make all`; when running in parallel it gives some errors.
+- [ ] Change results collector interface so that final computation occurs in the
+  collector itself
 - [ ] Consider changing default spacers for vector/matrix serialize
 - [ ] Select a set of old simulator files to ensure that simcommsys works as
   expected
@@ -150,6 +152,10 @@ results, and should be done before a merge to the master branch.
   vector of vectors.
 - [ ] Refactor instrumented to use a list of objects (each with timing, name,
   and count) rather than separate lists
+- [ ] Consider integrating functionality of commsys_threshold within
+  commsys_simulator, using the new parametric interface
+- [ ] Change commsys interface so that source, mapped, etc aren't containers of
+  int but containers of a finite-element type (such as symbol or gf)
 
 # Feature Requests
 
