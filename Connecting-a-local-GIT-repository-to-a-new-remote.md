@@ -25,7 +25,7 @@ migration of the development server, as follows:
 - the old development repository at
    `ssh://git@guinevere.res.um.edu.mt:2222/simcommsys.git`
 - the new development repository at
-   `ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git`
+   `ssh://git@dsrg-ict.research.um.edu.mt:2222/simcommsys/simcommsys.git`
 
 
 ## Method
@@ -55,7 +55,7 @@ migration of the development server, as follows:
 1. Add the new repository:
 
    ```
-   git remote add origin ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git
+   git remote add origin ssh://git@dsrg-ict.research.um.edu.mt:2222/simcommsys/simcommsys.git
    ```
 
 1. Synchronize with the new repository:
@@ -76,6 +76,6 @@ migration of the development server, as follows:
    ```
    blessed	git@github.com:jbresearch/simcommsys.git (fetch)
    blessed	git@github.com:jbresearch/simcommsys.git (push)
-   origin	ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git (fetch)
-   origin	ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git (push)
+   origin	ssh://git@dsrg-ict.research.um.edu.mt:2222/simcommsys/simcommsys.git (fetch)
+   origin	ssh://git@dsrg-ict.research.um.edu.mt:2222/simcommsys/simcommsys.git (push)
    ```

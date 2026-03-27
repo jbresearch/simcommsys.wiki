@@ -28,11 +28,13 @@ supported operating systems and development environments.
 ## Linux Setup <a name="linux"></a>
 
 The reference Linux setup is an Ubuntu 24.04 LTS (64-bit) server system with:
-- GCC
-- GNU Make
-- Boost
+- GCC (`g++`)
+- GNU Make (`make`)
+- Boost (`libboost-all-dev`)
 
 These are all available as packages on the standard Ubuntu repositories.
+Support for Ubuntu 22.04 LTS is also currently maintained.
+
 More recent versions of the above software may also work, but would not
 have been tested.
 In particular, we have found that major changes in compiler versions often
@@ -43,20 +45,20 @@ Effort is made to support the default compiler version in the most recent Ubuntu
 LTS version, even if we have note yet migrated the reference setup to that
 version.
 Optional components include development versions of:
-- OpenMP compiler support for G++
-- OpenMPI
-- GNU MP
-- CUDA (as available in the NVIDIA repository)
+- OpenMP compiler support for G++ (already present)
+- OpenMPI (`libopenmpi-dev`, `openmpi-bin`)
+- GNU MP (`libgmp-dev`)
+- CUDA (`cuda-toolkit` in the NVIDIA repository)
 
 The code base is meant to be edited using an IDE; on both Linux and Windows,
 development uses VS Code (latest version) from the Microsoft repository.
 
 For interpreting and plotting simulation results, a library and scripts are
 provided in Python. These require:
-- Python 3
-- Matplotlib
-- NumPy
-- SciPy
+- Python 3 (`python3`)
+- Matplotlib (`python3-matplotlib`)
+- NumPy (`python3-numpy`)
+- SciPy (`python3-scipy`)
 
 ### Installing the Necessary Software
 
@@ -67,10 +69,18 @@ Canonical](http://www.ubuntu.com/download/server).
 Next, add the UM repository as follows:
 
 ```
-url=https://packages-ict.research.um.edu.mt/pool/main/u/um-repositories/; \
-    file=$(curl -sL ${url} |grep -Po 'um-repositories_24\.04\.\d*_all\.deb' \
-    |head -1); tmpfile=$(mktemp) && curl -sL ${url}${file} -o ${tmpfile} \
-    && sudo dpkg -i ${tmpfile} && rm -f ${tmpfile}
+u="https://packages-ict.research.um.edu.mt/pool/main/u/um-repo/"; \
+    f=$(curl -sL "$u" | grep -o 'href="[^"]*\.deb"' | sed 's/href="//;s/"//' | \
+        grep "$(lsb_release -rs)" | sort -V | tail -n 1); \
+    if [ -n "$f" ]; then \
+        echo "Downloading $f..." && \
+            t=$(mktemp --suffix=.deb) && \
+            curl -L "$u$f" -o "$t" && \
+            sudo apt-get install -y "$t"; \
+            rm "$t"; \
+    else \
+        echo "No matching package found."; \
+    fi
 ```
 
 Once this has been done, update the package lists and install the meta-package,
@@ -83,23 +93,8 @@ sudo apt install um-project-simcommsys
 
 ### Setting up
 
-TODO: Instructions in this section are obsolete, and need to be updated.
-
-To simplify starting simulations, add `/path_to_simcommsys/Scripts/Server`
-to your shell search path. For example, for bash, add
-```
-# add the SimCommSys server scripts folder to path
-PATH="/path_to_simcommsys/Scripts/Server:$PATH"
-```
-to the `.bashrc` file in your home directory.
-
-To use the provided results plotting scripts, you also need to set `PYTHONPATH`
-as follows:
-```
-export PYTHONPATH="/path_to_simcommsys/PyShared:$PYTHONPATH"
-```
-If you use bash then simply add the above to your `.bashrc`.
-For any other shell, please refer to the shell's documentation.
+The recommended way to use SimCommSys is through
+[simcommsys-utils](https://github.com/jbresearch/simcommsys-utils).
 
 ### Other Linux Distributions
 

@@ -29,17 +29,11 @@ However, two repositories are kept:
    - the project maintainer has write access and is responsible for
       pushing changes from the main shared development repository
 - the main shared development repository:
-   - clone: `ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git`
+   - clone: `ssh://git@dsrg-ict.research.um.edu.mt:2222/simcommsys/simcommsys.git`
    - is accessible only to developers
-   - each developer has write access to their personal branch namespace
+   - each developer has write access to the development branches
    - the project maintainer has write access to the master branch
       and is responsible for merging changes
-
-Current developers are:
-- Johann A. Briffa (project maintainer)
-- Stephan Wesemeyer
-- Victor Buttigieg
-
 
 ## Assumptions
 
@@ -78,7 +72,7 @@ key pair, and provide the project maintainer with the public key.
 1. clone the repository:
 
    ```
-   git clone ssh://git@guinevere-ict.research.um.edu.mt:2222/simcommsys.git
+   git clone ssh://git@dsrg-ict.research.um.edu.mt:2222/simcommsys/simcommsys.git
    ```
 
 1. SimCommSys follows a centralized workflow where the master branch is
@@ -92,7 +86,7 @@ key pair, and provide the project maintainer with the public key.
    git checkout development
    ```
 
-   You can replace `development` with any appropriate branch name.
+   You should replace `development` with an appropriate branch name.
 1. This is followed by development work within this branch, committing
    changes as you go. Up to this point, any commits are only to your local
    repository clone.
@@ -101,16 +95,14 @@ key pair, and provide the project maintainer with the public key.
    For example:
 
    ```
-   git push origin development:personal/uid/development
+   git push origin development
    ```
 
-   where `uid` should be changed to your user id, and it is assumed that
-   `origin` is the name of the remote repository (this is the default).
-   This will push your local `development` branch to the shared repository
-   as branch name `personal/uid/development`.
-   You may create as many branches as needed under the `personal/uid/`
-   namespace.
-1. Typically this is followed by a pull request to the maintainer (or any
+   where it is assumed that `origin` is the name of the remote repository (this
+   is the default).
+   This will push your local `development` branch to the shared repository. You
+   may create as many branches as needed.
+2. Typically this is followed by a pull request to the maintainer (or any
    other developers with whom you wish to share the work).
    When the work is mature, the maintainer will merge this into the master
    branch.
@@ -126,31 +118,29 @@ key pair, and provide the project maintainer with the public key.
 
    Git will complain if there are changes in the branch that have not been
    merged back to master, for safety.
-1. To remove a remote branch `personal/uid/development`, this can be done with:
+1. To remove a remote branch `development`, this can be done with:
 
    ```
-   git push origin :personal/uid/development
+   git push origin :development
    ```
 
    Observe that this is effectively the same as pushing nothing locally onto
-   the remote branch `personal/uid/development` on origin.
-1. To check out a remote branch `personal/uid/development` on origin, when
-   there is no equivalent local one, use:
+   the remote branch `development` on origin.
+1. To check out a remote branch `development` on origin, when there is no
+   equivalent local one, use:
 
    ```
-   git checkout --track origin/personal/uid/development
+   git checkout --track origin/development
    ```
 
-   This creates a local branch `personal/uid/development` that tracks the
-   remote branch and checks it out. If you want to change the name of the
-   local branch use:
+   This creates a local branch `development` that tracks the remote branch and
+   checks it out. If you want to change the name of the local branch use:
 
    ```
-   git checkout -b development origin/personal/uid/development
+   git checkout -b development origin/development
    ```
 
-   which creates a local branch `development` that tracks remote branch
-   `personal/uid/development`.
+   which creates a local branch `development` that tracks remote branch.
 
 
 ## Coding Conventions and Formatting
