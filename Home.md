@@ -17,6 +17,8 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
+## Overview of Documentation
+
 SimCommSys is a very powerful and as a consequence complex system which
 requires a fairly steep learning curve.
 This wiki contains a set of documents aimed at helping someone getting to
@@ -26,8 +28,6 @@ information then please update them so that the next person doesn't have to
 rediscover the mistakes.
 Available documents are listed below, grouped separately for developers
 and users.
-
-## Overview of Documentation
 
 ### User Documentation
 
