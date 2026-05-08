@@ -95,11 +95,11 @@ together with their last known contact details (unless this is known to be no
 longer current). Authors are listed in chronological order of their first
 contribution.
 - Johann A. Briffa (<johann.briffa@um.edu.mt>)
-- Stephan Wesemeyer (<s.wesemeyer@surrey.ac.uk>)
+- Stephan Wesemeyer
 - Victor Buttigieg (<victor.buttigieg@um.edu.mt>)
 - Noel Farrugia
 - Aaron Abela (<aaron.abela@um.edu.mt>)
-- Mark Mizzi (<mark.mizzi@um.edu.mt>)
+- Mark Mizzi
 
 ### Project Funding
 
