@@ -17,6 +17,29 @@ You should have received a copy of the GNU General Public License
 along with SimCommSys.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
+## SimCommSys
+
+SimCommSys is a high-performance, object-oriented C++ framework designed for the
+end-to-end simulation of classical and quantum communication links. The project
+was built to address the inherent risks of implementation errors in complex
+simulations by enforcing a strict modular boundary between individual components
+and the system-level configuration. This architecture allows researchers to
+develop and swap out codecs, modems, and channel models while maintaining a
+standardized environment for performance measurement.
+
+The framework provides a mature library of error-control codes, including binary
+and non-binary LDPC, turbo, Reed-Solomon, and repeat-accumulate schemes. These
+are supported by a versatile set of modulators and channel models, such as AWGN,
+binary and non-binary symmetric channels, and synchronization-error channels.
+Beyond standard classical modeling, SimCommSys now includes GPU-accelerated
+decoding for LDPC codes and synchronisation-error correcting codes, and
+end-to-end simulation of CV (GG02) and DV (BB84) QKD protocols.
+
+Users can interact with the framework as a C++ library for custom development,
+via standalone binaries for direct simulation, or through a Python CLI designed
+to automate common research workflows and large-scale Monte Carlo experiments
+across workstation clusters.
+
 ## Overview of Documentation
 
 SimCommSys is a very powerful and as a consequence complex system which
@@ -90,7 +113,7 @@ and users.
 
 ### Contributing Authors
 
-This is the list of authors who have contributed directly to the code base,
+This is the list of authors who have contributed directly to the project,
 together with their last known contact details (unless this is known to be no
 longer current). Authors are listed in chronological order of their first
 contribution.
